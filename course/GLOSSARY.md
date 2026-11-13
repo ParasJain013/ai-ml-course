@@ -88,6 +88,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Breakdown point | The share of values that can be replaced by garbage before a statistic can be pushed arbitrarily far: 0 for the mean, 50% for the median. | A6.1 |
 | Brier score | The mean squared error of predicted probabilities, $\frac1n\sum(\hat{p}_i - y_i)^2$; a proper scoring rule, baseline $\pi(1 - \pi)$. | B4.1 |
 | Broadcasting | NumPy's rule for combining arrays of different shapes by virtually repeating size-1 axes. | A1.2, C1.3 |
+| Buffer (PyTorch) | A tensor registered on an `nn.Module` with `register_buffer`: saved in the `state_dict` and moved by `.to()`, but not trained (batch norm's running statistics). | C2.1 |
 
 ## C
 
@@ -115,6 +116,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Characteristic polynomial | $\det(\mathbf{A} - \lambda\mathbf{I})$, a polynomial in $\lambda$ whose roots are the eigenvalues of $\mathbf{A}$. | A3.1 |
 | Chat template | The exact text format that wraps system, user and assistant messages for a given model. | F3.1 |
 | Chebyshev's inequality | $P(\lvert X - \mu\rvert \ge \varepsilon) \le \sigma^2/\varepsilon^2$: a bound on straying from the mean that holds for any distribution. | A5.4 |
+| Checkpoint (training) | A saved file with everything needed to resume training exactly: model and optimizer `state_dict`s, scheduler, epoch and every random generator's state. | C2.3 |
 | Checkpointing (gradient) | Saving memory by recomputing some activations during the backward pass instead of storing them. | C4.2 |
 | Chinchilla (compute-optimal) | The finding that, for a fixed compute budget, parameters and training tokens should grow together. | F2.3 |
 | Chi-square test | A test of whether observed counts in categories differ from the counts expected under independence. | A6.3a |
@@ -133,6 +135,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Cohen's d | Difference in means divided by the pooled standard deviation; a standardized effect size. | A6.3a |
 | Cold start | Recommending for new users or new items that have no interactions yet, so collaborative methods cannot score them. | B6.1 |
 | Collaborative filtering | Recommending items from the behaviour of similar users or items, without item content. | B6.1 |
+| Collate function | The function a DataLoader uses to turn a list of $B$ examples into one batch, by default stacking each field along a new leading axis. | C2.2 |
 | Column space | The set of all vectors $\mathbf{A}\mathbf{x}$: every output a matrix can reach. | A2.3 |
 | ColumnTransformer | A scikit-learn step that applies a different transformer to each group of columns and joins the results. | B1.3 |
 | Commutative | Describes an operation whose order does not matter; matrix multiplication is not commutative. | A2.2 |
@@ -149,6 +152,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Constrained optimization | Minimizing a function subject to equality or inequality constraints. | A4.5 |
 | Contamination (anomaly detection) | The expected share of anomalies, used only to set the score threshold (scikit-learn's `contamination`); it does not change the scores. | B5.6 |
 | Context assembly | Choosing, ordering and formatting retrieved chunks into the prompt within a token budget. | I2.3 |
+| Contiguous tensor | A tensor whose rows lie one after another in storage (strides `(c, 1)` for shape `(r, c)`); a transpose is not contiguous. | C2.1 |
 | Contrastive learning | Training embeddings so matching pairs are close and non-matching pairs are far apart. | G2.2 |
 | Convexity | A function is convex if every chord lies above it; then any local minimum is global. | A4.5 |
 | Convolution | Sliding a small kernel over an input and taking a weighted sum at each position. | D1.1 |
@@ -171,6 +175,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Crowding problem | High-dimensional data has more equidistant neighbours than a 2-D picture can hold; t-SNE's heavy-tailed Student-t kernel works around it and in doing so opens gaps between clusters. | B5.5 |
 | Cumulative distribution function (CDF) | $F(x) = P(X \le x)$; climbs from 0 to 1, in steps for discrete variables. | A5.2 |
 | Curse of dimensionality | In high dimensions points are all far apart and distances lose contrast. | B2.3 |
+| Custom autograd Function | A `torch.autograd.Function` subclass with a hand-written `forward` and `backward`, called through `.apply`; checked with `gradcheck`. | C2.1 |
 | CutMix | Augmentation that pastes a patch of one image into another and mixes the labels by area. | D2.2 |
 | Cyclic encoding | Encoding a periodic value (hour, month) as the sine and cosine of an angle, so the ends of the cycle are neighbours. | B1.3 |
 
@@ -216,6 +221,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Descriptive statistics | Numbers that summarize data: centre, spread, shape. | A6.1 |
 | Design matrix | The `(n, d)` matrix of examples a linear model multiplies, usually with a column of ones for the intercept. | A2.4, B1.5 |
 | Determinant | The factor by which a square matrix scales area or volume (negative if it flips orientation); $ad - bc$ for a 2×2; 0 means singular. | A2.1 |
+| Deterministic algorithms | PyTorch's mode (`torch.use_deterministic_algorithms(True)`) that uses reproducible kernels or raises where none exists. | C2.3 |
+| Device (PyTorch) | Where a tensor's memory lives and its operations run (`cpu`, `cuda`, `mps`); all inputs of an operation must share one. | C2.3 |
 | Dice coefficient | Segmentation overlap: twice the intersection divided by the sum of the two areas. | D2.4 |
 | Differencing | Replacing a series by its changes, $y_t - y_{t-1}$ (or $y_t - y_{t-m}$ for seasonal differencing), to remove trend or seasonality. | B6.4 |
 | Differential privacy | A guarantee that an algorithm's output changes very little whether or not any one person's data is included. `[RAI]` | J2.5 |
@@ -261,6 +268,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Equal opportunity | A fairness criterion: true-positive rates are equal across groups. `[RAI]` | B4.6 |
 | Equalized odds | A fairness criterion: true-positive and false-positive rates are equal across groups. `[RAI]` | B4.6 |
 | Euclidean distance | The straight-line distance between two points, $\lVert\mathbf{a} - \mathbf{b}\rVert_2$. | A1.2, A1.5, B2.3 |
+| Eval mode | `model.eval()`: sets `training = False` on every module, so dropout is off and batch norm uses its running statistics. Does not stop gradients. | C2.2 |
 | Evals | Systematic tests that score an ML or LLM system against a fixed set of cases. | I2.4, I3.3 |
 | Evidence (Bayes) | $P(B)$, the normalizer in Bayes' theorem, computed with the law of total probability. | A5.3 |
 | Exact test | A test that computes the p-value by listing every possible relabelling instead of sampling or approximating. | A6.3a |
@@ -331,6 +339,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Golden set | A curated, versioned set of inputs with known good outputs used to evaluate a system. | I2.4 |
 | GPT | A decoder-only transformer pretrained on next-token prediction. | F1.4, F2.1 |
 | Grad-CAM | A heat map of which image regions most influenced a CNN's prediction, from gradients of the last conv layer. | D2.5 |
+| gradcheck | `torch.autograd.gradcheck`: compares a function's backward with finite differences entry by entry; run it in float64. | C2.1 |
 | Gradient | The vector of partial derivatives; it points in the direction of steepest increase. | A4.2 |
 | Gradient accumulation | Summing gradients over several small batches before one optimizer step to simulate a larger batch. | C4.2 |
 | Gradient boosting | Building an ensemble by fitting each new tree to the gradient (residuals) of the current ensemble's loss. | B3.3 |
@@ -388,6 +397,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Indirect prompt injection | Malicious instructions hidden in content the model reads (a web page, an email, a tool result). `[RAI]` | I4.2 |
 | Inertia | The within-cluster sum of squared distances from points to their centroid; the objective k-means minimizes. | B5.1 |
 | Inference server (LLM) | A service optimized to run an LLM for many requests (batching, KV cache management). | J2.1 |
+| inference_mode | `torch.inference_mode()`: a stricter, slightly faster `no_grad` whose tensors can never be used by autograd later. | C2.1 |
 | Information gain | The drop in entropy from a parent node to its size-weighted children; the entropy version of a split's gain. | B3.1 |
 | Initialization | How weights are set before training; it controls whether signals vanish or explode. | C3.3 |
 | Inner join | A join that keeps only rows whose key appears in both tables. | A1.3 |
@@ -459,6 +469,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Law of total probability | $P(B) = \sum_k P(B \mid H_k)\,P(H_k)$ over hypotheses that cover every case without overlapping. | A5.3 |
 | LayerNorm | Normalizing each example's features to zero mean and unit variance, then scaling and shifting. | C3.4 |
 | Leaf (tree) | A terminal node of a decision tree; it predicts the class shares (classification) or the mean target (regression) of its training rows. | B3.1 |
+| Leaf tensor | A tensor created directly (not computed from others), typically with `requires_grad=True`; the only kind that keeps `.grad` by default. | C2.1 |
 | Leaf-wise growth | Growing a tree by always splitting the leaf with the largest gain anywhere in the tree, up to a leaf budget (LightGBM's `num_leaves`). | B3.3 |
 | Learning curve | Training and validation score plotted against training-set size (or epochs). | B4.5 |
 | Learning rate | $\eta$: the step size of gradient descent. | A4.4 |
@@ -570,6 +581,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Nearest-neighbour search | Finding the stored vectors most similar to a query vector. | A1.5, I2.1 |
 | Negative sampling | Training embeddings by contrasting each true pair with a few random "negative" pairs. | E1.3, B6.1 |
 | Neuron (unit) | A weighted sum of its inputs plus a bias, passed through an activation function. | C1.1 |
+| nn.Module | PyTorch's base class for models and layers; it registers parameters, buffers and sub-modules assigned in `__init__`. | C2.1 |
+| nn.Parameter | A tensor that an `nn.Module` registers as trainable: returned by `parameters()`, saved in `state_dict()`. | C2.1 |
+| no_grad | `torch.no_grad()`: a context in which operations are not recorded for autograd, so no activations are kept; used for evaluation and manual updates. | C2.1 |
 | Non-maximum suppression (NMS) | Removing overlapping detection boxes, keeping the highest-scoring one. | D2.3 |
 | Norm | The length of a vector: L2 $\sqrt{\sum_j x_j^2}$, L1 $\sum_j \lvert x_j \rvert$. | A1.5 |
 | Normal equations | $\mathbf{X}^\top\mathbf{X}\mathbf{w} = \mathbf{X}^\top\mathbf{y}$: the closed-form least-squares solution. | A2.4 |
@@ -595,6 +609,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Online evals | Scoring a live system's real traffic, often by sampling and judging. | I4.5 |
 | ONNX | Open Neural Network Exchange: a portable model format that many runtimes can execute. | J2.1 |
 | Optimizer | The rule that turns gradients into parameter updates (SGD, Adam). | C3.1 |
+| Optimizer state | What an optimizer carries between steps (momentum buffers, Adam's moment estimates); part of a resumable checkpoint. | C2.3 |
 | Order statistic | $x_{(k)}$, the $k$-th smallest value of a sample. | A6.1 |
 | Orthogonal | At right angles: $\mathbf{a}\cdot\mathbf{b} = 0$. | A2.4 |
 | Orthogonal matrix | A square matrix $\mathbf{Q}$ with orthonormal columns, $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$; it rotates or reflects without changing lengths. | A3.1 |
@@ -619,6 +634,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Perceptron rule | On a mistake ($y\,(\mathbf{w}^\top\mathbf{x} + b) \le 0$, labels $\pm1$), update $\mathbf{w} \mathrel{+}= \eta y\mathbf{x}$ and $b \mathrel{+}= \eta y$. | C1.1 |
 | Perfect separation | A feature that splits the classes exactly, so the logistic-regression MLE weights grow without bound. | A5.5, B2.1 |
 | Perplexity (t-SNE) | $e^{H}$ of each point's neighbour distribution (entropy in nats): the effective number of neighbours t-SNE gives every point. | B5.5 |
+| Pickle | Python's object serialization format; unpickling can call arbitrary functions, so loading an untrusted pickle runs untrusted code. | C2.3 |
 | Piecewise linear function | A function that is linear on each of several regions, with creases between them; every ReLU network is one. | C1.1 |
 | Pinball loss | The quantile loss $\max(\tau e, (\tau - 1)e)$ with $e = y - \hat{y}$; minimized by the $\tau$-quantile. | B4.2 |
 | Plateau (training) | A stretch where the loss barely changes because gradients are tiny, often followed by a sudden drop. | C1.2, C4.3 |
@@ -760,9 +776,11 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 |---|---|---|
+| safetensors | A file format that stores only tensors and metadata, so loading it cannot execute code; the usual format for sharing weights. | C2.3 |
 | Safety (LLM) | Preventing harmful outputs and misuse of a model. `[RAI]` | F3.3 |
 | Sample ratio mismatch (SRM) | A split of users between arms that differs from the planned one by more than chance; a sign the experiment is broken. | A6.3b |
 | Sample standard deviation | $\sqrt{\frac{1}{n-1}\sum_i (x_i - \bar{x})^2}$; pandas' default (`ddof=1`). | A1.2, A6.2 |
+| Sampler | The part of a DataLoader that decides the order of example indices (sequential, or a random permutation per epoch). | C2.2 |
 | SARIMA | Seasonal ARIMA: ARIMA plus differencing, AR and MA terms at the seasonal lag $m$. | B6.4 |
 | Saturation | The flat tails of sigmoid or tanh, where the derivative is near 0 and almost no gradient passes back. | C1.1, C3.3 |
 | Scaled dot-product attention | $\operatorname{softmax}(\mathbf{Q}\mathbf{K}^\top / \sqrt{d_k})\,\mathbf{V}$. | F1.1 |
@@ -772,7 +790,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Seasonal naive forecast | Forecasting each future value as the value one season earlier (the same month last year). | B6.3 |
 | Seasonality | A repeating pattern in a time series at a fixed period (daily, weekly, yearly). | B6.3 |
 | Secant | The line through two points of a graph; its slope approaches the derivative as the points merge. | A4.1 |
-| Seed | The starting value of a random number generator; fixing it makes runs repeatable. | A1.1 |
+| Seed | The starting value of a random number generator; fixing it makes runs repeatable. | A1.1, C2.3 |
 | Segmentation | Labelling every pixel of an image. | D2.4 |
 | Selection rate | The share of a group the model predicts positive, $P(\hat{Y} = 1 \mid A = a)$. `[RAI]` | B4.6 |
 | Self-attention | Attention where queries, keys and values all come from the same sequence. | F1.1 |
@@ -815,13 +833,16 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Standard error | The standard deviation of an estimate across repeated samples; $\sigma/\sqrt{n}$ for a sample mean. | A5.1, A5.4 |
 | Standard normal | $\mathcal{N}(0, 1)$; every Gaussian is $\mu + \sigma Z$ for a standard normal $Z$. | A5.2 |
 | Standardization | Shifting and scaling a feature to mean 0 and standard deviation 1. | A1.2, B1.3 |
+| state_dict | An ordered dict from parameter and buffer names to tensors (for a module) or of state and hyperparameters (for an optimizer); what you save and load. | C2.1 |
 | Stationarity | A series whose mean, variance and correlations do not change over time; ARIMA's AR and MA parts assume it. | B6.4 |
 | Steady state (Markov chain) | A probability vector $\boldsymbol{\pi}$ the transition matrix leaves unchanged: an eigenvector with eigenvalue 1. | A3.1 |
+| Storage (tensor) | The flat block of memory behind a tensor; views share it. | C2.1 |
 | Stratified k-fold | k-fold cross-validation that keeps the class proportions in every fold. | B4.3 |
 | Stratified split | A train/validation/test split made within each class, so every set keeps the class proportions. | B1.1 |
 | Streaming | Sending a response token by token as it is generated. | I1.1, I4.3 |
 | Strictly convex | Convex with chords strictly above the graph between distinct points; has at most one minimizer. | A4.5 |
 | Stride | How many positions a convolution or pooling window moves at each step. | D1.1 |
+| Strides (tensor) | For each axis, how many storage slots to move for one index step; entry $[i, j]$ is at $i s_0 + j s_1$. | C2.1 |
 | Structured output | Constraining or validating an LLM's output to match a schema. | I1.3 |
 | Sturges' rule | A histogram bin count of $\lceil \log_2 n \rceil + 1$. | A1.4 |
 | Sub-gradient | A slope that stays below a convex function at a kink (any value between the left and right derivatives); used to minimize the hinge loss or L1 penalty. | B2.5 |
@@ -843,10 +864,13 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | t distribution | The distribution of $(\bar{X} - \mu)/(s/\sqrt{n})$ for Gaussian data, with heavier tails than the normal; gives the t interval. | A6.2 |
 | Tanh | Hyperbolic tangent, $(e^z - e^{-z})/(e^z + e^{-z})$, range $(-1, 1)$, derivative $1 - \tanh^2 z$; a zero-centred sigmoid. | C1.1 |
 | Target encoding | Replacing a category by the mean target of its rows; must be computed out of fold, or it leaks the label. | B1.4 |
+| Tensor (PyTorch) | An n-dimensional array (storage, shape, strides, dtype, device) that can record operations for autograd. | C2.1 |
 | Test set | Rows used once, at the end, to report the chosen model's performance (also holdout set). | B1.1 |
 | Time-series split | Expanding-window validation: each fold trains on all rows before a block and validates on that block. | B4.3 |
+| Top-k accuracy | The share of examples whose true class is among the model's $k$ highest-scoring classes. | C2.2 |
 | Topological order | A listing of a graph's nodes in which every node comes after all of its inputs; reversed, it is the order of the backward pass. | C1.3 |
 | TPE | Tree-structured Parzen estimator: Bayesian search that proposes settings where the density of good trials exceeds that of bad ones (Optuna's default). | B4.3 |
+| Train mode | `model.train()`: the default mode, in which dropout is active and batch norm uses and updates batch statistics. | C2.2 |
 | Training set | Rows a model's parameters are fitted on. | B1.1 |
 | Train/serve skew | A feature computed differently in training and in production, so the model sees different inputs live. | B1.3, J2.2 |
 | Train/test contamination | Leakage through a fitting step (scaler, selector, encoder) that learned from the evaluation rows. | B1.4 |
@@ -914,7 +938,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Variance | $\operatorname{Var}[X] = \mathbb{E}[(X - \mu)^2]$: the spread of a random variable. | A5.1 |
 | Vectorization | Replacing Python loops with whole-array operations. | A1.2 |
 | Vector–Jacobian product (VJP) | $\bar{\mathbf{y}}^\top\mathbf{J}$: what one reverse-mode step computes, without forming $\mathbf{J}$. | A4.3, C1.3, C1.4 |
-| View (NumPy) | An array that shares memory with another; basic slicing returns one. | A1.2 |
+| View (NumPy, PyTorch) | An array or tensor that shares memory with another; basic slicing, `.view` and `.T` return one. | A1.2, C2.1 |
 | Virtual environment | A project-local Python installation with its own packages (`.venv/`). | A1.1 |
 | Vision-language model (VLM) | A model that takes images and text as input and generates text. | G2.3 |
 | Vision Transformer (ViT) | A transformer that treats image patches as tokens. | G2.1 |
@@ -929,6 +953,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Warmup | Starting with a small learning rate and increasing it over the first steps. | C3.2 |
 | Watermarking | Embedding a detectable signal in generated content to mark it as synthetic. `[RAI]` | G2.4 |
 | Weight decay | Shrinking weights a little at each step; equivalent to L2 regularization for plain SGD. | C3.5 |
+| weights_only | The `torch.load` option (default `True` since PyTorch 2.6) that only rebuilds tensors and plain types, refusing pickled code. | C2.3 |
 | Welch's t-test | The two-sample t-test that does not assume equal variances; the default. | A6.3a |
 | Wilson interval | A confidence interval for a proportion that stays inside $[0, 1]$ and works near 0 and 1. | A6.2 |
 | word2vec | Learning word embeddings by predicting words from their context (skip-gram, CBOW). | E1.3 |

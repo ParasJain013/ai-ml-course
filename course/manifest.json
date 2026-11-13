@@ -3960,7 +3960,7 @@
         "C1.3-lesson",
         "C1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C2.1",
       "level": "Core",
       "rai": false
@@ -3975,7 +3975,7 @@
       "depends_on": [
         "C2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C2.1",
       "level": "Core",
       "rai": false
@@ -3991,7 +3991,7 @@
         "C2.1-lab",
         "C2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C2.1",
       "level": "Core",
       "rai": false
@@ -4012,7 +4012,7 @@
         "C1.3-lesson",
         "C1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C2.2",
       "level": "Core",
       "rai": false
@@ -4027,7 +4027,7 @@
       "depends_on": [
         "C2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C2.2",
       "level": "Core",
       "rai": false
@@ -4043,7 +4043,7 @@
         "C2.2-lab",
         "C2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C2.2",
       "level": "Core",
       "rai": false
@@ -4064,7 +4064,7 @@
         "C1.3-lesson",
         "C1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C2.3",
       "level": "Core",
       "rai": false
@@ -4079,7 +4079,7 @@
       "depends_on": [
         "C2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C2.3",
       "level": "Core",
       "rai": false
@@ -4095,7 +4095,7 @@
         "C2.3-lab",
         "C2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C2.3",
       "level": "Core",
       "rai": false
@@ -4112,7 +4112,7 @@
         "C2.2-lesson",
         "C2.3-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W14-quiz-answers",
@@ -4124,7 +4124,7 @@
       "depends_on": [
         "W14-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W14-cheatsheet",
@@ -4138,7 +4138,7 @@
         "C2.2-lesson",
         "C2.3-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "C3.1-lesson",
