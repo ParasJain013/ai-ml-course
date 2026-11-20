@@ -72,6 +72,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Beta distribution | A density on $[0, 1]$, $\propto \theta^{a-1}(1 - \theta)^{b-1}$, with mean $a/(a + b)$; the conjugate prior for a rate. | A6.5 |
 | Bias (statistical) | The systematic gap between an estimator's or model's expected value and the truth. | B4.5 |
 | Bias (fairness) | Systematically different model behaviour or errors across groups of people. | B4.6 |
+| Bias correction (Adam) | Dividing Adam's zero-initialized moment estimates by $1 - \beta^t$ so they are unbiased early on; without it the first steps are several times too large. | C3.1 |
 | Bias model (recommenders) | The baseline rating prediction $\mu + b_u + b_i$: global mean plus a user and an item offset, estimated as damped means. | B6.1 |
 | Bias–variance trade-off | Test error splits into bias (too simple), variance (too sensitive to the training set) and noise. | B4.5 |
 | BIC | Bayesian information criterion, $-2\ell(\hat{\boldsymbol{\theta}}) + p\log n$: log-likelihood penalized by the number of parameters $p$; lower is better; used to choose $K$ for a GMM. | B5.3 |
@@ -200,12 +201,13 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | ddof | "Delta degrees of freedom": the divisor is $n - $ `ddof`; `np.var` defaults to 0, `np.cov` and pandas to 1. | A3.3 |
 | DDP | Distributed Data Parallel: PyTorch's multi-process data-parallel training. | C4.4 |
 | DDPM | Denoising Diffusion Probabilistic Model: a diffusion model trained to predict the noise added at each step. | G1.4 |
-| Dead ReLU | A ReLU unit whose input is negative for every example, so it outputs 0, gets zero gradient and never recovers. | C1.1, C1.2 |
+| Dead ReLU | A ReLU unit whose input is negative for every example, so it outputs 0, gets zero gradient and never recovers. | C1.1, C1.2, C3.3 |
 | Decision boundary | The set of inputs where a classifier switches class; for logistic regression the hyperplane $\mathbf{w}^\top\mathbf{x} + b = 0$ ($p = 0.5$). | B2.1 |
 | Decision stump | A decision tree of depth 1: a single split; a sum of stumps is an additive model with no interactions. | B3.3 |
 | Decision tree | A model that splits the data by feature thresholds into leaves with simple predictions. | B3.1 |
 | Decoder-only model | A transformer with causal self-attention that predicts the next token (GPT). | F2.1 |
 | Decoding | Turning a language model's next-token distributions into text. | F2.4 |
+| Decoupled weight decay | Weight decay applied directly to the weights, $\boldsymbol{\theta} \leftarrow (1 - \eta\lambda)\boldsymbol{\theta}$, outside an adaptive optimizer's scaling (AdamW), instead of as an L2 term in the gradient. | C3.1 |
 | Deepfake | Realistic synthetic media of a real person, made without their consent or to deceive. `[RAI]` | G2.4 |
 | Define-by-run | Building the autograd graph anew during every forward pass, so ordinary Python control flow works (PyTorch's dynamic graph). | C1.3, C2.1 |
 | Deflation | Removing a found eigen- or singular component from a matrix so an iterative method can find the next one. | A3.2 |
@@ -278,6 +280,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Explained variance | The share of total variance captured by each principal component. | B5.4 |
 | Exploding gradients | Gradients that grow exponentially through layers or time steps, making training diverge. | C3.3, E2.1 |
 | Exponential distribution | Waiting times between events at a constant rate $r$; density $re^{-rt}$, mean $1/r$. | A5.2 |
+| Exponential moving average (EMA) | A running average $m_t = \beta m_{t-1} + (1 - \beta)x_t$ that weights a value $k$ steps old by $\beta^k$ and remembers about $1/(1 - \beta)$ steps. | C3.1, C3.2 |
 | Exponential smoothing | Forecasting with exponentially decaying weights on past observations. | B6.4 |
 
 ## F
@@ -291,6 +294,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | False discovery rate (FDR) | The expected share of false positives among all rejected hypotheses. | A6.3b |
 | False positive rate | $P(\text{flagged} \mid \text{actually negative})$, equal to $1 -$ specificity. | A5.3, B4.1 |
 | Family-wise error rate (FWER) | The probability of at least one false positive among a family of tests; $1 - (1 - \alpha)^m$ for $m$ independent true nulls. | A6.3b |
+| Fan-in, fan-out | A layer's number of inputs ($d_{\text{in}}$) and outputs ($d_{\text{out}}$); initialization variances are set from them. | C3.3 |
 | Fan-out | One value used by several later operations; in the backward pass the gradients from each use add up. | A4.3 |
 | Fancy indexing | Indexing an array with a list or array of positions; always returns a copy. | A1.2 |
 | fastText | Word embeddings built from character n-grams, so unseen words still get vectors. | E1.4 |
@@ -307,6 +311,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Forecast origin | The last time point whose value is known when a forecast is made. | B6.3 |
 | Forward and reverse KL | Minimizing $D_{\mathrm{KL}}(p \,\|\, q)$ makes $q$ cover all of $p$'s mass; minimizing $D_{\mathrm{KL}}(q \,\|\, p)$ makes it lock onto one mode. | A6.4, G1.2 |
 | Forward difference | $(f(x + h) - f(x)) / h$: a derivative estimate whose truncation error shrinks like $h$. | A4.1 |
+| Forward hook | A function registered with `module.register_forward_hook` that PyTorch calls with the module's input and output after every forward pass; used to record activations. | C3.3 |
 | Forward mode | Automatic differentiation that pushes derivatives from inputs to outputs; one pass per input direction. | A4.3 |
 | Forward substitution | Solving a lower-triangular system from the first equation down. | A3.4 |
 | Free variable | An unknown of a linear system that can take any value; there are $d - \operatorname{rank}(\mathbf{A})$ of them. | A2.3 |
@@ -321,6 +326,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 |---|---|---|
+| Gain (initialization) | A multiplier on an initializer's standard deviation that compensates for an activation's effect on the signal ($\sqrt2$ for ReLU, $5/3$ for tanh in `nn.init.calculate_gain`). | C3.3 |
 | Gamma distribution | A positive, right-skewed distribution; the mean of $n$ Exponential(1) draws is Gamma with shape $n$ and scale $1/n$. | A5.4 |
 | GAN | Generative adversarial network: a generator and a discriminator trained against each other. | G1.3 |
 | Garden of forking paths | The many analysis choices (metrics, subgroups, outlier rules) that inflate false positives when chosen after seeing the data; also p-hacking. | A6.3b |
@@ -352,6 +358,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Group k-fold | Cross-validation that keeps all rows of a group (a user, a patient) in the same fold. | B4.3 |
 | Group sequential design | An experiment with a few planned interim looks, each with a stricter threshold so the total false-positive rate stays at $\alpha$. | A6.3b |
 | Grouped-query attention (GQA) | Attention where groups of query heads share key and value heads, shrinking the KV cache. | F2.5 |
+| GroupNorm | Normalization over groups of channels within each example; independent of the batch size, used when batches are small. | C3.4 |
 | GRU | Gated recurrent unit: an RNN cell with update and reset gates. | E2.2 |
 | Guardrail metric | An experiment metric that must not get worse (latency, errors), checked alongside the primary metric. | A6.3b |
 | Guardrails | Checks on an LLM system's inputs and outputs that block or fix unsafe or invalid content. `[RAI]` | I4.1 |
@@ -409,6 +416,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Interventional SHAP | Shapley values whose coalition values fill the unknown features from background rows, $v(S) = \frac{1}{\lvert\mathcal{B}\rvert}\sum_{\mathbf{b}} f(\mathbf{x}_S, \mathbf{b}_{\bar S})$. | B3.4 |
 | Inverse matrix | $\mathbf{A}^{-1}$ with $\mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$; exists only for square full-rank matrices. | A2.2 |
 | Inverse-CDF sampling | Draw $u$ uniform on $[0, 1)$ and return $F^{-1}(u)$; for classes, the first one whose running total exceeds $u$. | A5.2 |
+| Inverted dropout | Dropout that scales the surviving activations by $1/(1 - p)$ during training, so the expected activation is unchanged and evaluation needs no correction. | C3.5 |
 | IoU | Intersection over union: the overlap of two boxes or masks divided by their union. | D2.3 |
 | Irreducible error | The noise variance $\sigma^2$ in $y = f(x) + \varepsilon$: the part of the test error no model can remove. | B4.5 |
 | Isolation forest | Anomaly detection that scores points by how few random splits isolate them. | B5.6 |
@@ -474,6 +482,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Learning curve | Training and validation score plotted against training-set size (or epochs). | B4.5 |
 | Learning rate | $\eta$: the step size of gradient descent. | A4.4 |
 | Learning to rank | Training a model on (query or user, item, relevance) rows to order items, with a ranking objective such as LambdaRank. | B6.2 |
+| Learning-rate schedule | A rule that sets the learning rate as a function of the step number (warmup, step decay, cosine, one-cycle). | C3.2 |
 | Least privilege | Giving each tool or credential only the permissions its task needs. `[RAI]` | I4.2 |
 | Least squares | Fitting by minimizing the sum of squared residuals. | A2.4 |
 | Left join | A join that keeps every row of the left table, with missing values where the right table has no match. | A1.3 |
@@ -488,6 +497,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Linear map | A function $f(\mathbf{x}) = \mathbf{A}\mathbf{x}$ that preserves addition and scaling. | A2.1 |
 | Linear region | A region of input space where a ReLU network's on/off pattern is fixed, so the network is linear there. | C1.1 |
 | Linear regression | Predicting a number as a weighted sum of features plus a bias. | B1.5 |
+| Linear scaling rule | When the batch size is multiplied by $k$, multiply the learning rate by $k$ (with a longer warmup); a starting point that fails at very large batches. | C3.2 |
 | Linearity of expectation | $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$ for any random variables, dependent or not. | A5.1 |
 | Linkage | The rule for the distance between two clusters: single (closest members), complete (farthest), average, or Ward (smallest rise in within-cluster sum of squares). | B5.2 |
 | LLM-as-judge | Using an LLM with a rubric to grade outputs; it has position, length and self-preference biases. | I2.4 |
@@ -555,6 +565,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Moderation | Classifying content as harmful or not, to block or flag it. `[RAI]` | I4.1 |
 | Momentum | Accumulating a running average of gradients to smooth and speed up descent. | C3.1 |
 | Monitoring | Tracking a live model's inputs, outputs, quality and costs over time. | J2.2 |
+| Monte Carlo dropout | Keeping dropout on at prediction time and averaging many forward passes; the average is better calibrated and the spread is an uncertainty signal. | C3.5 |
 | Monte Carlo estimation | Estimating an expectation by averaging over random samples. | A5.4 |
 | Moving average (MA) term | In ARIMA, a term that makes the next value depend on recent forecast errors; not a rolling mean. | B6.4 |
 | MRR | Mean reciprocal rank: the average of 1 / (rank of the first relevant result). | B6.2, I2.4 |
@@ -584,6 +595,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | nn.Module | PyTorch's base class for models and layers; it registers parameters, buffers and sub-modules assigned in `__init__`. | C2.1 |
 | nn.Parameter | A tensor that an `nn.Module` registers as trainable: returned by `parameters()`, saved in `state_dict()`. | C2.1 |
 | no_grad | `torch.no_grad()`: a context in which operations are not recorded for autograd, so no activations are kept; used for evaluation and manual updates. | C2.1 |
+| Noise ball | The region around a minimum in which SGD with a constant learning rate keeps bouncing because of gradient noise; its variance is proportional to the learning rate. | C3.2 |
 | Non-maximum suppression (NMS) | Removing overlapping detection boxes, keeping the highest-scoring one. | D2.3 |
 | Norm | The length of a vector: L2 $\sqrt{\sum_j x_j^2}$, L1 $\sum_j \lvert x_j \rvert$. | A1.5 |
 | Normal equations | $\mathbf{X}^\top\mathbf{X}\mathbf{w} = \mathbf{X}^\top\mathbf{y}$: the closed-form least-squares solution. | A2.4 |
@@ -611,6 +623,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Optimizer | The rule that turns gradients into parameter updates (SGD, Adam). | C3.1 |
 | Optimizer state | What an optimizer carries between steps (momentum buffers, Adam's moment estimates); part of a resumable checkpoint. | C2.3 |
 | Order statistic | $x_{(k)}$, the $k$-th smallest value of a sample. | A6.1 |
+| Orthogonal initialization | Initializing a weight matrix as a (scaled) orthogonal matrix, which preserves the length of every input vector exactly. | C3.3 |
 | Orthogonal | At right angles: $\mathbf{a}\cdot\mathbf{b} = 0$. | A2.4 |
 | Orthogonal matrix | A square matrix $\mathbf{Q}$ with orthonormal columns, $\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$; it rotates or reflects without changing lengths. | A3.1 |
 | Out-of-bag error | A random forest's error on the rows each tree did not see in its bootstrap sample. | B3.2 |
@@ -627,6 +640,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Term | Definition | Taught in |
 |---|---|---|
 | Partial correlation | The correlation of two variables after removing the linear effect of a third from each. | A6.1 |
+| Patience (early stopping) | The number of epochs without a validation improvement that early stopping tolerates before it stops training. | C3.5 |
 | Pearson correlation | $r$: how well a straight line describes two variables, from $-1$ to $1$. | A6.1 |
 | Peeking | Checking an experiment repeatedly and stopping at the first significant result, which inflates false positives. | A6.3b |
 | Percentile bootstrap | A confidence interval from the $\alpha/2$ and $1 - \alpha/2$ quantiles of a statistic over bootstrap resamples. | A6.2 |
@@ -758,6 +772,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Reward model | A model trained on human preferences to score outputs; the reward in RLHF. | H2.3 |
 | RLHF | Reinforcement learning from human feedback: a reward model from preferences, then RL (usually PPO) against it. | F3.2, H2.3 |
 | RMSE | Root mean squared error, $\sqrt{\frac1n\sum(y_i - \hat{y}_i)^2}$; minimized by the mean; dominated by large errors. | B4.2 |
+| RMSNorm | LayerNorm without the mean subtraction: each example's features are divided by their root mean square, then scaled. | C3.4 |
 | RNN | Recurrent neural network: applies the same cell at each time step, carrying a hidden state. | E2.1 |
 | Robust statistic | A summary that barely moves when a few values are wrong or extreme, such as the median. | A6.1 |
 | Robust z-score | $(x - \text{median})/(1.4826\,\mathrm{MAD})$; values with $\lvert z\rvert > 3.5$ are flagged for a look. | A6.1 |
@@ -765,12 +780,14 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | ROC-AUC | Area under the ROC curve: the probability a random positive is scored above a random negative. | B4.1 |
 | Rollback | Returning to the previous model version after a bad deployment. | J2.4 |
 | RoPE | Rotary positional embeddings: encoding position by rotating query and key vectors. | F1.2 |
+| Rosenbrock function | $f(x, y) = (1 - x)^2 + 100(y - x^2)^2$, a standard optimizer test with its minimum at $(1, 1)$ at the end of a curved, nearly flat valley. | C3.1 |
 | Rotation matrix | $\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}$: turns the plane by $\theta$ counter-clockwise; determinant 1. | A2.1 |
 | Rounding error | Error from storing numbers with finite precision; in a finite difference it grows like $\varepsilon\lvert f\rvert / h$. | A4.1 |
 | Row echelon form | The staircase shape elimination produces: each row's first non-zero entry is right of the row above's, zero rows last. | A2.3 |
 | Row operations | Swapping two rows, scaling a row, or subtracting a multiple of one row from another; they never change a system's solutions. | A2.2, A2.3 |
 | Rule of succession | With a flat prior, the probability that the next trial succeeds after $k$ of $n$ is $(k + 1)/(n + 2)$. | A6.5 |
 | Rule of three | After 0 events in $n$ trials, $3/n$ is roughly the upper end of a 95% interval for the rate. | A6.2 |
+| Running statistics (BatchNorm) | Exponential moving averages of the batch means and (unbiased) variances, stored as buffers during training and used in eval mode. | C3.4 |
 
 ## S
 
@@ -836,6 +853,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | state_dict | An ordered dict from parameter and buffer names to tensors (for a module) or of state and hyperparameters (for an optimizer); what you save and load. | C2.1 |
 | Stationarity | A series whose mean, variance and correlations do not change over time; ARIMA's AR and MA parts assume it. | B6.4 |
 | Steady state (Markov chain) | A probability vector $\boldsymbol{\pi}$ the transition matrix leaves unchanged: an eigenvector with eigenvalue 1. | A3.1 |
+| Step decay | A learning-rate schedule that multiplies the rate by a factor (often 0.1) every fixed number of epochs or steps. | C3.2 |
 | Storage (tensor) | The flat block of memory behind a tensor; views share it. | C2.1 |
 | Stratified k-fold | k-fold cross-validation that keeps the class proportions in every fold. | B4.3 |
 | Stratified split | A train/validation/test split made within each class, so every set keeps the class proportions. | B1.1 |
@@ -938,6 +956,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Variance | $\operatorname{Var}[X] = \mathbb{E}[(X - \mu)^2]$: the spread of a random variable. | A5.1 |
 | Vectorization | Replacing Python loops with whole-array operations. | A1.2 |
 | Vector–Jacobian product (VJP) | $\bar{\mathbf{y}}^\top\mathbf{J}$: what one reverse-mode step computes, without forming $\mathbf{J}$. | A4.3, C1.3, C1.4 |
+| Velocity (momentum) | Momentum's buffer: a decaying sum of past gradients that the parameters move along. | C3.1 |
 | View (NumPy, PyTorch) | An array or tensor that shares memory with another; basic slicing, `.view` and `.T` return one. | A1.2, C2.1 |
 | Virtual environment | A project-local Python installation with its own packages (`.venv/`). | A1.1 |
 | Vision-language model (VLM) | A model that takes images and text as input and generates text. | G2.3 |
@@ -952,7 +971,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Ward linkage | Agglomerative merging that joins the pair of clusters whose merge least increases the within-cluster sum of squares, $\frac{n_A n_B}{n_A + n_B}\lVert\boldsymbol{\mu}_A - \boldsymbol{\mu}_B\rVert^2$. | B5.2 |
 | Warmup | Starting with a small learning rate and increasing it over the first steps. | C3.2 |
 | Watermarking | Embedding a detectable signal in generated content to mark it as synthetic. `[RAI]` | G2.4 |
-| Weight decay | Shrinking weights a little at each step; equivalent to L2 regularization for plain SGD. | C3.5 |
+| Weight decay | Shrinking weights a little at each step; equivalent to L2 regularization for plain SGD. | C3.5, C3.1 |
 | weights_only | The `torch.load` option (default `True` since PyTorch 2.6) that only rebuilds tensors and plain types, refusing pickled code. | C2.3 |
 | Welch's t-test | The two-sample t-test that does not assume equal variances; the default. | A6.3a |
 | Wilson interval | A confidence interval for a proportion that stays inside $[0, 1]$ and works near 0 and 1. | A6.2 |
