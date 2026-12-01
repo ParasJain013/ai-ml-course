@@ -4462,7 +4462,7 @@
         "C3.4-lesson",
         "C3.5-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.1",
       "level": "Core",
       "rai": false
@@ -4477,7 +4477,7 @@
       "depends_on": [
         "C4.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.1",
       "level": "Core",
       "rai": false
@@ -4493,7 +4493,7 @@
         "C4.1-lab",
         "C4.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.1",
       "level": "Core",
       "rai": false
@@ -4518,7 +4518,7 @@
         "C3.4-lesson",
         "C3.5-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.3",
       "level": "Core",
       "rai": false
@@ -4533,7 +4533,7 @@
       "depends_on": [
         "C4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.3",
       "level": "Core",
       "rai": false
@@ -4549,7 +4549,7 @@
         "C4.3-lab",
         "C4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.3",
       "level": "Core",
       "rai": false
@@ -4574,7 +4574,7 @@
         "C3.4-lesson",
         "C3.5-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.2",
       "level": "Depth",
       "rai": false
@@ -4589,7 +4589,7 @@
       "depends_on": [
         "C4.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.2",
       "level": "Depth",
       "rai": false
@@ -4605,7 +4605,7 @@
         "C4.2-lab",
         "C4.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.2",
       "level": "Depth",
       "rai": false
@@ -4630,7 +4630,7 @@
         "C3.4-lesson",
         "C3.5-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.4",
       "level": "Depth",
       "rai": false
@@ -4645,7 +4645,7 @@
       "depends_on": [
         "C4.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.4",
       "level": "Depth",
       "rai": false
@@ -4661,7 +4661,7 @@
         "C4.4-lab",
         "C4.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "C4.4",
       "level": "Depth",
       "rai": false
@@ -4679,7 +4679,7 @@
         "C4.3-lesson",
         "C4.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W16-quiz-answers",
@@ -4691,7 +4691,7 @@
       "depends_on": [
         "W16-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W16-cheatsheet",
@@ -4706,7 +4706,7 @@
         "C4.3-lesson",
         "C4.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "PART_C-cheatsheet",
@@ -4721,7 +4721,7 @@
         "W15-cheatsheet",
         "W16-cheatsheet"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "D1.1-lesson",

@@ -12,6 +12,10 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## A
 
 | Term | Definition | Taught in |
+| All-gather | A collective operation in which every worker contributes a piece and every worker receives all the pieces; the second half of a ring all-reduce. | C4.4 |
+| All-reduce | A collective operation in which every worker contributes an array and every worker receives their sum (or mean); how data-parallel training averages gradients. | C4.4 |
+| Anomaly detection (autograd) | `torch.autograd.set_detect_anomaly(True)`: checks every backward function for NaN and names the first one that produced it, with the forward traceback; slow, so used only on a short replay. | C4.3 |
+| Arithmetic intensity | FLOPs performed per byte moved to or from memory; low intensity makes an operation memory-bound, high intensity compute-bound. | C4.1 |
 |---|---|---|
 | A/B test | A randomized experiment that splits users between two variants and tests whether a metric differs. | A6.3b |
 | Accuracy | The fraction of predictions that are correct; misleading when classes are imbalanced. | B4.1 |
@@ -46,6 +50,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## B
 
 | Term | Definition | Taught in |
+| bfloat16 (bf16) | A 16-bit float with float32's 8 exponent bits and 7 significand bits: float32's range, about 2 decimal digits of precision; trains without loss scaling. | C4.2 |
 |---|---|---|
 | Back substitution | Solving an upper-triangular system from the last equation up. | A2.3 |
 | Backpropagation | Computing every parameter's gradient by applying the chain rule backward through the network. | C1.2 |
@@ -94,6 +99,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## C
 
 | Term | Definition | Taught in |
+| Compute-bound | An operation limited by the hardware's arithmetic rate, because it does many FLOPs per byte it reads (a large matrix multiply). | C4.1 |
 |---|---|---|
 | Cache (backprop) | Values saved during the forward pass (inputs, activations) that the backward pass needs to compute local derivatives. | A4.3 |
 | Caching (LLM) | Reusing earlier results instead of paying for a new model call; see exact, prompt and semantic caching. | I4.4 |
@@ -183,6 +189,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## D
 
 | Term | Definition | Taught in |
+| Dynamic loss scaling | Loss scaling whose scale halves (and skips the step) when a gradient overflows and doubles after a run of good steps; `torch.amp.GradScaler`. | C4.2 |
 |---|---|---|
 | Damped trend | A Holt–Winters trend shrunk by $\phi^h$ ($0 < \phi < 1$) so that long-horizon forecasts level off. | B6.4 |
 | Data cleaning | Fixing types, missing values, outliers and duplicates before modelling. | B1.2 |
@@ -286,6 +293,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## F
 
 | Term | Definition | Taught in |
+| float16 (fp16) | The IEEE 16-bit float: 5 exponent bits and 10 significand bits; range about $6 \times 10^{-8}$ to 65,504, so fp16 training needs loss scaling. | C4.2 |
 |---|---|---|
 | F1 score | The harmonic mean of precision and recall. | B4.1 |
 | Fairness | The absence of unjustified differences in a model's outcomes or errors across groups. `[RAI]` | B4.6 |
@@ -350,7 +358,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Gradient accumulation | Summing gradients over several small batches before one optimizer step to simulate a larger batch. | C4.2 |
 | Gradient boosting | Building an ensemble by fitting each new tree to the gradient (residuals) of the current ensemble's loss. | B3.3 |
 | Gradient checking | Comparing a hand-written gradient against finite differences by relative error before trusting it. | A4.2, C1.2, C1.3 |
-| Gradient clipping | Rescaling gradients whose norm exceeds a threshold. | E2.1 |
+| Gradient clipping | Rescaling the whole gradient when its global norm exceeds a threshold: $\mathbf{g} \cdot \min(1, c/\lVert\mathbf{g}\rVert)$. | C4.3, E2.1 |
 | Gradient descent | Repeatedly stepping parameters against the gradient: $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\nabla\mathcal{L}$. | A4.4 |
 | Gram–Schmidt | Building an orthonormal basis by removing from each column its parts along the earlier ones; the classical form loses orthogonality on ill-conditioned matrices, the modified form less so. | A3.4 |
 | Grid approximation | Computing a posterior by evaluating prior × likelihood on many parameter values and normalizing. | A6.5 |
@@ -497,7 +505,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Linear map | A function $f(\mathbf{x}) = \mathbf{A}\mathbf{x}$ that preserves addition and scaling. | A2.1 |
 | Linear region | A region of input space where a ReLU network's on/off pattern is fixed, so the network is linear there. | C1.1 |
 | Linear regression | Predicting a number as a weighted sum of features plus a bias. | B1.5 |
-| Linear scaling rule | When the batch size is multiplied by $k$, multiply the learning rate by $k$ (with a longer warmup); a starting point that fails at very large batches. | C3.2 |
+| Linear scaling rule | When the batch size is multiplied by $k$, multiply the learning rate by $k$ (with a longer warmup); a starting point that fails at very large batches. | C3.2, C4.4 |
 | Linearity of expectation | $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$ for any random variables, dependent or not. | A5.1 |
 | Linkage | The rule for the distance between two clusters: single (closest members), complete (farthest), average, or Ward (smallest rise in within-cluster sum of squares). | B5.2 |
 | LLM-as-judge | Using an LLM with a rubric to grade outputs; it has position, length and self-preference biases. | I2.4 |
@@ -522,6 +530,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## M
 
 | Term | Definition | Taught in |
+| Master weights | The float32 copy of the weights that mixed-precision training updates, so small updates are not rounded away in 16 bits. | C4.2 |
+| Memory-bound | An operation limited by memory bandwidth, because it does few FLOPs per byte it reads (elementwise operations, small-batch layers). | C4.1 |
+| Micro-batch | One of the small batches whose gradients are accumulated into one optimizer step. | C4.2 |
 |---|---|---|
 | Machine epsilon | The gap between 1 and the next float: $\varepsilon \approx 2.2 \times 10^{-16}$ in float64, $1.2 \times 10^{-7}$ in float32; the relative rounding error per operation. | A3.4, A4.1 |
 | MAE | Mean absolute error, $\frac1n\sum\lvert y_i - \hat{y}_i\rvert$; minimized by the median; robust to outliers. | B4.2 |
@@ -610,6 +621,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## O
 
 | Term | Definition | Taught in |
+| Overfit one batch | The test of training each new pipeline on one small batch until the loss is near zero; failure proves a bug in the model, loss or loop. | C4.3 |
 |---|---|---|
 | Object detection | Finding each object in an image as a class label and a bounding box. | D2.3 |
 | Observability | Tracing, logging and metrics that let you see what a system did and why. | I4.5 |
@@ -638,6 +650,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## P
 
 | Term | Definition | Taught in |
+| Pinned memory | Page-locked host RAM that the GPU can copy from directly and asynchronously; `pin_memory=True` in a `DataLoader`. | C4.1 |
+| Pipeline parallelism | Placing different layers of a model on different devices and streaming micro-batches through them. | C4.4, F2.2 |
 |---|---|---|
 | Partial correlation | The correlation of two variables after removing the linear effect of a third from each. | A6.1 |
 | Patience (early stopping) | The number of epochs without a validation improvement that early stopping tolerates before it stops training. | C3.5 |
@@ -731,6 +745,10 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## R
 
 | Term | Definition | Taught in |
+| Rank (distributed) | The index of one process in a distributed job, from 0 to world size − 1; rank 0 usually logs and saves checkpoints. | C4.4 |
+| Reduce-scatter | A collective operation that sums arrays across workers and leaves each worker with one chunk of the sum; the first half of a ring all-reduce. | C4.4 |
+| Ring all-reduce | An all-reduce in which workers in a circle pass chunks to a neighbour (reduce-scatter, then all-gather); each worker sends $2N(1 - 1/K)$ numbers. | C4.4 |
+| Roofline | The bound achieved FLOP/s $\le \min(\text{peak compute}, \text{bandwidth} \times \text{arithmetic intensity})$; the ridge point (peak / bandwidth) separates memory-bound from compute-bound. | C4.1 |
 |---|---|---|
 | RAG | Retrieval-augmented generation: retrieving relevant documents and giving them to an LLM as context. | I2.3 |
 | Random forest | An ensemble of decision trees trained on bootstrap samples with feature subsampling. | B3.2 |
@@ -792,6 +810,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## S
 
 | Term | Definition | Taught in |
+| Subnormal number | A float smaller than the smallest normal value, stored with fewer significant bits; imprecise, and the last step before underflow to 0. | C4.2 |
+| SyncBatchNorm | BatchNorm whose batch statistics are all-reduced across data-parallel processes, so every rank normalizes with the global batch. | C4.4 |
+| Synchronize (CUDA) | `torch.cuda.synchronize()`: block the CPU until all queued GPU work is done; needed before reading a timer. `.item()` and `.cpu()` synchronize implicitly. | C4.1 |
 |---|---|---|
 | safetensors | A file format that stores only tensors and metadata, so loading it cannot execute code; the usual format for sharing weights. | C2.3 |
 | Safety (LLM) | Preventing harmful outputs and misuse of a model. `[RAI]` | F3.3 |
@@ -878,6 +899,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## T
 
 | Term | Definition | Taught in |
+| Tensor parallelism | Splitting the matrices of individual layers across devices so each computes part of every matrix multiply. | C4.4, F2.2 |
 |---|---|---|
 | t distribution | The distribution of $(\bar{X} - \mu)/(s/\sqrt{n})$ for Gaussian data, with heavier tails than the normal; gives the t interval. | A6.2 |
 | Tanh | Hyperbolic tangent, $(e^z - e^{-z})/(e^z + e^{-z})$, range $(-1, 1)$, derivative $1 - \tanh^2 z$; a zero-centred sigmoid. | C1.1 |
@@ -931,6 +953,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## U
 
 | Term | Definition | Taught in |
+| Underflow | A result too small for the float format, rounded to 0 (or to an imprecise subnormal); the reason fp16 needs loss scaling. | A3.4, C4.2 |
+| Update-to-weight ratio | $\lVert\Delta\mathbf{W}\rVert/\lVert\mathbf{W}\rVert$ per step for a layer; about $10^{-3}$ is a common heuristic, 0 means the layer is not updated. | C4.3 |
 |---|---|---|
 | Unbiased estimator | An estimator whose average over repeated samples equals the true value. | A5.1 |
 | Unbroadcast | Summing a gradient over the axes that broadcasting added or stretched, so it gets the shape of the original input. | C1.3 |
@@ -965,6 +989,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## W
 
 | Term | Definition | Taught in |
+| World size | The number of processes in a distributed job. | C4.4 |
 |---|---|---|
 | Walk-forward validation | Repeatedly training on data up to a time and testing on the next period, moving forward. | B6.3 |
 | WAPE | Weighted absolute percentage error, $\sum\lvert e_i\rvert/\sum\lvert y_i\rvert$; a relative error that survives zero targets. | B4.2 |
@@ -981,6 +1006,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## X–Z
 
 | Term | Definition | Taught in |
+| ZeRO | Zero Redundancy Optimizer: shards optimizer state (stage 1), then gradients (stage 2), then weights (stage 3, as in FSDP) across data-parallel GPUs. | C4.4 |
 |---|---|---|
 | Xavier (Glorot) initialization | Weight initialization with variance $2 / (d_{\text{in}} + d_{\text{out}})$, suited to tanh layers. | C3.3 |
 | XGBoost | A widely used gradient-boosting library with regularized trees. | B3.3 |
