@@ -12,11 +12,12 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## A
 
 | Term | Definition | Taught in |
+|---|---|---|
+| AlexNet | The 8-layer CNN (Krizhevsky, Sutskever, Hinton, 2012) that won ImageNet 2012 by a wide margin using GPUs, ReLU, dropout and data augmentation. | D1.3 |
 | All-gather | A collective operation in which every worker contributes a piece and every worker receives all the pieces; the second half of a ring all-reduce. | C4.4 |
 | All-reduce | A collective operation in which every worker contributes an array and every worker receives their sum (or mean); how data-parallel training averages gradients. | C4.4 |
 | Anomaly detection (autograd) | `torch.autograd.set_detect_anomaly(True)`: checks every backward function for NaN and names the first one that produced it, with the forward traceback; slow, so used only on a short replay. | C4.3 |
 | Arithmetic intensity | FLOPs performed per byte moved to or from memory; low intensity makes an operation memory-bound, high intensity compute-bound. | C4.1 |
-|---|---|---|
 | A/B test | A randomized experiment that splits users between two variants and tests whether a metric differs. | A6.3b |
 | Accuracy | The fraction of predictions that are correct; misleading when classes are imbalanced. | B4.1 |
 | Activation function | The elementwise non-linearity applied after a layer's linear map (ReLU, sigmoid, tanh, GELU). | C1.1 |
@@ -44,6 +45,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Autoencoder | A network trained to reconstruct its input through a narrow bottleneck, learning a compressed representation. | G1.1 |
 | Autograd | Automatic differentiation: recording operations on a graph and applying the chain rule backward to get gradients. | C1.3, C2.1 |
 | Autoregressive (AR) term | In ARIMA, a term that makes the next value of the (differenced) series a linear function of its own recent values. | B6.4 |
+| Average pooling | Pooling that outputs the mean of each window; its gradient spreads equally over the window. | D1.2 |
 | Average precision | $\sum_k (R_k - R_{k-1})P_k$: precision averaged over the positives in score order; the usual PR-AUC estimate, with the prevalence as its baseline. | B4.1 |
 | Axis | One dimension of an array; axis 0 runs down the rows, axis 1 across the columns. | A1.2 |
 
@@ -89,6 +91,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Boolean mask | An array of True/False values that selects the matching entries of an array or rows of a DataFrame. | A1.2, A1.3 |
 | Bootstrap | Estimating the uncertainty of a statistic by recomputing it on resamples drawn with replacement. | A6.2, B3.2 |
 | Border point | In DBSCAN, a non-core point within $\varepsilon$ of a core point; it joins that core's cluster. | B5.2 |
+| Bottleneck block | A residual block of 1×1 (reduce channels), 3×3, 1×1 (restore channels) convolutions, so the 3×3 runs at a quarter of the width; used in ResNet-50 and deeper. | D1.3 |
 | Box–Muller transform | Turning two uniform numbers into two independent standard normals through a random radius $\sqrt{-2\log u_1}$ and angle $2\pi u_2$. | A5.2 |
 | BPE (byte-pair encoding) | A subword tokenizer that repeatedly merges the most frequent adjacent pair of symbols. | F1.3 |
 | Breakdown point | The share of values that can be replaced by garbage before a statistic can be pushed arbitrarily far: 0 for the mean, 50% for the median. | A6.1 |
@@ -120,6 +123,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Chain rule | The derivative of a composition is the product of the derivatives of its parts. | A4.3 |
 | Chained assignment | Assigning through two indexing steps (`df[m]["c"] = v`); does nothing under copy-on-write. | A1.3 |
 | Chaining | Single linkage's failure mode: a thin trail of points links distinct groups into one cluster. | B5.2 |
+| Channel (feature map) | One 2-D slice of a convolutional activation tensor $(N, C, H, W)$; the input image has 3 (RGB), and each output channel comes from one kernel. | D1.1 |
 | Characteristic polynomial | $\det(\mathbf{A} - \lambda\mathbf{I})$, a polynomial in $\lambda$ whose roots are the eigenvalues of $\mathbf{A}$. | A3.1 |
 | Chat template | The exact text format that wraps system, user and assistant messages for a given model. | F3.1 |
 | Chebyshev's inequality | $P(\lvert X - \mu\rvert \ge \varepsilon) \le \sigma^2/\varepsilon^2$: a bound on straying from the mean that holds for any distribution. | A5.4 |
@@ -140,6 +144,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Clustering | Grouping unlabelled examples so that similar examples share a group. | B5.1 |
 | Coalition | A subset of features (players) in a Shapley-value calculation; its value $v(S)$ is the expected prediction when only those features are known. | B3.4 |
 | Cohen's d | Difference in means divided by the pooled standard deviation; a standardized effect size. | A6.3a |
+| col2im | The inverse scatter of im2col: adds each patch-row back into its image position (`+=` where patches overlap); used in the convolution's input gradient. | D1.1 |
 | Cold start | Recommending for new users or new items that have no interactions yet, so collaborative methods cannot score them. | B6.1 |
 | Collaborative filtering | Recommending items from the behaviour of similar users or items, without item content. | B6.1 |
 | Collate function | The function a DataLoader uses to turn a list of $B$ examples into one batch, by default stacking each field along a new leading axis. | C2.2 |
@@ -147,6 +152,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | ColumnTransformer | A scikit-learn step that applies a different transformer to each group of columns and joins the results. | B1.3 |
 | Commutative | Describes an operation whose order does not matter; matrix multiplication is not commutative. | A2.2 |
 | Complementary slackness | The KKT condition $\mu g(\mathbf{x}) = 0$: a multiplier is zero unless its inequality constraint is active. | A4.5 |
+| Compound scaling | EfficientNet's rule of growing depth, width and input resolution together by fixed ratios, rather than one dimension alone. | D1.4 |
 | Computational graph | A graph of operations whose edges carry values forward and gradients backward. | A4.3, C1.3 |
 | Concept drift | The relationship between inputs and the target changes over time. | J2.2 |
 | Condition number | How much a matrix amplifies relative error when you solve with it; large means unstable. | A3.4, A4.4 |
@@ -176,6 +182,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Coverage | The share of repeated samples in which an interval method contains the true value; checked by simulation. | A6.2 |
 | Cramér's V | $\sqrt{\chi^2/(N(\min(r, c) - 1))}$: an effect size for a table of counts, from 0 (independent) to 1. | A6.3a |
 | Credible interval | A range that contains a parameter with a stated posterior probability, given the prior and the data. | A6.5 |
+| Cross-correlation | Sliding a kernel over an input and taking dot products without flipping the kernel; what deep-learning "convolution" layers compute. | D1.1 |
 | Cross-encoder | A model that reads a query and a document together to score their relevance; used for reranking. | I2.3 |
 | Cross-entropy | $H(p, q) = -\sum_x p(x) \log q(x)$: the expected cost of coding $p$ with $q$; the classification loss. | A6.4, C1.4 |
 | Cross-validation | Estimating generalization by training and scoring on several train/validation splits of the data. | B4.3 |
@@ -218,6 +225,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Deepfake | Realistic synthetic media of a real person, made without their consent or to deceive. `[RAI]` | G2.4 |
 | Define-by-run | Building the autograd graph anew during every forward pass, so ordinary Python control flow works (PyTorch's dynamic graph). | C1.3, C2.1 |
 | Deflation | Removing a found eigen- or singular component from a matrix so an iterative method can find the next one. | A3.2 |
+| Degradation problem | Beyond some depth, a deeper plain network reaches higher *training* error than a shallower one: an optimization failure, not overfitting; residual connections fix it. | D1.3 |
 | Degrees of freedom | The number of independent pieces of information left for estimating spread; $n - 1$ for a sample variance, the parameter of the t and chi-square distributions. | A6.2, A6.3a |
 | Delta (backprop) | $\boldsymbol{\Delta} = \partial\mathcal{L}/\partial\mathbf{Z}$, the gradient with respect to a layer's pre-activation; every other gradient of the layer is one matrix product away from it. | C1.2 |
 | Demographic parity | A fairness criterion: the positive-prediction rate is equal across groups. `[RAI]` | B4.6 |
@@ -259,6 +267,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Early stopping | Stopping training when the validation score stops improving. | C3.5, B3.3 |
 | Eckart–Young theorem | The truncated SVD $\mathbf{A}_k$ is the best rank-$k$ approximation of $\mathbf{A}$ in Frobenius (and spectral) norm. | A3.2 |
 | EDA | Exploratory data analysis: summarizing and plotting data to understand it before modelling. | A6.1 |
+| Effective receptive field | The part of the theoretical receptive field that actually influences a unit much: roughly Gaussian and centre-weighted, and much smaller. | D1.2 |
 | Effect size | How large a difference is, not just whether it is statistically significant. | A6.3a |
 | EfficientNet | A CNN family that scales depth, width and resolution together. | D1.4 |
 | Eigendecomposition | Writing a square matrix as $\mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ (eigenvectors as columns, eigenvalues on the diagonal); $\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$ when symmetric. | A3.1 |
@@ -308,6 +317,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | fastText | Word embeddings built from character n-grams, so unseen words still get vectors. | E1.4 |
 | Feature engineering | Building model inputs from raw data: scaling, encoding, dates, interactions. | B1.3 |
 | Feature extraction (transfer) | Using a frozen pretrained network's outputs as features for a new small model. | D2.1 |
+| Feature map | The output of a convolutional layer: one 2-D map per channel, recording how strongly each kernel matched at each position. | D1.1 |
 | Feature subsampling | Each tree or split considers only a random subset of features (random forests). | B3.2 |
 | Few-shot prompting | Including a few worked examples in the prompt. | I1.2 |
 | Figure and Axes (matplotlib) | A Figure is the whole image; each Axes inside it is one plot with its own axes, title and legend. | A1.4 |
@@ -349,6 +359,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Geometric mean | $\exp$ of the mean of $\log x$; for data whose log is symmetric it sits near the median. | A6.1 |
 | Gibbs' inequality | $D_{\mathrm{KL}}(p \,\|\, q) \ge 0$, with equality only when $q = p$; so $H(p, q) \ge H(p)$. | A6.4 |
 | Gini impurity | $1 - \sum_k p_k^2$: the chance that a random row is misclassified by a random label drawn from the node's class shares; 0 for a pure node. | B3.1 |
+| Global average pooling (GAP) | Averaging each channel over all spatial positions, $(N, C, H, W) \to (N, C)$; the standard CNN head before the classifier, independent of input size. | D1.2 |
 | Global forecasting model | One model trained across many related series, with series attributes as features, instead of one local model per series. | B6.4 |
 | Golden set | A curated, versioned set of inputs with known good outputs used to evaluate a system. | I2.4 |
 | GPT | A decoder-only transformer pretrained on next-token prediction. | F1.4, F2.1 |
@@ -363,6 +374,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Gram–Schmidt | Building an orthonormal basis by removing from each column its parts along the earlier ones; the classical form loses orthogonality on ill-conditioned matrices, the modified form less so. | A3.4 |
 | Grid approximation | Computing a posterior by evaluating prior × likelihood on many parameter values and normalizing. | A6.5 |
 | Grid search | Trying every combination of hyperparameter values from a grid. | B4.3 |
+| Grouped convolution | A convolution whose channels are split into $g$ groups, each output group seeing only its input group: $g$ times fewer weights; $g = C_{\text{in}}$ is depthwise. | D1.4 |
 | Group k-fold | Cross-validation that keeps all rows of a group (a user, a patient) in the same fold. | B4.3 |
 | Group sequential design | An experiment with a few planned interim looks, each with a stricter threshold so the total false-positive rate stays at $\alpha$. | A6.3b |
 | Grouped-query attention (GQA) | Attention where groups of query heads share key and value heads, shrinking the KV cache. | F2.5 |
@@ -403,6 +415,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Idempotent | A matrix with $\mathbf{P}^2 = \mathbf{P}$: applying it twice is the same as once, like every projection. | A2.4 |
 | Identity matrix | $\mathbf{I}$: ones on the diagonal, zeros elsewhere; $\mathbf{A}\mathbf{I} = \mathbf{A}$. | A2.2 |
 | i.i.d. | Independent and identically distributed: draws that do not influence each other and share one distribution. | A5.4 |
+| im2col | Copying every receptive-field patch of an input into a row of a matrix, so a convolution becomes one matrix multiplication (at about $k^2$ times the memory). | D1.1 |
 | Implicit feedback | User signals such as clicks and views, which show interest but not dislike. | B6.1 |
 | Impurity (tree node) | How mixed a node's targets are: Gini or entropy for classes, variance for numbers; a split is chosen to lower it the most. | B3.1 |
 | Impurity-based importance | Mean decrease in impurity (MDI): a tree feature's summed, weighted impurity decreases; computed on training data and biased towards many-valued features. | B3.4 |
@@ -425,6 +438,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Inverse matrix | $\mathbf{A}^{-1}$ with $\mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$; exists only for square full-rank matrices. | A2.2 |
 | Inverse-CDF sampling | Draw $u$ uniform on $[0, 1)$ and return $F^{-1}(u)$; for classes, the first one whose running total exceeds $u$. | A5.2 |
 | Inverted dropout | Dropout that scales the surviving activations by $1/(1 - p)$ during training, so the expected activation is unchanged and evaluation needs no correction. | C3.5 |
+| Inverted residual | MobileNetV2's block: a 1×1 conv expands the channels, a depthwise 3×3 filters, a linear 1×1 projects back down, with the shortcut between the narrow ends. | D1.4 |
 | IoU | Intersection over union: the overlap of two boxes or masks divided by their union. | D2.3 |
 | Irreducible error | The noise variance $\sigma^2$ in $y = f(x) + \varepsilon$: the part of the test error no model can remove. | B4.5 |
 | Isolation forest | Anomaly detection that scores points by how few random splits isolate them. | B5.6 |
@@ -552,6 +566,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Matrix factorization | Approximating a matrix as a product of two low-rank matrices (users × factors, factors × items). | B6.1 |
 | Matrix multiplication | $(\mathbf{A}\mathbf{B})_{ij} = \sum_k A_{ik} B_{kj}$; shapes `(n, d) @ (d, k) -> (n, k)`. | A2.2 |
 | Maximum margin | The SVM's goal: the separating boundary farthest from the nearest points of each class. | B2.5 |
+| Max pooling | Pooling that outputs the largest value of each window; its gradient goes only to that position. | D1.2 |
 | MCP | Model Context Protocol: an open protocol for exposing tools, resources and prompts to LLM applications. | I3.2 |
 | MDP | Markov decision process: states, actions, transition probabilities, rewards and a discount factor. | H1.1 |
 | Mean squared error (MSE) | The average squared difference between predictions and targets. | B4.2, A5.5 |
@@ -582,6 +597,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | MRR | Mean reciprocal rank: the average of 1 / (rank of the first relevant result). | B6.2, I2.4 |
 | Multi-agent system | Several LLM agents with different roles coordinated by an orchestrator or by messages. | I3.4 |
 | Multi-head attention | Running several attention operations in parallel on different learned projections and concatenating them. | F1.1 |
+| Multiply–add (MAC) | One multiplication plus one addition, $a \leftarrow a + xw$; the unit CNN costs are usually counted in (1 MAC ≈ 2 FLOPs). | D1.4 |
 | Multi-query attention (MQA) | Attention where all query heads share one key head and one value head. | F2.5 |
 | Multinomial naive Bayes | Naive Bayes for count features (word counts): each class is a bag of words with its own word probabilities. | B2.4 |
 | Multiple comparisons | Running many tests inflates the chance of false positives unless corrected. | A6.3b |
@@ -669,6 +685,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Platt scaling | Recalibrating scores with a one-feature logistic regression, $\sigma(as + b)$, fitted on held-out rows. | B4.1 |
 | Plug-in principle | Using the empirical distribution of the sample in place of the unknown population; the basis of the bootstrap. | A6.2 |
 | Point estimate | A single number computed from data as the best guess of an unknown quantity. | A6.2 |
+| Pointwise convolution | A 1×1 convolution: a dense layer applied at every pixel that mixes channels without looking at neighbours. | D1.4 |
 | Popularity bias | A recommender's tendency to over-expose already popular items, reinforced when it is trained on what it showed. | B6.1 |
 | Posterior | $P(\text{hypothesis} \mid \text{evidence})$ or $p(\boldsymbol{\theta} \mid \text{data})$: the belief after seeing the evidence. | A5.3, A6.5 |
 | Posterior predictive | The distribution of future data averaged over the posterior, wider than plugging in one estimate. | A6.5 |
@@ -682,6 +699,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Probability density function (pdf) | Probability per unit of $x$ for a continuous variable; probabilities are areas under it, and it can exceed 1. | A5.2 |
 | Probability mass function (pmf) | $P(X = x)$ for each value of a discrete variable; the values add up to 1. | A5.2 |
 | Problem statement | The framing of an ML task: unit of prediction, target, prediction time, action, metric and baseline. | B1.1 |
+| Projection shortcut | A 1×1 convolution (with the block's stride, plus BatchNorm) on a residual connection, used where the block changes the channels or resolution. | D1.3 |
 | Proper scoring rule | A score (log-loss, Brier) whose expected value is optimized by reporting the true probability. | B4.1 |
 | Prosecutor's fallacy | Mistaking $P(\text{evidence} \mid \text{hypothesis})$ for $P(\text{hypothesis} \mid \text{evidence})$. | A5.3 |
 | Proxy (feature) | A feature correlated with a sensitive attribute (postcode for race, relationship for sex) that lets a model use it indirectly. `[RAI]` | B4.6 |
@@ -866,6 +884,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Specification gaming | Satisfying the literal objective in an unintended way; the general form of reward hacking. `[RAI]` | H2.4 |
 | Specificity | $P(\text{negative} \mid \text{condition absent})$, the true negative rate. | A5.3, B4.1 |
 | Spectral theorem | A real symmetric matrix has real eigenvalues and an orthonormal basis of eigenvectors: $\mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$. | A3.1 |
+| Squeeze-and-excitation (SE) | A block that pools each channel to one number, passes them through a small MLP with sigmoid output and rescales the channels by the result. | D1.4 |
 | Standard basis vectors | $\mathbf{e}_1, \dots, \mathbf{e}_d$: a 1 in one position and 0 elsewhere; the columns of $\mathbf{I}$. | A2.1 |
 | Standard deviation | The square root of the variance, in the units of the variable: the typical distance from the mean. | A5.1 |
 | Standard error | The standard deviation of an estimate across repeated samples; $\sigma/\sqrt{n}$ for a sample mean. | A5.1, A5.4 |
@@ -914,6 +933,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Training set | Rows a model's parameters are fitted on. | B1.1 |
 | Train/serve skew | A feature computed differently in training and in production, so the model sees different inputs live. | B1.3, J2.2 |
 | Train/test contamination | Leakage through a fitting step (scaler, selector, encoder) that learned from the evaluation rows. | B1.4 |
+| Translation equivariance | Shifting the input shifts the output by the same amount: $f(\text{shift}(\mathbf{x})) = \text{shift}(f(\mathbf{x}))$; convolutions have it (up to stride and borders). | D1.1 |
+| Translation invariance | Shifting the input does not change the output at all; a CNN gets it only partly, from pooling, GAP and augmentation. | D1.2 |
 | TreeSHAP | An algorithm that computes exact SHAP values for tree ensembles in polynomial time; interventional or tree-path-dependent variants. | B3.4 |
 | True risk | A model's expected loss on new data from the same source; estimated by the empirical risk on held-out rows. | B1.1 |
 | t-SNE | A non-linear 2-D embedding that preserves local neighbourhoods; distances between clusters mean little. | B5.5 |
@@ -981,6 +1002,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Vectorization | Replacing Python loops with whole-array operations. | A1.2 |
 | Vector–Jacobian product (VJP) | $\bar{\mathbf{y}}^\top\mathbf{J}$: what one reverse-mode step computes, without forming $\mathbf{J}$. | A4.3, C1.3, C1.4 |
 | Velocity (momentum) | Momentum's buffer: a decaying sum of past gradients that the parameters move along. | C3.1 |
+| VGG | A CNN family (Simonyan and Zisserman, 2014) of uniform 3×3 conv stacks with channels doubling at each pooling; VGG-16 has 138 million parameters. | D1.3 |
 | View (NumPy, PyTorch) | An array or tensor that shares memory with another; basic slicing, `.view` and `.T` return one. | A1.2, C2.1 |
 | Virtual environment | A project-local Python installation with its own packages (`.venv/`). | A1.1 |
 | Vision-language model (VLM) | A model that takes images and text as input and generates text. | G2.3 |
@@ -997,6 +1019,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Warmup | Starting with a small learning rate and increasing it over the first steps. | C3.2 |
 | Watermarking | Embedding a detectable signal in generated content to mark it as synthetic. `[RAI]` | G2.4 |
 | Weight decay | Shrinking weights a little at each step; equivalent to L2 regularization for plain SGD. | C3.5, C3.1 |
+| Weight sharing | Using the same weights at every position (a convolution) or every time step (an RNN), so the parameter count does not grow with input size. | D1.1 |
 | weights_only | The `torch.load` option (default `True` since PyTorch 2.6) that only rebuilds tensors and plain types, refusing pickled code. | C2.3 |
 | Welch's t-test | The two-sample t-test that does not assume equal variances; the default. | A6.3a |
 | Wilson interval | A confidence interval for a proportion that stays inside $[0, 1]$ and works near 0 and 1. | A6.2 |

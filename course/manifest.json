@@ -4742,7 +4742,7 @@
         "C3.4-lesson",
         "C4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.1",
       "level": "Core",
       "rai": false
@@ -4757,7 +4757,7 @@
       "depends_on": [
         "D1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.1",
       "level": "Core",
       "rai": false
@@ -4773,7 +4773,7 @@
         "D1.1-lab",
         "D1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.1",
       "level": "Core",
       "rai": false
@@ -4798,7 +4798,7 @@
         "C4.3-lesson",
         "D1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.2",
       "level": "Core",
       "rai": false
@@ -4813,7 +4813,7 @@
       "depends_on": [
         "D1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.2",
       "level": "Core",
       "rai": false
@@ -4829,7 +4829,7 @@
         "D1.2-lab",
         "D1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.2",
       "level": "Core",
       "rai": false
@@ -4854,7 +4854,7 @@
         "C4.3-lesson",
         "D1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.3",
       "level": "Core",
       "rai": false
@@ -4869,7 +4869,7 @@
       "depends_on": [
         "D1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.3",
       "level": "Core",
       "rai": false
@@ -4885,7 +4885,7 @@
         "D1.3-lab",
         "D1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.3",
       "level": "Core",
       "rai": false
@@ -4910,7 +4910,7 @@
         "C4.3-lesson",
         "D1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.4",
       "level": "Depth",
       "rai": false
@@ -4925,7 +4925,7 @@
       "depends_on": [
         "D1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.4",
       "level": "Depth",
       "rai": false
@@ -4941,7 +4941,7 @@
         "D1.4-lab",
         "D1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.4",
       "level": "Depth",
       "rai": false
@@ -4960,7 +4960,7 @@
         "D1.4-lesson",
         "P4-brief"
       ],
-      "status": "todo",
+      "status": "done",
       "project": "P5",
       "due_week": 18
     },
@@ -4987,7 +4987,7 @@
       "depends_on": [
         "D1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.3"
     },
     {
@@ -5000,7 +5000,7 @@
       "depends_on": [
         "PAPER-2015_resnet-guide"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "D1.3"
     },
     {
@@ -5016,7 +5016,7 @@
         "D1.3-lesson",
         "D1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W17-quiz-answers",
@@ -5028,7 +5028,7 @@
       "depends_on": [
         "W17-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W17-cheatsheet",
@@ -5043,7 +5043,7 @@
         "D1.3-lesson",
         "D1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "D2.1-lesson",
