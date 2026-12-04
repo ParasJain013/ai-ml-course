@@ -25,7 +25,7 @@ It is not the learner's solution; it fixes what the numbers should look like.
   head-only warm-up epoch), a schedule, choices made on validation, and validation accuracy against epochs.
 - **An honest ablation.** Three settings, augmentation applied in the training loader only (validation and test get the
   deterministic resize + centre crop), the seeds stated, mean ± standard deviation over 3 seeds with a GPU (or 1 seed on
-  CPU, said plainly), and a conclusion that respects the noise: on ~150 validation images, one image is 0.7 points, so a
+  CPU, said plainly), and a conclusion that respects the noise: on ~177 validation images, one image is 0.6 points, so a
   1–2-point difference between settings with one seed is not evidence.
 - **One test evaluation.** The setting chosen on validation, evaluated once; accuracy with a 95% bootstrap CI next to both
   baselines; macro-F1 if the classes are imbalanced.
@@ -43,12 +43,60 @@ It is not the learner's solution; it fixes what the numbers should look like.
 
 ## Reference approach and expected numbers
 
-**Not yet run.** `reference_run.py` needs the Oxford-IIIT Pet images (about 800 MB, `data/oxford_pets/`), which had not finished
-downloading when week 17 was generated. The manifest keeps `P5-reference` as `todo` until the script has run and its real
-output is pasted here. No numbers are given until then; do not estimate them for a review.
+Real output (`uv run python answers/projects/P5/reference_run.py`, CPU, 1 seed; `~` lines vary by machine):
 
-What to check once the numbers exist: the majority baseline near $1/6 \approx 0.17$ (the breeds have about 200 images each); the frozen
-baseline well above it; fine-tuning at or above the frozen baseline; the confusion concentrated in the two look-alike groups.
+```text
+== M0: data and split ==
+1177 images of 6 breeds; split train 823, val 177, test 177
+per breed (train/val/test): {'Abyssinian': (138, 30, 30), 'Bengal': (140, 30, 30), 'Egyptian_Mau': (133, 28, 29), 'american_bulldog': (140, 30, 30), 'american_pit_bull_terrier': (140, 30, 30), 'staffordshire_bull_terrier': (132, 29, 28)}
+majority-class baseline ('american_bulldog'): val acc 0.1695, test acc 0.1695
+images (1177, 3, 144, 144) uint8, cached at data/oxford_pets/p5_ref_144.pt
+near-duplicate check: test images with a training image within 0.02 mean abs. difference: 0 of 177
+
+== frozen-feature baseline ==
+frozen resnet18 + logistic regression: val acc 0.7966, test acc 0.8362
+~ embeddings + fit: 11.3 s
+
+== fine-tuning: augmentation ablation ==
+aug none         val acc by epoch 0.559 0.791 0.774 0.774 0.774
+~ none: 117 s
+aug basic        val acc by epoch 0.571 0.819 0.797 0.791 0.797
+~ basic: 119 s
+aug basic+mixup  val acc by epoch 0.559 0.774 0.791 0.780 0.780
+~ basic+mixup: 123 s
+
+== test set, once ==
+chosen on validation: aug 'basic'; test acc 0.8701 (95% bootstrap CI 0.819-0.915, n = 177)
+against: majority 0.1695, frozen features 0.8362
+confusion matrix (rows true, columns predicted): ['Abyssinian', 'Bengal', 'Egyptian_Mau', 'american_bulldog', 'american_pit_bull_terrier', 'staffordshire_bull_terrier']
+[[25  1  1  1  1  1]
+ [ 1 28  1  0  0  0]
+ [ 0  2 27  0  0  0]
+ [ 0  0  0 29  0  1]
+ [ 0  0  0  3 24  3]
+ [ 0  1  0  1  5 21]]
+species cat: n = 89, accuracy 0.8989
+species dog: n = 88, accuracy 0.8409
+confident mistake: staffordshire_bull_terrier_101 true staffordshire_bull_terrier -> american_pit_bull_terrier (p = 0.97)
+confident mistake: Egyptian_Mau_15 true Egyptian_Mau -> Bengal (p = 0.86)
+confident mistake: staffordshire_bull_terrier_86 true staffordshire_bull_terrier -> american_bulldog (p = 0.83)
+confident mistake: american_pit_bull_terrier_176 true american_pit_bull_terrier -> staffordshire_bull_terrier (p = 0.80)
+confident mistake: Abyssinian_50 true Abyssinian -> Egyptian_Mau (p = 0.71)
+
+== done ==
+~ elapsed: 399.1 s
+```
+
+**What these numbers say, and how to use them in a review.**
+
+- **Majority baseline 0.17**, as expected for six nearly balanced breeds ($1/6 \approx 0.167$). A learner's number far from this means the split or the labels are off.
+- **The frozen baseline is strong: 0.797 on validation, 0.836 on test.** This is the surprise a good README should report. ImageNet features already separate most of these breeds. A learner whose frozen baseline is near 0.2–0.4 almost certainly has a preprocessing bug (missing normalization, $[0, 255]$ inputs, BatchNorm in train mode).
+- **The ablation does not separate the settings.** On 177 validation images, one image is 0.56 points. The final-epoch spread (none 0.774, basic 0.797, Mixup 0.780) is 4 images. With one seed that is noise, and "basic" was picked only because it was highest. All three peak at epoch 2 and then drift down a little, a hint of overfitting with 823 training images. Mixup did not help in 5 epochs, which fits the usual finding that it needs longer training to pay off. A submission that declares a winner from these gaps loses the ablation's "within the noise" marks.
+- **Fine-tuning versus the frozen baseline on test: 0.870 against 0.836.** That is 6 images. The 95% CI of the fine-tuned model (0.819–0.915) contains the frozen baseline's number. The honest reading is "at least as good, probably a little better, not shown at this sample size". On validation the two are equal (0.797 and 0.797). Test is higher than validation for both models, which is sampling noise in 177 images, not a property of the test set.
+- **Errors concentrate where the brief predicted.** Of 23 test errors, 13 are between the three dog breeds, 8 of them american pit bull terrier ↔ staffordshire bull terrier. 6 are between the three cats; Bengal and Egyptian Mau account for 3 of these, and the other 3 involve Abyssinian. Only 4 cross species, and 3 of those are Abyssinians predicted as dogs, worth showing as images (one guess: unusual pose or crop; check, don't assume). Dogs are harder than cats (0.84 against 0.90, about 88 images each, CIs overlap). The most confident mistake (p = 0.97) is a staffordshire called a pit bull. A strong error analysis notes that this pair is hard even for people, and that some labels may be debatable.
+- **Near-duplicate check found 0 of 177** at a mean absolute difference of 0.02 on 144-px images. This is a cheap check that catches exact and resized copies. It will not catch two different photos of the same animal, so a learner should state that limit rather than claim "no leakage".
+
+What not to hold the learner to: the exact numbers. With a different split seed, resolution or schedule, expect differences of several points. Check the pattern instead: a majority baseline near 0.17, a frozen baseline around 0.8, fine-tuning at or a little above it, ablation differences within a few images, and confusion inside the two look-alike groups.
 
 ## Rubric
 
