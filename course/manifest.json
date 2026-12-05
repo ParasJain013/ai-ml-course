@@ -6036,7 +6036,7 @@
         "E2.3-lesson",
         "E2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.1",
       "level": "Core",
       "rai": false
@@ -6051,7 +6051,7 @@
       "depends_on": [
         "F1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.1",
       "level": "Core",
       "rai": false
@@ -6067,7 +6067,7 @@
         "F1.1-lab",
         "F1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.1",
       "level": "Core",
       "rai": false
@@ -6102,7 +6102,7 @@
         "E2.4-lesson",
         "F1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.2",
       "level": "Core",
       "rai": false
@@ -6117,7 +6117,7 @@
       "depends_on": [
         "F1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.2",
       "level": "Core",
       "rai": false
@@ -6133,7 +6133,7 @@
         "F1.2-lab",
         "F1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.2",
       "level": "Core",
       "rai": false
@@ -6167,7 +6167,7 @@
         "E2.3-lesson",
         "E2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.3",
       "level": "Core",
       "rai": false
@@ -6182,7 +6182,7 @@
       "depends_on": [
         "F1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.3",
       "level": "Core",
       "rai": false
@@ -6198,7 +6198,7 @@
         "F1.3-lab",
         "F1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.3",
       "level": "Core",
       "rai": false
@@ -6235,7 +6235,7 @@
         "F1.2-lesson",
         "F1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.4",
       "level": "Core",
       "rai": false
@@ -6250,7 +6250,7 @@
       "depends_on": [
         "F1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.4",
       "level": "Core",
       "rai": false
@@ -6266,7 +6266,7 @@
         "F1.4-lab",
         "F1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.4",
       "level": "Core",
       "rai": false
@@ -6281,7 +6281,7 @@
       "depends_on": [
         "F1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.1"
     },
     {
@@ -6294,7 +6294,7 @@
       "depends_on": [
         "PAPER-2017_attention_is_all_you_need-guide"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F1.1"
     },
     {
@@ -6310,7 +6310,7 @@
         "F1.3-lesson",
         "F1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W21-quiz-answers",
@@ -6322,7 +6322,7 @@
       "depends_on": [
         "W21-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W21-cheatsheet",
@@ -6337,7 +6337,7 @@
         "F1.3-lesson",
         "F1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "F2.2-lesson",

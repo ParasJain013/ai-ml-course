@@ -141,9 +141,11 @@ or Kaggle GPU; how to use those is under "Running Part F on a free GPU" at the e
   validation loss, convert validation loss to nats per character (total nats divided by the number of
   characters, so token-level and character-level models can be compared), and sample with
   temperature. CPU default: 4 layers, `d = 128`, 4 heads, block size 128, BPE vocabulary of about
-  2,000, roughly 1–2M parameters, about 2,000 steps in a few minutes. `GPU_SCALE`: 6 layers, `d = 384`,
-  6 heads, block size 256 (about 10M parameters) with mixed precision (C4.2): fp16 with a gradient
-  scaler on a T4, which has no bf16 support (VERIFY the GPU you are given).
+  2,000, 1.07M parameters, 800 steps of 16 blocks in about 3 minutes on the course laptop (a step of
+  32 blocks takes about 0.4 s there, so P6's 2,000 steps of 32 take 10–20 minutes and are run outside
+  the lab). `GPU_SCALE`: 6 layers, `d = 384`, 6 heads, block size 256 (11.5M parameters), batch 64,
+  5,000 steps, with mixed precision (C4.2): fp16 with a gradient scaler on a T4, which has no bf16
+  support (VERIFY the GPU you are given). (Updated 2026-12-05 to match the lab's measured CPU time.)
 
 **Paper:** *Attention Is All You Need* (Vaswani et al., 2017), with its reading guide in `papers/`.
 Read sections 3.1–3.5 (the architecture, attention, positional encoding) and the "Why self-attention"

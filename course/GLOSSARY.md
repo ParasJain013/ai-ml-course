@@ -108,6 +108,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Backward hook | A function registered with `module.register_full_backward_hook` that PyTorch calls during `backward()` with the gradients of the module's outputs and inputs; Grad-CAM uses it to read the gradient of a class score with respect to a layer's output. | D2.5 |
 | BatchNorm trap | Freezing a backbone's weights but leaving it in `train()` mode, so BatchNorm's running statistics keep updating on the new data and change the "frozen" features. | D2.1 |
 | Box regression | Predicting offsets $(t_x, t_y, t_w, t_h)$ that move and rescale an anchor or proposal into the final box. | D2.3 |
+| Byte-level BPE | BPE whose base vocabulary is the 256 byte values, so any UTF-8 text can be encoded and nothing is ever out of vocabulary; unseen scripts fall back to one token per byte. | F1.3 |
 
 ## C
 
@@ -385,6 +386,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Gaussian mixture model (GMM) | A density modelled as a weighted sum of Gaussians; soft clustering. | B5.3 |
 | Gaussian naive Bayes | Naive Bayes for continuous features: one normal distribution per class and feature. | B2.4 |
 | Gauss–Jordan elimination | Inverting a matrix by row-reducing $[\mathbf{M} \mid \mathbf{I}]$ to $[\mathbf{I} \mid \mathbf{M}^{-1}]$. | A2.2 |
+| GELU | Gaussian error linear unit, $z\,\Phi(z)$ with $\Phi$ the standard normal CDF: a smooth ReLU used in transformer MLPs. | F1.2 |
 | Generalization | How well a model performs on new data from the same distribution, not just its training data. | B1.1 |
 | Generalization gap | The difference between a model's error on new data and on its training data. | B1.1, B4.5 |
 | Generative model | A model of how each class produces the data, $p(\mathbf{x} \mid y)\,p(y)$, turned into $p(y \mid \mathbf{x})$ by Bayes' theorem (naive Bayes, GMMs); in Part G, a model that samples new data. | B2.4, G1.1 |
@@ -534,6 +536,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Lag feature | A past value of a time series used as a feature for predicting a later value. | B6.3 |
 | Lagrangian | $f(\mathbf{x}) - \lambda(h(\mathbf{x}) - c)$: the objective plus multiplier times constraint, whose stationary points solve a constrained problem. | A4.5 |
 | LambdaRank | A learning-to-rank objective that pushes pairs of items apart in proportion to how much swapping them would change NDCG. | B6.2 |
+| Language-model head | The final linear layer of a language model, mapping each position's hidden vector `(d,)` to logits over the vocabulary `(V,)`; often tied to the token embedding. | F1.4 |
 | Laplace distribution | Density $\frac{1}{2b}e^{-\lvert x - \mu\rvert/b}$: sharper peak and heavier tails than a Gaussian; its NLL is the absolute error. | A5.5, B2.2 |
 | Laplace smoothing | Adding a pseudo-count $\alpha$ (usually 1) to every count so no estimated probability is zero: $(N_{cw} + \alpha)/(N_c + \alpha V)$. | B2.4 |
 | Latency | The time from a request to its response; reported as percentiles (p50, p95). | I4.3 |
@@ -546,6 +549,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Leaf (tree) | A terminal node of a decision tree; it predicts the class shares (classification) or the mean target (regression) of its training rows. | B3.1 |
 | Leaf tensor | A tensor created directly (not computed from others), typically with `requires_grad=True`; the only kind that keeps `.grad` by default. | C2.1 |
 | Leaf-wise growth | Growing a tree by always splitting the leaf with the largest gain anywhere in the tree, up to a leaf budget (LightGBM's `num_leaves`). | B3.3 |
+| Learned positional embedding | A trainable table with one vector per position up to a maximum length, added to the token embeddings (GPT-2); positions beyond the table have no vector. | F1.2 |
 | Learning curve | Training and validation score plotted against training-set size (or epochs). | B4.5 |
 | Learning rate | $\eta$: the step size of gradient descent. | A4.4 |
 | Learning to rank | Training a model on (query or user, item, relevance) rows to order items, with a ranking objective such as LambdaRank. | B6.2 |
@@ -621,6 +625,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Median absolute deviation (MAD) | The median of $\lvert x_i - \text{median}\rvert$; times 1.4826 it estimates $\sigma$ robustly. | A6.1 |
 | Medical-test trap | A positive result from an accurate test for a rare condition is still most likely a false positive, because of the base rate. | A5.3 |
 | Memory (agent) | State an agent carries across steps or sessions: the conversation, notes or retrieved facts. | I3.1 |
+| Merge list | The ordered list of pairs a BPE tokenizer merged during training; encoding applies them in this order, so the list is the tokenizer. | F1.3 |
 | Mini-batch | A small random subset of the training data used to estimate the gradient for one step. | A4.4 |
 | Minimum detectable effect (MDE) | The smallest true effect an experiment of a given size detects with the planned power. | A6.3b |
 | Minimum-norm solution | Of all least-squares solutions of an underdetermined or collinear system, the one with the smallest length; what `lstsq`, the pseudo-inverse and gradient descent from zero return. | B1.5, A2.4 |
@@ -729,6 +734,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Perceptron convergence theorem | On linearly separable data the perceptron rule makes a finite number of mistakes and stops (Novikoff, 1962); otherwise it never stops. | C1.1 |
 | Perceptron rule | On a mistake ($y\,(\mathbf{w}^\top\mathbf{x} + b) \le 0$, labels $\pm1$), update $\mathbf{w} \mathrel{+}= \eta y\mathbf{x}$ and $b \mathrel{+}= \eta y$. | C1.1 |
 | Perfect separation | A feature that splits the classes exactly, so the logistic-regression MLE weights grow without bound. | A5.5, B2.1 |
+| Permutation equivariance | Shuffling a function's inputs shuffles its outputs the same way and changes nothing else; self-attention without positions or a mask has this property. | F1.1 |
 | Perplexity (t-SNE) | $e^{H}$ of each point's neighbour distribution (entropy in nats): the effective number of neighbours t-SNE gives every point. | B5.5 |
 | Pickle | Python's object serialization format; unpickling can call arbitrary functions, so loading an untrusted pickle runs untrusted code. | C2.3 |
 | Piecewise linear function | A function that is linear on each of several regions, with creases between them; every ReLU network is one. | C1.1 |
@@ -739,9 +745,12 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Point estimate | A single number computed from data as the best guess of an unknown quantity. | A6.2 |
 | Pointwise convolution | A 1×1 convolution: a dense layer applied at every pixel that mixes channels without looking at neighbours. | D1.4 |
 | Popularity bias | A recommender's tendency to over-expose already popular items, reinforced when it is trained on what it showed. | B6.1 |
+| Post-LN | The original transformer block, $\operatorname{LN}(\mathbf{x} + f(\mathbf{x}))$: LayerNorm on the residual path; needs learning-rate warmup to train deep stacks. | F1.2 |
 | Posterior | $P(\text{hypothesis} \mid \text{evidence})$ or $p(\boldsymbol{\theta} \mid \text{data})$: the belief after seeing the evidence. | A5.3, A6.5 |
 | Posterior predictive | The distribution of future data averaged over the posterior, wider than plugging in one estimate. | A6.5 |
 | Power (statistical) | The probability that a test rejects $H_0$ when a given real effect exists; $1 - \beta$. | A6.3a, A6.3b |
+| Pre-LN | The transformer block $\mathbf{x} + f(\operatorname{LN}(\mathbf{x}))$, with a final LayerNorm after the last block: the residual path stays an identity, so deep stacks train stably (GPT-2 onwards). | F1.2 |
+| Pre-tokenization | Splitting text into word-like chunks (letters with a leading space, numbers, punctuation, whitespace) with a regular expression before BPE, so merges never cross chunk boundaries. | F1.3 |
 | Precision–recall curve | Precision plotted against recall as the threshold varies; summarized by average precision. | B4.1 |
 | Pre-registration | Writing down the hypotheses, metrics, sample size and analysis before seeing the data. | A6.3b |
 | Principal component | A direction of greatest remaining variance in centred data: an eigenvector of the covariance matrix, equivalently a right singular vector of the centred data. | B5.4 |
@@ -814,6 +823,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Quantization | Storing weights (and sometimes activations) in fewer bits to save memory and time. | F3.4, J2.1 |
 | Quasi-identifier | A column that is harmless alone but identifies people in combination with others (birth date, postcode, sex). | B1.2 |
 | Quasi-Newton method | An optimizer that builds an estimate of the curvature from successive gradients to take better-scaled steps (lbfgs, scikit-learn's default for logistic regression). | B2.1 |
+| Query, key, value | The three learned projections of each token in attention: the query is matched against every key to produce weights, and the values are averaged with those weights. | F1.1, E2.4 |
 
 ## R
 
@@ -853,6 +863,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Residual | Observed minus fitted value, $y_i - \hat{y}_i$; for a projection, $\mathbf{b} - \mathbf{p}$. | A2.4, B1.5, B3.3 |
 | Residual connection | Adding a block's input to its output, $\mathbf{x} + f(\mathbf{x})$, so gradients flow through deep networks. | D1.3, F1.2 |
 | Residual plot | Residuals plotted against fitted values or a feature; any pattern means the model is missing something. | A2.4, B4.2 |
+| Residual stream | The running sum of a transformer's residual connections, width $d_{\text{model}}$ throughout: each block reads it (after LayerNorm) and adds its output back. | F1.2 |
 | ResNet | A CNN family built from residual blocks. | D1.3 |
 | Resampling | Changing class frequencies by over-sampling the rare class or under-sampling the common one. | B4.4 |
 | Responsibility | In a mixture model, the posterior probability $\gamma_{ik} = P(z_i = k \mid \mathbf{x}_i)$ that component $k$ generated example $i$; computed by Bayes' rule in EM's E-step. | B5.3 |
@@ -933,6 +944,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Simpson's paradox | A comparison that holds in every subgroup and reverses when the groups are pooled, because the mix differs. | A6.1 |
 | Singular matrix | A square matrix with no inverse: dependent columns, determinant 0. | A2.2, A2.3 |
 | Singular value, singular vector | In $\mathbf{A}\mathbf{v}_j = \sigma_j\mathbf{u}_j$: $\sigma_j \ge 0$ is how much $\mathbf{A}$ stretches the input direction $\mathbf{v}_j$ into the output direction $\mathbf{u}_j$. | A3.2 |
+| Sinusoidal positional encoding | Fixed position vectors of sines and cosines at geometrically spaced frequencies, $\sin(p\,\omega_i)$ and $\cos(p\,\omega_i)$ with $\omega_i = 10000^{-2i/d}$, added to the token embeddings. | F1.2 |
 | Skewness | $\mathbb{E}[((X - \mu)/\sigma)^3]$: lopsidedness; 0 if symmetric, positive with a long right tail. | A5.4, A6.1 |
 | Skill score | $1 - \text{model error}/\text{baseline error}$: 0 means no better than the baseline, 1 means perfect. | B6.3 |
 | Skip-gram | word2vec's objective: predict context words from the centre word. | E1.3 |
@@ -941,6 +953,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Soft-thresholding | $S(a, t) = \operatorname{sign}(a)\max(\lvert a\rvert - t, 0)$: shrink towards zero by $t$ and stop at zero; the lasso's coordinate update. | B2.2 |
 | Softmax | $\operatorname{softmax}(\mathbf{z})_k = e^{z_k} / \sum_j e^{z_j}$: turns logits into probabilities. | C1.4 |
 | Spearman correlation | $\rho$: Pearson correlation of the ranks; measures monotonic trend and resists outliers. | A6.1 |
+| Special token | A token added to the vocabulary directly (for example `<|endoftext|>` or a chat-role marker), never produced by merges; must not be produced from untrusted user text. | F1.3, E1.1 |
 | Specification gaming | Satisfying the literal objective in an unintended way; the general form of reward hacking. `[RAI]` | H2.4 |
 | Specificity | $P(\text{negative} \mid \text{condition absent})$, the true negative rate. | A5.3, B4.1 |
 | Spectral theorem | A real symmetric matrix has real eigenvalues and an orthonormal basis of eigenvectors: $\mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$. | A3.1 |
@@ -994,6 +1007,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Tensor (PyTorch) | An n-dimensional array (storage, shape, strides, dtype, device) that can record operations for autograd. | C2.1 |
 | Test set | Rows used once, at the end, to report the chosen model's performance (also holdout set). | B1.1 |
 | Time-series split | Expanding-window validation: each fold trains on all rows before a block and validates on that block. | B4.3 |
+| Tokens per character | Number of tokens divided by number of characters on a text: a tokenizer's compression on that kind of text, which sets cost and how much text fits in a context window. | F1.3 |
 | Top-k accuracy | The share of examples whose true class is among the model's $k$ highest-scoring classes. | C2.2 |
 | Topological order | A listing of a graph's nodes in which every node comes after all of its inputs; reversed, it is the order of the backward pass. | C1.3 |
 | TPE | Tree-structured Parzen estimator: Bayesian search that proposes settings where the density of good trials exceeds that of bad ones (Optuna's default). | B4.3 |
@@ -1095,6 +1109,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Watermarking | Embedding a detectable signal in generated content to mark it as synthetic. `[RAI]` | G2.4 |
 | Weight decay | Shrinking weights a little at each step; equivalent to L2 regularization for plain SGD. | C3.5, C3.1 |
 | Weight sharing | Using the same weights at every position (a convolution) or every time step (an RNN), so the parameter count does not grow with input size. | D1.1 |
+| Weight tying | Using the token-embedding matrix `(V, d)` also as the output layer's weight, which saves $Vd$ parameters. | F1.4 |
 | weights_only | The `torch.load` option (default `True` since PyTorch 2.6) that only rebuilds tensors and plain types, refusing pickled code. | C2.3 |
 | Welch's t-test | The two-sample t-test that does not assume equal variances; the default. | A6.3a |
 | Wilson interval | A confidence interval for a proportion that stays inside $[0, 1]$ and works near 0 and 1. | A6.2 |
