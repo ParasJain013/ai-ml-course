@@ -26,6 +26,7 @@ dependencies = [
     "torch==2.14.1",
     "torchvision==0.29.1",
     "torchmetrics==1.9.0",
+    "pycocotools==2.0.11",  # torchmetrics MeanAveragePrecision (D2.3) needs a COCO backend
     "pillow==12.3.0",
     # Parts E, F, G, J: NLP, transformers, fine-tuning, generative and multimodal models
     "gensim==4.4.0",

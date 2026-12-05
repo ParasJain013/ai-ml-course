@@ -48,6 +48,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Average pooling | Pooling that outputs the mean of each window; its gradient spreads equally over the window. | D1.2 |
 | Average precision | $\sum_k (R_k - R_{k-1})P_k$: precision averaged over the positives in score order; the usual PR-AUC estimate, with the prevalence as its baseline. | B4.1 |
 | Axis | One dimension of an array; axis 0 runs down the rows, axis 1 across the columns. | A1.2 |
+| Anchor box | A preset box (one of several sizes and aspect ratios at each feature-map position) that a detector scores and adjusts with predicted offsets. | D2.3 |
 
 ## B
 
@@ -98,6 +99,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Brier score | The mean squared error of predicted probabilities, $\frac1n\sum(\hat{p}_i - y_i)^2$; a proper scoring rule, baseline $\pi(1 - \pi)$. | B4.1 |
 | Broadcasting | NumPy's rule for combining arrays of different shapes by virtually repeating size-1 axes. | A1.2, C1.3 |
 | Buffer (PyTorch) | A tensor registered on an `nn.Module` with `register_buffer`: saved in the `state_dict` and moved by `.to()`, but not trained (batch norm's running statistics). | C2.1 |
+| Backward hook | A function registered with `module.register_full_backward_hook` that PyTorch calls during `backward()` with the gradients of the module's outputs and inputs; Grad-CAM uses it to read the gradient of a class score with respect to a layer's output. | D2.5 |
+| BatchNorm trap | Freezing a backbone's weights but leaving it in `train()` mode, so BatchNorm's running statistics keep updating on the new data and change the "frozen" features. | D2.1 |
+| Box regression | Predicting offsets $(t_x, t_y, t_w, t_h)$ that move and rescale an anchor or proposal into the final box. | D2.3 |
 
 ## C
 
@@ -192,6 +196,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Custom autograd Function | A `torch.autograd.Function` subclass with a hand-written `forward` and `backward`, called through `.apply`; checked with `gradcheck`. | C2.1 |
 | CutMix | Augmentation that pastes a patch of one image into another and mixes the labels by area. | D2.2 |
 | Cyclic encoding | Encoding a periodic value (hour, month) as the sine and cosine of an angle, so the ends of the cycle are neighbours. | B1.3 |
+| Catastrophic forgetting | Losing what a pretrained network knew when fine-tuning moves its weights too far, for example with a large learning rate and a random new head. | D2.1 |
+| Class activation map (CAM) | The heat map $\text{ReLU}(\sum_k w_{ck}\mathbf{A}^k)$: the last linear layer's weights for class $c$ applied to the last convolutional maps of a network with global average pooling; Grad-CAM's special case. | D2.5 |
+| Counterfactual test | Changing only one feature of an input (a background, a word) and measuring how the prediction changes. | D2.5 |
 
 ## D
 
@@ -259,6 +266,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Dual problem (SVM) | The SVM rewritten in terms of one multiplier $\alpha_i$ per training point; it uses the data only through dot products, which enables kernels. | B2.5 |
 | Dummy variable trap | One-hot columns for every category plus an intercept column: the columns are linearly dependent. | A2.3, B1.3 |
 | Dynamic programming (RL) | Computing exact values or policies from a known model of the environment by repeated Bellman updates. | H1.2 |
+| Discriminative learning rates | Different learning rates for different parts of a network, typically about 10× lower for the pretrained backbone than for the new head. | D2.1 |
+| Dice loss (soft) | $1 - 2\sum p y / (\sum p + \sum y)$ on predicted probabilities: a differentiable Dice that is not dominated by background pixels. | D2.4 |
 
 ## E
 
@@ -339,6 +348,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Full rank | A matrix whose rank equals the smaller of its two dimensions. | A2.3 |
 | Function calling | See tool use. | I1.4 |
 | Fused operation | Several mathematical steps implemented as one node with its own forward and backward (softmax + cross-entropy), for stability, speed and memory. | C1.4 |
+| Faster R-CNN | A two-stage detector: a backbone (often with an FPN), a region proposal network, RoI Align, and a head that classifies each proposal and refines its box. | D2.3 |
+| Feature pyramid network (FPN) | Feature maps at several resolutions, combined top-down, so a detector finds small objects on fine maps and large ones on coarse maps. | D2.3 |
+| Flip rate | The share of inputs whose prediction changes when only a suspected feature is changed; near 0 for a model that ignores the feature. | D2.5 |
 
 ## G
 
@@ -383,6 +395,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Guardrail metric | An experiment metric that must not get worse (latency, errors), checked alongside the primary metric. | A6.3b |
 | Guardrails | Checks on an LLM system's inputs and outputs that block or fix unsafe or invalid content. `[RAI]` | I4.1 |
 | Gymnasium | The standard Python API for RL environments (`reset`, `step`). | H1.3 |
+| Group DRO | Distributionally robust optimization over groups: training to minimize the worst group's loss instead of the average. | D2.5 |
 
 ## H
 
@@ -445,6 +458,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Isotonic regression | Fitting the best non-decreasing step function; used to recalibrate scores into probabilities on held-out rows. | B4.1 |
 | Item-based collaborative filtering | Predicting a user's rating of an item from their own ratings of the most similar items. | B6.1 |
 | IVFFlat | An index that clusters vectors and searches only the nearest clusters. | I2.2 |
+| ImageNet normalization | Subtracting the ImageNet channel means $(0.485, 0.456, 0.406)$ and dividing by the standard deviations $(0.229, 0.224, 0.225)$: the input contract of ImageNet-pretrained models. | D2.1 |
+| Interpolated precision | $\tilde{P}(r) = \max_{r' \ge r} P(r')$: the precision–recall curve made monotone before it is integrated into AP. | D2.3 |
 
 ## J
 
@@ -456,6 +471,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Joint distribution | The probabilities $p(x, y)$ of every pair of values of two random variables. | A5.1 |
 | JSON schema | A machine-readable description of the structure a JSON value must have. | I1.3 |
 | Jupyter | An interactive notebook environment that runs code in cells. | A1.1 |
+| Jaccard index | Intersection over union of two sets; on pixels, the segmentation IoU. | D2.4 |
 
 ## K
 
@@ -540,6 +556,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | LR range test | Increasing the learning rate over one short run to find the range where loss falls fastest. | C3.2 |
 | LSTM | Long short-term memory: an RNN cell with input, forget and output gates and a cell state. | E2.2 |
 | LU factorization | Writing a square matrix (with rows reordered) as lower-triangular times upper-triangular; what `np.linalg.solve` computes. | A2.3, A3.4 |
+| Label-preserving transform | An augmentation that changes the input but not its correct label (a flipped cat is a cat; a flipped "b" is a "d"). | D2.2 |
 
 ## M
 
@@ -603,6 +620,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Multiple comparisons | Running many tests inflates the chance of false positives unless corrected. | A6.3b |
 | Multivariate Gaussian | $\mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$: a Gaussian over vectors, with mean `(d,)` and covariance `(d, d)`. | A5.2 |
 | Mutual information | $I(X; Y) = H(Y) - H(Y \mid X)$: how much knowing $X$ reduces uncertainty about $Y$; 0 only under independence. | A6.4, B3.1 |
+| Mask R-CNN | Faster R-CNN with an extra head that predicts a mask inside each detected box: instance segmentation. | D2.4 |
 
 ## N
 
@@ -746,6 +764,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Pseudo-inverse | $\mathbf{X}^+ = \mathbf{V}\boldsymbol{\Sigma}^+\mathbf{U}^\top$ (invert the nonzero singular values); $\mathbf{X}^+\mathbf{y}$ is the minimum-norm least-squares solution. | A3.2 |
 | Pseudo-random number generator | A deterministic algorithm whose output looks random; the seed sets its starting state. | A1.1 |
 | PSI | Population stability index: a drift score comparing binned distributions of a feature. | J2.2 |
+| Panoptic segmentation | Segmentation that gives every pixel a class and also separates the instances of countable objects. | D2.4 |
+| Pixel accuracy | The fraction of pixels whose predicted class is correct; misleading when the object is small. | D2.4 |
 
 ## Q
 
@@ -824,6 +844,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Rule of succession | With a flat prior, the probability that the next trial succeeds after $k$ of $n$ is $(k + 1)/(n + 2)$. | A6.5 |
 | Rule of three | After 0 events in $n$ trials, $3/n$ is roughly the upper end of a 95% interval for the rate. | A6.2 |
 | Running statistics (BatchNorm) | Exponential moving averages of the batch means and (unbiased) variances, stored as buffers during training and used in eval mode. | C3.4 |
+| Random resized crop | Augmentation that cuts out a box of random area and aspect ratio and resizes it to the input size. | D2.2 |
+| Region proposal network (RPN) | Stage 1 of Faster R-CNN: scores every anchor as object or not and refines it, producing proposals for stage 2. | D2.3 |
+| RoI Align | Cropping a fixed-size feature grid (e.g. 7×7) for each proposal with bilinear sampling, without rounding coordinates. | D2.3 |
 
 ## S
 
@@ -914,6 +937,10 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Symmetry breaking | Initializing weights randomly so that hidden units start different; units that start identical get identical gradients and stay identical. | C1.2, C3.3 |
 | System of linear equations | Equations $\mathbf{A}\mathbf{x} = \mathbf{b}$ that are linear in the unknowns $\mathbf{x}$. | A2.3 |
 | System prompt | Instructions given to an LLM that set its role and rules for the conversation. | I1.1 |
+| Shortcut learning | A model relying on a feature that predicts the label in the training data but not in deployment (a background, a scanner marker). `[RAI]` | D2.5 |
+| Skip connection (U-Net) | Concatenating an encoder feature map into the decoder at the same resolution, so fine spatial detail reaches the output. | D2.4 |
+| Soft label | A target that is a probability vector rather than one-hot, as produced by Mixup and CutMix; trained with soft cross-entropy. | D2.2 |
+| Spurious correlation | A correlation between a feature and the label that holds in the collected data but not in general. `[RAI]` | D2.5 |
 
 ## T
 
@@ -970,6 +997,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Trustworthiness | An embedding-quality score in [0, 1] that penalizes each point's embedding neighbours by how far down its input-space neighbour ranking they sit; 1 = no intruders. | B5.5 |
 | Tukey's fences | $[Q_1 - 1.5\,\mathrm{IQR},\ Q_3 + 1.5\,\mathrm{IQR}]$: values outside are flagged as possible outliers. | A6.1 |
 | Type I and type II errors | A false positive (rejecting a true $H_0$, rate $\alpha$) and a false negative (missing a real effect, rate $\beta$). | A6.3a |
+| Test-time augmentation | Averaging a model's predictions over several augmented copies of each test input. | D2.2 |
+| Transposed convolution | An upsampling layer in which each input pixel stamps a scaled copy of the kernel onto the output; output size $(n - 1)s - 2p + k$. | D2.4 |
+| Two-stage detector | A detector that first proposes regions, then classifies and refines each one (Faster R-CNN); a one-stage detector predicts boxes directly in one pass. | D2.3 |
 
 ## U
 
@@ -1025,6 +1055,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Wilson interval | A confidence interval for a proportion that stays inside $[0, 1]$ and works near 0 and 1. | A6.2 |
 | word2vec | Learning word embeddings by predicting words from their context (skip-gram, CBOW). | E1.3 |
 | Workflow (vs agent) | A fixed sequence of LLM and code steps, chosen when the path is known in advance. | I3.1 |
+| Worst-group error | The highest error rate among the groups of a per-group table, reported next to the average. `[RAI]` | D2.5 |
 
 ## X–Z
 
