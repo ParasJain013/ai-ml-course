@@ -167,8 +167,9 @@ serve with ONNX in J2.1 (D1.4).
   regression on them; (b) train only a new final layer in PyTorch; (c) fine-tune the last residual
   stage, then the whole network, with a 10× smaller learning rate on the backbone. Also train the
   same network from random initialization. Plot validation accuracy against training time for all
-  four. Show what happens when you forget the ImageNet mean/std normalization. CPU default: 1,000
-  images, embeddings cached to `data/`, 2 epochs. `GPU_SCALE`: full dataset, 224×224, 10 epochs.
+  four. Show what happens when you forget the ImageNet mean/std normalization. CPU default: 999
+  images (5 breeds), resized images cached to `data/`, embeddings computed once per run (so the
+  timing comparison is honest), 3 epochs. `GPU_SCALE`: full dataset, 224×224, 10 epochs.
 - **D2.2:** random resized crop, horizontal flip and brightness/contrast jitter from scratch on
   tensors, then Mixup and CutMix from scratch, including the mixed labels and the loss for soft
   targets. Visualize a grid of augmented images with their mixed labels, and check your Mixup and
@@ -181,15 +182,16 @@ serve with ONNX in J2.1 (D1.4).
   precision–recall curve (B4.1), integrate it, and average over classes and thresholds; check it
   against `torchmetrics` on a toy set of predictions. Then fine-tune torchvision's
   `fasterrcnn_mobilenet_v3_large_320_fpn` (VERIFY the name) on Penn-Fudan, plot predictions before
-  and after, and report mAP. CPU default: 1 epoch on 60 images at 320 px, a few minutes.
-  `GPU_SCALE`: the full set, a ResNet-50 FPN backbone, 10 epochs.
+  and after, and report mAP. CPU default: 2 epochs on 60 training images at 320 px (the last 50
+  images are validation), a few minutes. `GPU_SCALE`: 120 training images, a ResNet-50 FPN
+  backbone, 10 epochs.
 - **D2.4:** pixel accuracy, IoU and Dice from scratch, with a toy example where pixel accuracy is 95%
   and the model is useless (the B4.4 imbalance lesson, per pixel). A small U-Net from scratch in
   PyTorch: encoder, decoder with transposed convolutions, and the skip connections that carry
   detail. Train it on Oxford-IIIT Pet masks (foreground versus background) at 64×64, then remove the
   skip connections and compare the masks. Finally, run a pretrained Mask R-CNN in inference only on a
-  few images to see instance masks. CPU default: 64×64, 1,000 images, 3 epochs. `GPU_SCALE`:
-  128×128, the full dataset, 20 epochs.
+  few images to see instance masks. CPU default: 64×64, 1,000 images, 10 epochs.
+  `GPU_SCALE`: 128×128, the full dataset, 20 epochs.
 - **D2.5 (Depth):** Grad-CAM from scratch with forward and backward hooks on the last convolutional
   stage, checked visually on the D2.1 model. Then a dataset-bias experiment: build a training set in
   which one class almost always has a particular background colour, train a classifier, and show
