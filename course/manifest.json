@@ -5411,7 +5411,7 @@
         "C1.4-lesson",
         "C2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.1",
       "level": "Core",
       "rai": false
@@ -5426,7 +5426,7 @@
       "depends_on": [
         "E1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.1",
       "level": "Core",
       "rai": false
@@ -5442,7 +5442,7 @@
         "E1.1-lab",
         "E1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.1",
       "level": "Core",
       "rai": false
@@ -5469,7 +5469,7 @@
         "C1.4-lesson",
         "C2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.2",
       "level": "Core",
       "rai": false
@@ -5484,7 +5484,7 @@
       "depends_on": [
         "E1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.2",
       "level": "Core",
       "rai": false
@@ -5500,7 +5500,7 @@
         "E1.2-lab",
         "E1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.2",
       "level": "Core",
       "rai": false
@@ -5527,7 +5527,7 @@
         "C1.4-lesson",
         "C2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.3",
       "level": "Core",
       "rai": false
@@ -5542,7 +5542,7 @@
       "depends_on": [
         "E1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.3",
       "level": "Core",
       "rai": false
@@ -5558,7 +5558,7 @@
         "E1.3-lab",
         "E1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.3",
       "level": "Core",
       "rai": false
@@ -5586,7 +5586,7 @@
         "C2.1-lesson",
         "E1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.4",
       "level": "Depth",
       "rai": true
@@ -5601,7 +5601,7 @@
       "depends_on": [
         "E1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.4",
       "level": "Depth",
       "rai": true
@@ -5617,7 +5617,7 @@
         "E1.4-lab",
         "E1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.4",
       "level": "Depth",
       "rai": true
@@ -5632,7 +5632,7 @@
       "depends_on": [
         "E1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.3"
     },
     {
@@ -5645,7 +5645,7 @@
       "depends_on": [
         "PAPER-2013_word2vec-guide"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E1.3"
     },
     {
@@ -5661,7 +5661,7 @@
         "E1.3-lesson",
         "E1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W19-quiz-answers",
@@ -5673,7 +5673,7 @@
       "depends_on": [
         "W19-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W19-cheatsheet",
@@ -5688,7 +5688,7 @@
         "E1.3-lesson",
         "E1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "E2.1-lesson",

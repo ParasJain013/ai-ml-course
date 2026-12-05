@@ -49,6 +49,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Average precision | $\sum_k (R_k - R_{k-1})P_k$: precision averaged over the positives in score order; the usual PR-AUC estimate, with the prevalence as its baseline. | B4.1 |
 | Axis | One dimension of an array; axis 0 runs down the rows, axis 1 across the columns. | A1.2 |
 | Anchor box | A preset box (one of several sizes and aspect ratios at each feature-map position) that a detector scores and adjusts with predicted offsets. | D2.3 |
+| Analogy (word vectors) | Answering "a is to b as c is to ?" with the word nearest by cosine to b − a + c, excluding a, b and c; a fragile benchmark for embeddings. | E1.3 |
 
 ## B
 
@@ -199,6 +200,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Catastrophic forgetting | Losing what a pretrained network knew when fine-tuning moves its weights too far, for example with a large learning rate and a random new head. | D2.1 |
 | Class activation map (CAM) | The heat map $\text{ReLU}(\sum_k w_{ck}\mathbf{A}^k)$: the last linear layer's weights for class $c$ applied to the last convolutional maps of a network with global average pooling; Grad-CAM's special case. | D2.5 |
 | Counterfactual test | Changing only one feature of an input (a background, a word) and measuring how the prediction changes. | D2.5 |
+| CBOW (continuous bag of words) | word2vec's other objective: predict the centre word from the average of its context words' vectors. | E1.3 |
+| Character n-gram | A substring of n characters of a word (fastText marks the word's start and end with < and >). | E1.4 |
+| Contextual embedding | A token vector computed by a model that reads the whole sequence, so the same word gets different vectors in different sentences. | F2.1, E1.3 |
 
 ## D
 
@@ -268,6 +272,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Dynamic programming (RL) | Computing exact values or policies from a known model of the environment by repeated Bellman updates. | H1.2 |
 | Discriminative learning rates | Different learning rates for different parts of a network, typically about 10× lower for the pretrained backbone than for the new head. | D2.1 |
 | Dice loss (soft) | $1 - 2\sum p y / (\sum p + \sum y)$ on predicted probabilities: a differentiable Dice that is not dominated by background pixels. | D2.4 |
+| Distributional hypothesis | Words that appear in similar contexts have similar meanings ("a word is known by the company it keeps"). | E1.3 |
+| Document frequency (df) | The number of documents in a corpus that contain a term at least once. | E1.2 |
 
 ## E
 
@@ -396,6 +402,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Guardrails | Checks on an LLM system's inputs and outputs that block or fix unsafe or invalid content. `[RAI]` | I4.1 |
 | Gymnasium | The standard Python API for RL environments (`reset`, `step`). | H1.3 |
 | Group DRO | Distributionally robust optimization over groups: training to minimize the worst group's loss instead of the average. | D2.5 |
+| Gender direction | A direction in embedding space along which definitional pairs (she/he, woman/man) differ; the first principal component of the pairs, each centred on its midpoint. | E1.4 |
+| GloVe | Word vectors fitted so that their dot products predict the logarithm of global word co-occurrence counts. | E1.4 |
 
 ## H
 
@@ -418,6 +426,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Hybrid search | Combining keyword (full-text) and vector search results. | I2.2 |
 | Hyperparameter | A setting chosen before training (learning rate, depth), not learned from data. | B4.3 |
 | Hypothesis test | A procedure that decides whether data are surprising enough under a null hypothesis to reject it. | A6.3a |
+| Hard debiasing | Removing a bias direction from words that should be neutral ("neutralize") and equalizing definitional pairs; zeroes the projection but leaves the bias recoverable. | E1.4 |
+| Hashing trick | Mapping a huge or open set of features (such as character n-grams) to a fixed number of rows with a hash function, accepting some collisions. | E1.4 |
+| Hierarchical softmax | A softmax replaced by about log2 V binary decisions along a tree over the vocabulary. | E1.3 |
 
 ## I
 
@@ -460,6 +471,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | IVFFlat | An index that clusters vectors and searches only the nearest clusters. | I2.2 |
 | ImageNet normalization | Subtracting the ImageNet channel means $(0.485, 0.456, 0.406)$ and dividing by the standard deviations $(0.229, 0.224, 0.225)$: the input contract of ImageNet-pretrained models. | D2.1 |
 | Interpolated precision | $\tilde{P}(r) = \max_{r' \ge r} P(r')$: the precision–recall curve made monotone before it is integrated into AP. | D2.3 |
+| Inverse document frequency (idf) | A term weight that is large for terms in few documents and small for terms in most; scikit-learn's default is ln((1 + n)/(1 + df)) + 1. | E1.2 |
 
 ## J
 
@@ -680,6 +692,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Overfitting | Fitting noise in the training data, so training error is low but test error is high. | B4.5 |
 | Overflow and underflow | A result too large for the float type becomes `inf`; one too close to 0 becomes 0. `exp` overflows above 709.78 in float64 and 88.72 in float32. | A3.4, C1.4 |
 | Oversampling | Repeating (or synthesizing) minority-class rows in the training data; duplicating a row $k$ times equals giving it weight $k$. | B4.4 |
+| OOV rate (out-of-vocabulary) | The share of tokens in new text that are not in the vocabulary and map to `<unk>` (or are dropped). | E1.1 |
 
 ## P
 
@@ -766,6 +779,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | PSI | Population stability index: a drift score comparing binned distributions of a feature. | J2.2 |
 | Panoptic segmentation | Segmentation that gives every pixel a class and also separates the instances of countable objects. | D2.4 |
 | Pixel accuracy | The fraction of pixels whose predicted class is correct; misleading when the object is small. | D2.4 |
+| Padding mask | A boolean `(B, L)` tensor marking which positions of a padded batch are real tokens; built from the sequence lengths. | E1.1, E2.1 |
 
 ## Q
 
@@ -941,6 +955,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Skip connection (U-Net) | Concatenating an encoder feature map into the decoder at the same resolution, so fine spatial detail reaches the output. | D2.4 |
 | Soft label | A target that is a probability vector rather than one-hot, as produced by Mixup and CutMix; trained with soft cross-entropy. | D2.2 |
 | Spurious correlation | A correlation between a feature and the label that holds in the collected data but not in general. `[RAI]` | D2.5 |
+| Sparse matrix | A matrix stored as its non-zero entries and their positions (CSR, COO); how bag-of-words and TF-IDF matrices fit in memory. | E1.2 |
+| Static embedding | One fixed vector per word type, whatever the context (word2vec, GloVe, fastText). | E1.3 |
+| Subsampling (word2vec) | Randomly dropping occurrences of very frequent words before training, keeping each with probability about sqrt(t / f). | E1.3 |
 
 ## T
 
@@ -1017,6 +1034,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Unit vector | A vector of length 1: $\mathbf{a} / \lVert\mathbf{a}\rVert_2$. | A1.5 |
 | Universal approximation theorem | A network with one hidden layer of enough units can approximate any continuous function on a bounded region (Cybenko 1989, Hornik 1991); it says nothing about how many units or how to find the weights. | C1.1 |
 | uv | The Python package and environment manager this course uses. | A1.1 |
+| Unicode normalization (NFKC) | Rewriting text so that equivalent character sequences become identical (composed accents, compatibility characters such as fullwidth letters). | E1.1 |
 
 ## V
 
@@ -1037,6 +1055,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Virtual environment | A project-local Python installation with its own packages (`.venv/`). | A1.1 |
 | Vision-language model (VLM) | A model that takes images and text as input and generates text. | G2.3 |
 | Vision Transformer (ViT) | A transformer that treats image patches as tokens. | G2.1 |
+| Vocabulary | The table of kept tokens and their integer ids, with reserved ids such as `<pad>` and `<unk>`; fitted on training text only. | E1.1 |
 
 ## W
 
@@ -1056,6 +1075,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | word2vec | Learning word embeddings by predicting words from their context (skip-gram, CBOW). | E1.3 |
 | Workflow (vs agent) | A fixed sequence of LLM and code steps, chosen when the path is known in advance. | I3.1 |
 | Worst-group error | The highest error rate among the groups of a per-group table, reported next to the average. `[RAI]` | D2.5 |
+| WEAT (word embedding association test) | A test of whether two sets of target words differ in their cosine similarity to two sets of attribute words, with an effect size and a permutation p-value. | E1.4 |
 
 ## X–Z
 
@@ -1067,3 +1087,4 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | XOR problem | Four points no single line can separate ($(0,1), (1,0)$ positive; $(0,0), (1,1)$ negative); the classic proof that one layer is not enough. | C1.1 |
 | Yates' correction | A continuity correction SciPy applies by default to 2×2 chi-square tests; it makes them slightly conservative. | A6.3a |
 | Zero-shot classification | Classifying into labels the model was not trained on, for example by comparing CLIP image and text embeddings. | G2.2 |
+| Zipf's law | In natural text, a word's frequency is roughly proportional to 1 / rank: a few very frequent words and a long tail of rare ones. | E1.1 |
