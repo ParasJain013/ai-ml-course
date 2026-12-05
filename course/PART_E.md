@@ -212,11 +212,13 @@ the embedding-bias audit as a model-card section from here on (E1.4).
   (watch the gate ordering in PyTorch's weight layout: VERIFY in the docs). Swap them into the E2.1
   character model and compare loss curves for RNN, LSTM and GRU at the same parameter count. A
   synthetic long-memory task ("copy the first token after 50 steps of noise") on which the vanilla
-  RNN fails and the LSTM succeeds; plot the forget-gate activations to see what it learned. Finally,
-  an LSTM sentiment classifier on IMDB with padding, masking and `pack_padded_sequence`, compared
-  with your E1.2 TF-IDF baseline. Expect it **not** to beat TF-IDF clearly on the CPU budget; the
-  lesson explains why, and that is the honest result. `GPU_SCALE`: full IMDB, pretrained GloVe
-  initialization from E1.4, 5 epochs.
+  RNN fails and the LSTM succeeds once its forget-gate bias starts the memory open (in the lab, bias
+  2; the default and bias 1 stay at chance); look at the forget gates and the cell states to see what
+  it learned. Finally, an LSTM sentiment classifier on IMDB with padding, masking and
+  `pack_padded_sequence`, compared with your E1.2 TF-IDF baseline. Expect it **not** to beat TF-IDF
+  clearly on the CPU budget; the lesson explains why, and that is the honest result. CPU default:
+  E1.2's 8,000 / 2,000 split, the last 200 tokens of each review, 3 epochs. `GPU_SCALE`: full IMDB,
+  pretrained GloVe initialization from E1.4, 5 epochs.
 - **E2.3:** a GRU encoder–decoder on two synthetic tasks: reversing a string of digits, and
   translating human-written dates ("16 Oct 2026", "October 16th, 2026") into ISO format
   ("2026-10-16"). Implement `<sos>` / `<eos>` handling, teacher forcing with a ratio you can change,
@@ -224,9 +226,10 @@ the embedding-bias audit as a model-card section from here on (E1.4).
   fixed-context bottleneck. Compare teacher forcing ratios 1.0, 0.5 and 0.0 on training speed and
   test accuracy, and show an example of exposure bias (one early error derails the rest). Write a
   short beam-search decoder (beam width 3) and compare with greedy; F2.4 returns to decoding in
-  depth. CPU default: 10,000 pairs, 3 epochs, a few minutes. `GPU_SCALE`: an English–French
+  depth. CPU default: 10,000 pairs, 3 epochs for dates and 6 for reversal, a few minutes.
+  `GPU_SCALE`: 50,000 pairs, 20 epochs (30 for reversal), hidden 256. An English–French
   sentence-pair set (for example the Tatoeba pairs used in the PyTorch seq2seq tutorial; VERIFY the
-  source), 20 epochs.
+  source) is left as a stretch in the lab's "Try this".
 - **E2.4:** add Bahdanau attention to the E2.3 decoder. Write it from scratch: the additive score
   `vᵀ tanh(W_s s_{t-1} + W_h h_i)`, masked softmax over the encoder positions (padding must get zero
   weight), and the context vector `Σ α_i h_i`, with an assertion on every shape. Retrain on the date

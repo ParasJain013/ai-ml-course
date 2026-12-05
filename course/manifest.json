@@ -5711,7 +5711,7 @@
         "E1.1-lesson",
         "E1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.1",
       "level": "Core",
       "rai": false
@@ -5726,7 +5726,7 @@
       "depends_on": [
         "E2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.1",
       "level": "Core",
       "rai": false
@@ -5742,7 +5742,7 @@
         "E2.1-lab",
         "E2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.1",
       "level": "Core",
       "rai": false
@@ -5769,7 +5769,7 @@
         "E1.3-lesson",
         "E2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.2",
       "level": "Core",
       "rai": false
@@ -5784,7 +5784,7 @@
       "depends_on": [
         "E2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.2",
       "level": "Core",
       "rai": false
@@ -5800,7 +5800,7 @@
         "E2.2-lab",
         "E2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.2",
       "level": "Core",
       "rai": false
@@ -5827,7 +5827,7 @@
         "E1.3-lesson",
         "E2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.3",
       "level": "Core",
       "rai": false
@@ -5842,7 +5842,7 @@
       "depends_on": [
         "E2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.3",
       "level": "Core",
       "rai": false
@@ -5858,7 +5858,7 @@
         "E2.3-lab",
         "E2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.3",
       "level": "Core",
       "rai": false
@@ -5885,7 +5885,7 @@
         "E1.3-lesson",
         "E2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.4",
       "level": "Core",
       "rai": false
@@ -5900,7 +5900,7 @@
       "depends_on": [
         "E2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.4",
       "level": "Core",
       "rai": false
@@ -5916,7 +5916,7 @@
         "E2.4-lab",
         "E2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "E2.4",
       "level": "Core",
       "rai": false
@@ -5935,7 +5935,7 @@
         "E2.4-lesson",
         "P5-brief"
       ],
-      "status": "todo",
+      "status": "done",
       "project": "P6",
       "due_week": 22
     },
@@ -5949,7 +5949,7 @@
       "depends_on": [
         "P6-brief"
       ],
-      "status": "todo",
+      "status": "done",
       "project": "P6"
     },
     {
@@ -5965,7 +5965,7 @@
         "E2.3-lesson",
         "E2.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W20-quiz-answers",
@@ -5977,7 +5977,7 @@
       "depends_on": [
         "W20-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W20-cheatsheet",
@@ -5992,7 +5992,7 @@
         "E2.3-lesson",
         "E2.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "PART_E-cheatsheet",
@@ -6005,7 +6005,7 @@
         "W19-cheatsheet",
         "W20-cheatsheet"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "F1.1-lesson",

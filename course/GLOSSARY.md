@@ -13,6 +13,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 |---|---|---|
+| Additive attention | Bahdanau's attention score $e_i = \mathbf{v}^\top\tanh(\mathbf{W}_s\mathbf{s} + \mathbf{W}_h\mathbf{h}_i)$: a one-hidden-layer network that scores how well encoder state $\mathbf{h}_i$ matches decoder state $\mathbf{s}$. | E2.4 |
 | AlexNet | The 8-layer CNN (Krizhevsky, Sutskever, Hinton, 2012) that won ImageNet 2012 by a wide margin using GPUs, ReLU, dropout and data augmentation. | D1.3 |
 | All-gather | A collective operation in which every worker contributes a piece and every worker receives all the pieces; the second half of a ring all-reduce. | C4.4 |
 | All-reduce | A collective operation in which every worker contributes an array and every worker receives their sum (or mean); how data-parallel training averages gradients. | C4.4 |
@@ -39,6 +40,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Artifact (MLOps) | A file produced by a run, such as a model, a plot or a dataset snapshot, stored with the run that made it. | J1.1 |
 | Associativity (matrix product) | $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$: the bracketing changes the cost, not the result. | A2.2 |
 | Attention | A mechanism that computes a weighted average of values, with weights from how well a query matches each key. | E2.4, F1.1 |
+| Attention weights | The softmax of the attention scores over the unmasked positions: non-negative and summing to 1; plotted as output step × input position they form an attention map. | E2.4, F1.1 |
 | Augmentation | Creating modified training examples (flips, crops, colour shifts) so a model learns invariances and overfits less. | D2.2 |
 | Augmented matrix | A matrix with extra columns appended, such as $[\mathbf{A} \mid \mathbf{b}]$ or $[\mathbf{A} \mid \mathbf{I}]$, so row operations act on both parts. | A2.2, A2.3 |
 | Autocast | PyTorch's context manager that runs selected operations in a lower-precision dtype for mixed precision. | C4.2 |
@@ -85,6 +87,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Bias model (recommenders) | The baseline rating prediction $\mu + b_u + b_i$: global mean plus a user and an item offset, estimated as damped means. | B6.1 |
 | Bias–variance trade-off | Test error splits into bias (too simple), variance (too sensitive to the training set) and noise. | B4.5 |
 | BIC | Bayesian information criterion, $-2\ell(\hat{\boldsymbol{\theta}}) + p\log n$: log-likelihood penalized by the number of parameters $p$; lower is better; used to choose $K$ for a GMM. | B5.3 |
+| Bidirectional RNN | Two RNNs, one reading left to right and one right to left, with their states concatenated so each position's state summarizes both sides. | E2.4 |
+| Bigram language model (character) | Predicts the next character from the current one only, using smoothed counts of adjacent pairs; the baseline every character model must beat. | E2.1 |
 | Binary cross-entropy with logits | Log-loss computed straight from the logit as $\max(z, 0) - yz + \log(1 + e^{-\lvert z\rvert})$, finite for any $z$ (PyTorch `BCEWithLogitsLoss`). | C1.4 |
 | Binomial distribution | The number of successes in $n$ independent Bernoulli trials. | A5.2 |
 | Bit | The unit of information with $\log_2$: the surprise of one fair coin flip. | A6.4 |
@@ -93,6 +97,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Boolean mask | An array of True/False values that selects the matching entries of an array or rows of a DataFrame. | A1.2, A1.3 |
 | Bootstrap | Estimating the uncertainty of a statistic by recomputing it on resamples drawn with replacement. | A6.2, B3.2 |
 | Border point | In DBSCAN, a non-core point within $\varepsilon$ of a core point; it joins that core's cluster. | B5.2 |
+| Bottleneck (seq2seq) | The limit of squeezing a whole input into one fixed-size context vector: accuracy falls as inputs get longer. | E2.3, E2.4 |
 | Bottleneck block | A residual block of 1×1 (reduce channels), 3×3, 1×1 (restore channels) convolutions, so the 3×3 runs at a quarter of the width; used in ResNet-50 and deeper. | D1.3 |
 | Box–Muller transform | Turning two uniform numbers into two independent standard normals through a random radius $\sqrt{-2\log u_1}$ and angle $2\pi u_2$. | A5.2 |
 | BPE (byte-pair encoding) | A subword tokenizer that repeatedly merges the most frequent adjacent pair of symbols. | F1.3 |
@@ -107,6 +112,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## C
 
 | Term | Definition | Taught in |
+| Cell state | The LSTM's memory vector $\mathbf{c}_t$, updated additively: $\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \mathbf{i}_t \odot \mathbf{g}_t$. | E2.2 |
+| Character-level language model | A language model whose tokens are single characters: it predicts the next character from the previous ones. | E2.1 |
 | Compute-bound | An operation limited by the hardware's arithmetic rate, because it does many FLOPs per byte it reads (a large matrix multiply). | C4.1 |
 |---|---|---|
 | Cache (backprop) | Values saved during the forward pass (inputs, activations) that the backward pass needs to compute local derivatives. | A4.3 |
@@ -170,11 +177,13 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Constrained optimization | Minimizing a function subject to equality or inequality constraints. | A4.5 |
 | Contamination (anomaly detection) | The expected share of anomalies, used only to set the score threshold (scikit-learn's `contamination`); it does not change the scores. | B5.6 |
 | Context assembly | Choosing, ordering and formatting retrieved chunks into the prompt within a token budget. | I2.3 |
+| Context vector | The summary of the input that a decoder reads: the encoder's final state in a plain seq2seq model, an attention-weighted average of all encoder states with attention. | E2.3, E2.4 |
 | Contiguous tensor | A tensor whose rows lie one after another in storage (strides `(c, 1)` for shape `(r, c)`); a transpose is not contiguous. | C2.1 |
 | Contrastive learning | Training embeddings so matching pairs are close and non-matching pairs are far apart. | G2.2 |
 | Convexity | A function is convex if every chord lies above it; then any local minimum is global. | A4.5 |
 | Convolution | Sliding a small kernel over an input and taking a weighted sum at each position. | D1.1 |
 | Coordinate descent | Minimizing one parameter at a time with the others held fixed, cycling until nothing changes; how the lasso is fitted. | B2.2 |
+| Copy task | A synthetic memory test: the model must output a symbol it saw a fixed number of steps earlier, with distractors in between. | E2.2 |
 | Copy-on-write | pandas 3 behaviour: every selection acts as a new object, so changing it never changes the original. | A1.3 |
 | Core point | In DBSCAN, a point with at least `min_samples` points (itself included) within distance $\varepsilon$. | B5.2 |
 | Correlation | A standardized measure (−1 to 1) of how two variables move together; not evidence of causation. | A6.1 |
@@ -207,6 +216,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## D
 
 | Term | Definition | Taught in |
+| Dot-product attention | Attention whose score is the dot product $\mathbf{s}^\top\mathbf{h}_i$ of query and key, with no parameters; divided by $\sqrt d$ in transformers. | E2.4, F1.1 |
 | Dynamic loss scaling | Loss scaling whose scale halves (and skips the step) when a gradient overflows and doubles after a run of good steps; `torch.amp.GradScaler`. | C4.2 |
 |---|---|---|
 | Damped trend | A Holt–Winters trend shrunk by $\phi^h$ ($0 < \phi < 1$) so that long-horizon forecasts level off. | B6.4 |
@@ -304,6 +314,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Eval mode | `model.eval()`: sets `training = False` on every module, so dropout is off and batch norm uses its running statistics. Does not stop gradients. | C2.2 |
 | Evals | Systematic tests that score an ML or LLM system against a fixed set of cases. | I2.4, I3.3 |
 | Evidence (Bayes) | $P(B)$, the normalizer in Bayes' theorem, computed with the law of total probability. | A5.3 |
+| Exact match | The share of outputs that equal the reference exactly, character for character. | E2.3 |
 | Exact test | A test that computes the p-value by listing every possible relabelling instead of sampling or approximating. | A6.3a |
 | Expanding window | Walk-forward validation in which every fold trains on all data before its forecast origin. | B6.3 |
 | Expectation | $\mathbb{E}[X]$: the probability-weighted average of a random variable. | A5.1 |
@@ -313,6 +324,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Exponential distribution | Waiting times between events at a constant rate $r$; density $re^{-rt}$, mean $1/r$. | A5.2 |
 | Exponential moving average (EMA) | A running average $m_t = \beta m_{t-1} + (1 - \beta)x_t$ that weights a value $k$ steps old by $\beta^k$ and remembers about $1/(1 - \beta)$ steps. | C3.1, C3.2 |
 | Exponential smoothing | Forecasting with exponentially decaying weights on past observations. | B6.4 |
+| Exposure bias | The mismatch between training on true prefixes (teacher forcing) and generating from the model's own outputs, so one early mistake can derail the rest. | E2.3 |
 
 ## F
 
@@ -342,6 +354,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | FlashAttention | An exact attention algorithm that avoids storing the full attention matrix by working in tiles. | F2.5 |
 | Forecast horizon | How many steps ahead a forecast is made; every feature must be at least this old. | B6.3 |
 | Forecast origin | The last time point whose value is known when a forecast is made. | B6.3 |
+| Forget gate | The LSTM gate $\mathbf{f}_t$ that scales the old cell state; its bias is often initialized to 1 or more so memory is kept by default. | E2.2 |
 | Forward and reverse KL | Minimizing $D_{\mathrm{KL}}(p \,\|\, q)$ makes $q$ cover all of $p$'s mass; minimizing $D_{\mathrm{KL}}(q \,\|\, p)$ makes it lock onto one mode. | A6.4, G1.2 |
 | Forward difference | $(f(x + h) - f(x)) / h$: a derivative estimate whose truncation error shrinks like $h$. | A4.1 |
 | Forward hook | A function registered with `module.register_forward_hook` that PyTorch calls with the module's input and output after every forward pass; used to record activations. | C3.3 |
@@ -366,6 +379,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Gamma distribution | A positive, right-skewed distribution; the mean of $n$ Exponential(1) draws is Gamma with shape $n$ and scale $1/n$. | A5.4 |
 | GAN | Generative adversarial network: a generator and a discriminator trained against each other. | G1.3 |
 | Garden of forking paths | The many analysis choices (metrics, subgroups, outlier rules) that inflate false positives when chosen after seeing the data; also p-hacking. | A6.3b |
+| Gate (RNN) | A vector of sigmoid outputs in (0, 1) multiplied elementwise with another vector, letting the network choose how much of it to pass. | E2.2 |
 | Gaussian (normal) distribution | The bell-shaped distribution $\mathcal{N}(\mu, \sigma^2)$. | A5.2 |
 | Gaussian elimination | Solving a linear system with row operations that clear the entries below the diagonal, then back substitution. | A2.3 |
 | Gaussian mixture model (GMM) | A density modelled as a weighted sum of Gaussians; soft clustering. | B5.3 |
@@ -390,6 +404,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Gradient clipping | Rescaling the whole gradient when its global norm exceeds a threshold: $\mathbf{g} \cdot \min(1, c/\lVert\mathbf{g}\rVert)$. | C4.3, E2.1 |
 | Gradient descent | Repeatedly stepping parameters against the gradient: $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\nabla\mathcal{L}$. | A4.4 |
 | Gram–Schmidt | Building an orthonormal basis by removing from each column its parts along the earlier ones; the classical form loses orthogonality on ill-conditioned matrices, the modified form less so. | A3.4 |
+| Greedy decoding | Generating by taking the most probable token at every step. | E2.3, F2.4 |
 | Grid approximation | Computing a posterior by evaluating prior × likelihood on many parameter values and normalizing. | A6.5 |
 | Grid search | Trying every combination of hyperparameter values from a grid. | B4.3 |
 | Grouped convolution | A convolution whose channels are split into $g$ groups, each output group seeing only its input group: $g$ times fewer weights; $g = C_{\text{in}}$ is depthwise. | D1.4 |
@@ -414,6 +429,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | He initialization | Weight initialization with variance $2 / d_{\text{in}}$, suited to ReLU layers. | C3.3 |
 | Hessian | The matrix of second partial derivatives $H_{ij} = \partial^2 f / \partial x_i \partial x_j$; its eigenvalues give the curvature in each direction. | A4.4, A4.5 |
 | Hidden layer | Any layer between the input and the output layer; it learns intermediate features. | C1.1 |
+| Hidden state | The vector an RNN carries from one time step to the next: $\mathbf{h}_t$, a fixed-size summary of the sequence so far. | E2.1 |
 | Hierarchical clustering | Building a tree of clusters by repeatedly merging (or splitting) groups. | B5.2 |
 | Hilbert matrix | $H_{ij} = 1/(i + j - 1)$: a standard example of a severely ill-conditioned matrix. | A3.4 |
 | Hinge loss | $\max(0, 1 - y z)$: the SVM loss that penalizes points inside the margin. | B2.5 |
@@ -453,6 +469,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Information gain | The drop in entropy from a parent node to its size-weighted children; the entropy version of a split's gain. | B3.1 |
 | Initialization | How weights are set before training; it controls whether signals vanish or explode. | C3.3 |
 | Inner join | A join that keeps only rows whose key appears in both tables. | A1.3 |
+| Input gate | The LSTM gate $\mathbf{i}_t$ that scales how much of the candidate $\mathbf{g}_t$ is written to the cell state. | E2.2 |
 | Instance segmentation | Labelling each pixel with the object instance it belongs to. | D2.4 |
 | Instruction tuning (SFT) | Supervised fine-tuning on instruction–response pairs so a base model follows instructions. | F3.1 |
 | Interaction feature | A feature built from two others (often their product) so the effect of one can depend on the other. | B1.3 |
@@ -573,6 +590,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## M
 
 | Term | Definition | Taught in |
+| Masked softmax | A softmax in which masked positions get the score $-\infty$ (weight exactly 0) and the remaining weights are renormalized. | E2.4, F1.1 |
 | Master weights | The float32 copy of the weights that mixed-precision training updates, so small updates are not rounded away in 16 bits. | C4.2 |
 | Memory-bound | An operation limited by memory bandwidth, because it does few FLOPs per byte it reads (elementwise operations, small-batch layers). | C4.1 |
 | Micro-batch | One of the small batches whose gradients are accumulated into one optimizer step. | C4.2 |
@@ -640,6 +658,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 |---|---|---|
 | Naive forecast | Forecasting every future value as the last observed value. | B6.3 |
 | Nat | The unit of information with the natural log; 1 nat = 1.443 bits. | A6.4 |
+| Nats per character | A language model's mean cross-entropy (natural log) per character of text; comparable across tokenizers, unlike loss per token. | E2.1, F2.2 |
 | Negative log-likelihood (NLL) | $-\sum_i \log p(x_i \mid \boldsymbol{\theta})$; minimizing it is MLE, and most training losses are an NLL. | A5.5 |
 | Nested cross-validation | An inner cross-validation tunes hyperparameters inside each fold of an outer one, which scores the whole tuning procedure on unseen rows. | B4.3 |
 | n-gram | A sequence of $n$ consecutive tokens. | E1.1 |
@@ -667,6 +686,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## O
 
 | Term | Definition | Taught in |
+| Output gate | The LSTM gate $\mathbf{o}_t$ that scales how much of $\tanh(\mathbf{c}_t)$ becomes the output $\mathbf{h}_t$. | E2.2 |
 | Overfit one batch | The test of training each new pipeline on one small batch until the loss is near zero; failure proves a bug in the model, loss or loop. | C4.3 |
 |---|---|---|
 | Object detection | Finding each object in an image as a class label and a bounding box. | D2.3 |
@@ -697,6 +717,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## P
 
 | Term | Definition | Taught in |
+| Packed sequence | PyTorch's `PackedSequence` (from `pack_padded_sequence`): a padded batch stored without its padding, so an RNN skips padded steps and returns each sequence's state at its last real token. | E2.2 |
 | Pinned memory | Page-locked host RAM that the GPU can copy from directly and asynchronously; `pin_memory=True` in a `DataLoader`. | C4.1 |
 | Pipeline parallelism | Placing different layers of a model on different devices and streaming micro-batches through them. | C4.4, F2.2 |
 |---|---|---|
@@ -746,7 +767,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Period (random number generator) | The number of draws before a generator's sequence starts repeating. | A1.1 |
 | Permutation importance | The drop in score when one feature's values are shuffled. | B3.4 |
 | Permutation test | A hypothesis test that builds the null distribution by shuffling labels. | A6.3a |
-| Perplexity | $\exp$(average cross-entropy per token); lower means the model is less surprised. | A6.4, F2.2 |
+| Perplexity | $\exp$(average cross-entropy per token); lower means the model is less surprised. | A6.4, F2.2, E2.1 |
 | pgvector | A PostgreSQL extension that stores vectors and runs similarity search. | I2.2 |
 | PII | Personally identifiable information: data that identifies a person. `[RAI]` | B1.2, I4.1 |
 | Pipeline (scikit-learn) | A chain of preprocessing steps and a model fitted and applied as one unit. | B1.3 |
@@ -779,7 +800,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | PSI | Population stability index: a drift score comparing binned distributions of a feature. | J2.2 |
 | Panoptic segmentation | Segmentation that gives every pixel a class and also separates the instances of countable objects. | D2.4 |
 | Pixel accuracy | The fraction of pixels whose predicted class is correct; misleading when the object is small. | D2.4 |
-| Padding mask | A boolean `(B, L)` tensor marking which positions of a padded batch are real tokens; built from the sequence lengths. | E1.1, E2.1 |
+| Padding mask | A boolean `(B, L)` tensor marking which positions of a padded batch are real tokens; built from the sequence lengths. | E1.1, E2.2, E2.4 |
 
 ## Q
 
@@ -799,6 +820,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Term | Definition | Taught in |
 | Rank (distributed) | The index of one process in a distributed job, from 0 to world size − 1; rank 0 usually logs and saves checkpoints. | C4.4 |
 | Reduce-scatter | A collective operation that sums arrays across workers and leaves each worker with one chunk of the sum; the first half of a ring all-reduce. | C4.4 |
+| Reset gate | The GRU gate $\mathbf{r}_t$ that scales how much of the old state enters the candidate. | E2.2 |
 | Ring all-reduce | An all-reduce in which workers in a circle pass chunks to a neighbour (reduce-scatter, then all-gather); each worker sends $2N(1 - 1/K)$ numbers. | C4.4 |
 | Roofline | The bound achieved FLOP/s $\le \min(\text{peak compute}, \text{bandwidth} \times \text{arithmetic intensity})$; the ridge point (peak / bandwidth) separates memory-bound from compute-bound. | C4.1 |
 |---|---|---|
@@ -865,6 +887,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## S
 
 | Term | Definition | Taught in |
+| Scheduled sampling | Lowering the teacher forcing ratio during training, so the decoder gradually learns from its own predictions. | E2.3 |
 | Subnormal number | A float smaller than the smallest normal value, stored with fewer significant bits; imprecise, and the last step before underflow to 0. | C4.2 |
 | SyncBatchNorm | BatchNorm whose batch statistics are all-reduced across data-parallel processes, so every rank normalizes with the global batch. | C4.4 |
 | Synchronize (CUDA) | `torch.cuda.synchronize()`: block the CPU until all queued GPU work is done; needed before reading a timer. `.item()` and `.cpu()` synchronize implicitly. | C4.1 |
@@ -876,7 +899,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Sampler | The part of a DataLoader that decides the order of example indices (sequential, or a random permutation per epoch). | C2.2 |
 | SARIMA | Seasonal ARIMA: ARIMA plus differencing, AR and MA terms at the seasonal lag $m$. | B6.4 |
 | Saturation | The flat tails of sigmoid or tanh, where the derivative is near 0 and almost no gradient passes back. | C1.1, C3.3 |
-| Scaled dot-product attention | $\operatorname{softmax}(\mathbf{Q}\mathbf{K}^\top / \sqrt{d_k})\,\mathbf{V}$. | F1.1 |
+| Scaled dot-product attention | $\operatorname{softmax}(\mathbf{Q}\mathbf{K}^\top / \sqrt{d_k})\,\mathbf{V}$. | F1.1, E2.4 |
 | Scaling (features) | Putting features on comparable ranges: standardization or min–max scaling. | B1.3 |
 | Scaling laws | Empirical power laws relating loss to parameters, data and compute. | F2.3 |
 | Seasonal decomposition | Splitting a series into trend, seasonal and residual components, additively or multiplicatively. | B6.3 |
@@ -962,6 +985,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## T
 
 | Term | Definition | Taught in |
+| Teacher forcing ratio | The probability, at each step, of feeding the true previous token rather than the model's own prediction during training. | E2.3 |
 | Tensor parallelism | Splitting the matrices of individual layers across devices so each computes part of every matrix multiply. | C4.4, F2.2 |
 |---|---|---|
 | t distribution | The distribution of $(\bar{X} - \mu)/(s/\sqrt{n})$ for Gaussian data, with heavier tails than the normal; gives the t interval. | A6.2 |
@@ -988,7 +1012,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Target network | A slowly updated copy of the Q-network used to compute stable DQN targets. | H1.4 |
 | Taylor's formula | $f(x + h) \approx f(x) + f'(x)h + \frac{1}{2}f''(x)h^2 + \dots$: a function near a point as a polynomial in the step. | A4.1 |
 | Teacher forcing | Feeding the true previous token, not the model's own prediction, to the decoder during training. | E2.3 |
-| Temperature | Dividing logits by $\tau$ before softmax; higher is more random, lower is more deterministic. | F2.4 |
+| Temperature | Dividing logits by $\tau$ before softmax; higher is more random, lower is more deterministic. | F2.4, E2.1 |
 | Temporal leakage | Using information from the future when predicting the past, often through a random split of time-ordered data. | B1.4 |
 | TF-IDF | Term frequency times inverse document frequency: word weights that downweight common words. | E1.2 |
 | Thin SVD | The SVD keeping only $r = \min(n, d)$ columns of $\mathbf{U}$: shapes `(n, r)(r, r)(r, d)`; `full_matrices=False`. | A3.2 |
@@ -1009,6 +1033,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Transpose | $\mathbf{A}^\top$: rows become columns. | A2.2 |
 | Trend | The long-term direction of a time series. | B6.3 |
 | Trimmed mean | The mean after dropping a fixed share of the smallest and largest values. | A6.1 |
+| Truncated BPTT | Backpropagation through time limited to chunks of $k$ steps: the hidden state is carried between chunks but detached, so no gradient crosses a chunk boundary. | E2.1 |
 | Truncated SVD | Keeping only the top $k$ singular values and vectors; `sklearn.decomposition.TruncatedSVD` computes it without centering. | A3.2 |
 | Truncation error | Error from cutting off the Taylor series; in a finite difference it shrinks as $h$ shrinks. | A4.1 |
 | Trustworthiness | An embedding-quality score in [0, 1] that penalizes each point's embedding neighbours by how far down its input-space neighbour ranking they sit; 1 = no intruders. | B5.5 |
@@ -1022,6 +1047,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 | Underflow | A result too small for the float format, rounded to 0 (or to an imprecise subnormal); the reason fp16 needs loss scaling. | A3.4, C4.2 |
+| Update gate | The GRU gate $\mathbf{z}_t$ that interpolates between the old state and the new candidate: $\mathbf{h}_t = (1 - \mathbf{z}_t) \odot \mathbf{n}_t + \mathbf{z}_t \odot \mathbf{h}_{t-1}$. | E2.2 |
 | Update-to-weight ratio | $\lVert\Delta\mathbf{W}\rVert/\lVert\mathbf{W}\rVert$ per step for a layer; about $10^{-3}$ is a common heuristic, 0 means the layer is not updated. | C4.3 |
 |---|---|---|
 | Unbiased estimator | An estimator whose average over repeated samples equals the true value. | A5.1 |
