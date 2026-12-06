@@ -47,14 +47,16 @@ F1.1–F1.4, F2.1, F2.2, F2.4 and F3.1–F3.2, and build P6 at its CPU size.
 of all: VERIFY (as of 2026-10).
 
 **Models** (downloaded into the Hugging Face cache, never committed): GPT-2 small (124M) for decoding
-and perplexity comparisons; a small BERT (for example `bert-base-uncased` or a distilled one) and
-`t5-small` for F2.1; a small open base model and its instruct version in the 100M–500M range (for
+and perplexity comparisons; a small BERT and GPT-2 for F2.1 (the CPU default uses the distilled
+`distilbert-base-uncased` and `distilgpt2`, same depth and width, so the comparison stays fair) and
+`t5-small`; a small open base model and its instruct version in the 100M–500M range (for
 example the SmolLM2 or Qwen2.5 families) for F3. Model names, sizes and licences change quickly: VERIFY
 (as of 2026-10). On a 15 GB laptop, stay at or below about 0.5B parameters in fp32 (about 2 GB of
 weights, plus optimizer state when training).
 
 **Datasets** (all download into `data/`, never committed): your P6 corpus from E2 M0 (1–10 MB of
-plain text) for every F1 lab, F2.2 and F2.3; IMDB again for the F2.1 feature comparison; a small
+plain text) for every F1 lab and F2.3 (the labs default to tiny Shakespeare); IMDB again as F2.2's small
+"crawl" (train split) and "benchmark" (test split), and for the F2.1 feature comparison; a small
 public instruction dataset (for example `databricks-dolly-15k`, a few hundred rows) for F3.1; a small
 public preference dataset with chosen/rejected pairs (a few hundred rows of one from the Hugging Face
 Hub) for F3.2; and hand-written prompt sets for F3.3. TinyStories is a good larger corpus for the
@@ -228,15 +230,17 @@ first to move to the catch-up list.
 
 **Labs**
 
-- **F2.2:** turn your F1.4 data loading into a small but real pretraining pipeline: exact
-  deduplication by hash of normalized lines or paragraphs, a near-duplicate check with MinHash on
-  shingles (from scratch, small), two or three quality heuristics (length, ratio of letters to symbols,
-  repeated lines), then tokenization into one long token stream with `<|endoftext|>` between
-  documents, packed into fixed blocks and written as a NumPy memmap. Print how many tokens each step
-  removes. Compute perplexity for your P6 model on validation text, and for GPT-2 small on the same
-  text; show why the raw perplexities cannot be compared and convert both to bits per byte. Estimate
-  the FLOPs of your P6 run with `6·N·D`, time it, and compute the achieved FLOPs per second; compare
-  with a published GPU peak (VERIFY the number) to get a rough utilization. Bridge: the data pipeline
+- **F2.2:** a small but real pretraining pipeline on IMDB's training reviews as the "crawl": exact
+  deduplication by hash of each normalized document, near-duplicate removal with MinHash on 5-word
+  shingles plus LSH banding (from scratch), decontamination against IMDB's test reviews by 13-gram
+  overlap (64-bit hashes), four quality heuristics (length, ratio of letters to non-space characters,
+  repeated lines, one dominant word), then GPT-2 tokenization into one long token stream with
+  `<|endoftext|>` between documents, packed into fixed blocks and written as a NumPy memmap. Print how
+  many tokens each step removes. Train the F1.4 GPT briefly and compute its perplexity on tiny
+  Shakespeare validation text, with a character bigram and GPT-2 small (at two context lengths) on the
+  same text; show why the raw perplexities cannot be compared and convert all of them to bits per byte.
+  Estimate the training run's FLOPs with `6·N·D`, time it, and compute the achieved FLOPs per second;
+  compare with a published GPU peak (VERIFY the number) to get a rough utilization. Bridge: the data pipeline
   is an ETL job, and dedup and filtering are the data-quality checks you would write for any
   warehouse; the honest difference is that here the "consumer" memorizes duplicates.
 - **F2.4:** decoding from scratch on top of your P6 model, operating on a logits vector: greedy;
@@ -254,17 +258,20 @@ first to move to the catch-up list.
   masked-LM corruption from scratch (15% of tokens; of those 80% `[MASK]`, 10% random, 10% unchanged)
   and T5's span corruption on a sentence, and print the inputs and targets. Use a pretrained BERT for
   fill-mask and `t5-small` for a text-to-text task through `transformers`. Then a frozen-feature
-  comparison on 2,000 IMDB reviews: BERT's `[CLS]` or mean-pooled embedding versus GPT-2's last-token
-  embedding, each with logistic regression, against your E1.2 TF-IDF baseline. Report the honest
-  result and explain why a bidirectional encoder usually wins for classification. CPU default: 2,000
-  reviews, inference only, a few minutes.
-- **F2.3 (Depth):** a tiny scaling study on your P6 corpus: train 5–6 GPTs from about 50K to 2M
-  parameters for a fixed number of tokens, plot final validation loss against parameters on log–log
-  axes, and fit `L(N) = E + A / N^α` with `scipy.optimize.curve_fit`. Then fix a compute budget, trade
-  model size against tokens, and plot the resulting curve to find its minimum: a toy isoFLOP curve.
-  Compare your exponent with the published ones and say why it differs (tiny models, one corpus, few
-  steps). CPU default: very small models, about 4 minutes in total. `GPU_SCALE`: 8 sizes up to about
-  20M parameters, two compute budgets.
+  comparison on 1,000 IMDB reviews (first 128 tokens): the encoder's `[CLS]` and mean-pooled embeddings
+  versus the decoder's last-token, mean-pooled and first-token embeddings, each with logistic
+  regression and 5-fold cross-validation, against your E1.2 TF-IDF baseline. Report the honest result
+  (on this setup TF-IDF wins) and explain when and why a bidirectional encoder usually wins for
+  classification (fine-tuned, comparable size). CPU default: 1,000 reviews with the distilled models,
+  inference only, about 3 minutes; `GPU_SCALE`: 5,000 reviews, 512 tokens, the full-size models.
+- **F2.3 (Depth):** a tiny scaling study on a character-level corpus: train 7 GPTs from about 3K to
+  340K non-embedding parameters, each once at a constant learning rate with validation checkpoints (a
+  toy of Chinchilla's Approach 1), plot validation loss against parameters at a fixed number of tokens
+  on log–log axes, and fit `L(N) = E + A / N^α` with `scipy.optimize.curve_fit`. Then fix compute
+  budgets, trade model size against tokens, and find each curve's minimum where it lies inside the
+  sizes tried: toy isoFLOP curves. Compare your exponent with the published ones and say why it
+  differs (tiny models, one corpus, unconverged runs). CPU default: about 4 minutes in total.
+  `GPU_SCALE`: 8 sizes up to about 20M parameters, three compute budgets.
 - **F2.5 (Depth):** add `n_kv_heads` to your attention so the same code does multi-head, grouped-query
   and multi-query attention; compare KV-cache size and generation speed for the three settings on
   your P6 model. Implement the FlashAttention idea for one head in NumPy: process keys and values in

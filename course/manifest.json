@@ -6361,7 +6361,7 @@
         "F1.3-lesson",
         "F1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.2",
       "level": "Core",
       "rai": false
@@ -6376,7 +6376,7 @@
       "depends_on": [
         "F2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.2",
       "level": "Core",
       "rai": false
@@ -6392,7 +6392,7 @@
         "F2.2-lab",
         "F2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.2",
       "level": "Core",
       "rai": false
@@ -6420,7 +6420,7 @@
         "F1.4-lesson",
         "F2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.4",
       "level": "Core",
       "rai": false
@@ -6435,7 +6435,7 @@
       "depends_on": [
         "F2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.4",
       "level": "Core",
       "rai": false
@@ -6451,7 +6451,7 @@
         "F2.4-lab",
         "F2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.4",
       "level": "Core",
       "rai": false
@@ -6478,7 +6478,7 @@
         "F1.3-lesson",
         "F1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.1",
       "level": "Core",
       "rai": false
@@ -6493,7 +6493,7 @@
       "depends_on": [
         "F2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.1",
       "level": "Core",
       "rai": false
@@ -6509,7 +6509,7 @@
         "F2.1-lab",
         "F2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.1",
       "level": "Core",
       "rai": false
@@ -6537,7 +6537,7 @@
         "F1.4-lesson",
         "F2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.3",
       "level": "Depth",
       "rai": false
@@ -6552,7 +6552,7 @@
       "depends_on": [
         "F2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.3",
       "level": "Depth",
       "rai": false
@@ -6568,7 +6568,7 @@
         "F2.3-lab",
         "F2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.3",
       "level": "Depth",
       "rai": false
@@ -6596,7 +6596,7 @@
         "F1.4-lesson",
         "F2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.5",
       "level": "Depth",
       "rai": false
@@ -6611,7 +6611,7 @@
       "depends_on": [
         "F2.5-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.5",
       "level": "Depth",
       "rai": false
@@ -6627,7 +6627,7 @@
         "F2.5-lab",
         "F2.5-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.5",
       "level": "Depth",
       "rai": false
@@ -6642,7 +6642,7 @@
       "depends_on": [
         "F2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.3"
     },
     {
@@ -6655,7 +6655,7 @@
       "depends_on": [
         "PAPER-2022_chinchilla-guide"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F2.3"
     },
     {
@@ -6672,7 +6672,7 @@
         "F2.4-lesson",
         "F2.5-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W22-quiz-answers",
@@ -6684,7 +6684,7 @@
       "depends_on": [
         "W22-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W22-cheatsheet",
@@ -6700,7 +6700,7 @@
         "F2.4-lesson",
         "F2.5-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "F3.4-lesson",

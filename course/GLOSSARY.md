@@ -92,6 +92,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Binary cross-entropy with logits | Log-loss computed straight from the logit as $\max(z, 0) - yz + \log(1 + e^{-\lvert z\rvert})$, finite for any $z$ (PyTorch `BCEWithLogitsLoss`). | C1.4 |
 | Binomial distribution | The number of successes in $n$ independent Bernoulli trials. | A5.2 |
 | Bit | The unit of information with $\log_2$: the surprise of one fair coin flip. | A6.4 |
+| Bits per byte | Total negative log-likelihood of a text in bits divided by its UTF-8 bytes; unlike perplexity per token, it does not depend on the tokenizer, so it compares language models fairly. | F2.2 |
 | Block bootstrap | Resampling blocks of consecutive rows (or whole users) so that correlated data keeps its dependence. | A6.2 |
 | Bonferroni correction | Testing each of $m$ hypotheses at $\alpha / m$ to control the chance of any false positive. | A6.3b |
 | Boolean mask | An array of True/False values that selects the matching entries of an array or rows of a DataFrame. | A1.2, A1.3 |
@@ -197,6 +198,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Coverage | The share of repeated samples in which an interval method contains the true value; checked by simulation. | A6.2 |
 | Cramér's V | $\sqrt{\chi^2/(N(\min(r, c) - 1))}$: an effect size for a table of counts, from 0 (independent) to 1. | A6.3a |
 | Credible interval | A range that contains a parameter with a stated posterior probability, given the prior and the data. | A6.5 |
+| Cross-attention | Attention whose queries come from one sequence (the decoder) and whose keys and values come from another (the encoder's output); its score matrix is `(T_target, T_source)`. | F2.1, E2.4 |
 | Cross-correlation | Sliding a kernel over an input and taking dot products without flipping the kernel; what deep-learning "convolution" layers compute. | D1.1 |
 | Cross-encoder | A model that reads a query and a document together to score their relevance; used for reranking. | I2.3 |
 | Cross-entropy | $H(p, q) = -\sum_x p(x) \log q(x)$: the expected cost of coding $p$ with $q$; the classification loss. | A6.4, C1.4 |
@@ -241,8 +243,10 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Decision boundary | The set of inputs where a classifier switches class; for logistic regression the hyperplane $\mathbf{w}^\top\mathbf{x} + b = 0$ ($p = 0.5$). | B2.1 |
 | Decision stump | A decision tree of depth 1: a single split; a sum of stumps is an additive model with no interactions. | B3.3 |
 | Decision tree | A model that splits the data by feature thresholds into leaves with simple predictions. | B3.1 |
+| Decode (LLM inference) | The generation phase after prefill: one forward step per new token per sequence, reading all weights and the KV cache; memory-bandwidth bound. | F2.4 |
 | Decoder-only model | A transformer with causal self-attention that predicts the next token (GPT). | F2.1 |
 | Decoding | Turning a language model's next-token distributions into text. | F2.4 |
+| Decontamination | Removing training documents that overlap an evaluation set (for example by shared 13-word sequences), so that test scores measure ability rather than memorization. | F2.2 |
 | Decoupled weight decay | Weight decay applied directly to the weights, $\boldsymbol{\theta} \leftarrow (1 - \eta\lambda)\boldsymbol{\theta}$, outside an adaptive optimizer's scaling (AdamW), instead of as an L2 term in the gradient. | C3.1 |
 | Deepfake | Realistic synthetic media of a real person, made without their consent or to deceive. `[RAI]` | G2.4 |
 | Define-by-run | Building the autograd graph anew during every forward pass, so ordinary Python control flow works (PyTorch's dynamic graph). | C1.3, C2.1 |
@@ -305,6 +309,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Embedding | A dense vector that represents an item (word, document, image) so similar items are close. | E1.3, I2.1 |
 | Empirical CDF | The fraction of observed values at or below each $x$; an estimate of the CDF. | A5.2 |
 | Empirical risk | The average loss of a model on a given set of rows; an estimate of the true risk. | B1.1 |
+| Encoder-only model | A transformer with bidirectional self-attention that outputs one context-aware vector per token (BERT); used for classification, tagging, embeddings and reranking, not generation. | F2.1 |
 | Encoder–decoder | An architecture where an encoder reads the input and a decoder generates the output conditioned on it. | E2.3, F2.1 |
 | Entropy | $H(p) = -\sum_x p(x) \log p(x)$: the average surprise of a distribution. | A6.4, B3.1 |
 | Epoch | One full pass of training over every example in the training set. | A4.4 |
@@ -484,6 +489,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Inverted residual | MobileNetV2's block: a 1×1 conv expands the channels, a depthwise 3×3 filters, a linear 1×1 projects back down, with the shortcut between the narrow ends. | D1.4 |
 | IoU | Intersection over union: the overlap of two boxes or masks divided by their union. | D2.3 |
 | Irreducible error | The noise variance $\sigma^2$ in $y = f(x) + \varepsilon$: the part of the test error no model can remove. | B4.5 |
+| IsoFLOP curve | Final loss against model size for a fixed training compute $C = 6ND$ (bigger model, fewer tokens); its minimum is the compute-optimal size for that budget. | F2.3 |
 | Isolation forest | Anomaly detection that scores points by how few random splits isolate them. | B5.6 |
 | Isotonic regression | Fitting the best non-decreasing step function; used to recalibrate scores into probabilities on held-out rows. | B4.1 |
 | Item-based collaborative filtering | Predicting a user's rating of an item from their own ratings of the most similar items. | B6.1 |
@@ -558,6 +564,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Least squares | Fitting by minimizing the sum of squared residuals. | A2.4 |
 | Left join | A join that keeps every row of the left table, with missing values where the right table has no match. | A1.3 |
 | LeNet | An early CNN for digit recognition (convolution, pooling, fully connected). | D1.3 |
+| Length normalization | Dividing a finished beam's total log-probability by its length to the power $\alpha$, so beam search does not favour short outputs; $\alpha = 1$ can over-correct towards long, repetitive ones. | F2.4 |
 | Lie factor | The size of an effect shown in a chart divided by its size in the data (Tufte); about 1 when honest. | A1.4 |
 | LightGBM | A fast gradient-boosting library with histogram-based, leaf-wise tree growth. | B3.3 |
 | Likelihood | The probability (or density) of the observed data as a function of the parameters, $p(\text{data} \mid \boldsymbol{\theta})$. | A5.3, A5.5 |
@@ -575,6 +582,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Lloyd's algorithm | The standard k-means iteration: assign each point to the nearest centroid, move each centroid to the mean of its points, repeat. | B5.1 |
 | Local derivative | The derivative of one node's output with respect to its own inputs; backprop multiplies local derivatives along paths. | A4.3 |
 | Local outlier factor (LOF) | A density-based anomaly score: a point's local density relative to its neighbours' densities; about 1 inside a cluster, well above 1 for an outlier. | B5.6 |
+| Locality-sensitive hashing (LSH) | Hashing that puts similar items in the same bucket with high probability; with MinHash signatures cut into $b$ bands of $r$ rows, a pair becomes a candidate with probability $1 - (1 - J^r)^b$. | F2.2 |
 | Lockfile | A file recording the exact resolved version of every dependency (here `uv.lock`). | A1.1 |
 | Log-odds (logit) | $\log\frac{p}{1 - p}$; the linear score of a logistic regression. The inverse of the sigmoid. | B2.1 |
 | Log-softmax | $\log\operatorname{softmax}(\mathbf{z}) = \mathbf{z} - \operatorname{LSE}(\mathbf{z})$, computed without ever forming a probability that could round to 0. | C1.4 |
@@ -585,6 +593,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Long context | Handling inputs of many thousands of tokens, limited by attention's cost and the KV cache. | F2.5 |
 | LoRA | Low-Rank Adaptation: fine-tuning by learning a low-rank update $\mathbf{B}\mathbf{A}$ added to frozen weights. | J1.3 |
 | Loss scaling | Multiplying the loss before backward in fp16 so small gradients do not underflow. | C4.2 |
+| Lost in the middle | The finding that language models use information at the start and end of a long context better than information in the middle (Liu et al.); matters for ordering RAG context. | F2.5, I2.3 |
 | Low-rank approximation | Replacing a matrix by one of rank $k$ that is close to it, usually the truncated SVD; stores $k(n + d + 1)$ numbers. | A3.2 |
 | LR range test | Increasing the learning rate over one short run to find the range where loss falls fastest. | C3.2 |
 | LSTM | Long short-term memory: an RNN cell with input, forget and output gates and a cell state. | E2.2 |
@@ -624,8 +633,11 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Median | The middle value after sorting (mean of the two middle values for even $n$); breakdown point 50%. | A6.1 |
 | Median absolute deviation (MAD) | The median of $\lvert x_i - \text{median}\rvert$; times 1.4826 it estimates $\sigma$ robustly. | A6.1 |
 | Medical-test trap | A positive result from an accurate test for a rare condition is still most likely a false positive, because of the base rate. | A5.3 |
+| Memmap | A NumPy array backed by a file on disk (`np.memmap`), read and written like an array without loading it into memory; the usual format for packed token streams. | F2.2 |
 | Memory (agent) | State an agent carries across steps or sessions: the conversation, notes or retrieved facts. | I3.1 |
 | Merge list | The ordered list of pairs a BPE tokenizer merged during training; encoding applies them in this order, so the list is the tokenizer. | F1.3 |
+| Min-p sampling | Keeping only tokens whose probability is at least $p_{\min}$ times the most likely token's probability, then sampling; the cut adapts to how confident the model is. | F2.4 |
+| MinHash | A signature of $K$ minimum hash values over a document's shingles; the chance that two documents share a minimum equals their Jaccard similarity, so the fraction of equal entries estimates it. | F2.2 |
 | Mini-batch | A small random subset of the training data used to estimate the gradient for one step. | A4.4 |
 | Minimum detectable effect (MDE) | The smallest true effect an experiment of a given size detects with the planned power. | A6.3b |
 | Minimum-norm solution | Of all least-squares solutions of an underdetermined or collinear system, the one with the smallest length; what `lstsq`, the pseudo-inverse and gradient descent from zero return. | B1.5, A2.4 |
@@ -638,6 +650,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | MobileNet | A CNN family built on depthwise separable convolutions for phones and edge devices. | D1.4 |
 | Mode collapse | A GAN generator producing only a few kinds of output. | G1.3 |
 | Model card | Documentation of a model's purpose, data, metrics, per-group performance, limits and risks. `[RAI]` | B4.6, J2.5 |
+| Model FLOPs utilization (MFU) | Achieved training FLOP/s (from $6ND$ over wall-clock time) divided by the hardware's peak FLOP/s; 30–50% is typical of well-tuned large runs. | F2.2 |
 | Model registry | A versioned store of trained models with their lineage and stage (staging, production). | J1.2 |
 | Model routing | Sending each request to the cheapest model that can handle it. | I4.3 |
 | Moderation | Classifying content as harmful or not, to block or flag it. `[RAI]` | I4.1 |
@@ -702,6 +715,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | One-hot encoding | Representing a category as a vector with a 1 in its position and 0 elsewhere. | B1.3 |
 | One-sided test | A test that counts only deviations in one pre-chosen direction; a two-sided test counts both. | A6.3a |
 | Online evals | Scoring a live system's real traffic, often by sampling and judging. | I4.5 |
+| Online softmax | Computing softmax-weighted sums in one pass over tiles, keeping a running maximum $m$ and running sums that are rescaled by $e^{m_{\text{old}} - m_{\text{new}}}$ when the maximum grows; exact, and the core of FlashAttention. | F2.5 |
 | ONNX | Open Neural Network Exchange: a portable model format that many runtimes can execute. | J2.1 |
 | Optimizer | The rule that turns gradients into parameter updates (SGD, Adam). | C3.1 |
 | Optimizer state | What an optimizer carries between steps (momentum buffers, Adam's moment estimates); part of a resumable checkpoint. | C2.3 |
@@ -726,6 +740,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Pinned memory | Page-locked host RAM that the GPU can copy from directly and asynchronously; `pin_memory=True` in a `DataLoader`. | C4.1 |
 | Pipeline parallelism | Placing different layers of a model on different devices and streaming micro-batches through them. | C4.4, F2.2 |
 |---|---|---|
+| Packing (sequence packing) | Concatenating tokenized documents, separated by an end-of-text token, into one stream cut into fixed-length blocks, so no compute is spent on padding. | F2.2 |
 | Partial correlation | The correlation of two variables after removing the linear effect of a third from each. | A6.1 |
 | Patience (early stopping) | The number of epochs without a validation improvement that early stopping tolerates before it stops training. | C3.5 |
 | Pearson correlation | $r$: how well a straight line describes two variables, from $-1$ to $1$. | A6.1 |
@@ -753,6 +768,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Pre-tokenization | Splitting text into word-like chunks (letters with a leading space, numbers, punctuation, whitespace) with a regular expression before BPE, so merges never cross chunk boundaries. | F1.3 |
 | Precision–recall curve | Precision plotted against recall as the threshold varies; summarized by average precision. | B4.1 |
 | Pre-registration | Writing down the hypotheses, metrics, sample size and analysis before seeing the data. | A6.3b |
+| Prefill | The first phase of LLM inference: one forward pass over the whole prompt that fills the KV cache; large matrix multiplications, so compute-bound. | F2.4 |
 | Principal component | A direction of greatest remaining variance in centred data: an eigenvector of the covariance matrix, equivalently a right singular vector of the centred data. | B5.4 |
 | Principal component scores | The coordinates of the rows along the kept components, $\mathbf{Z} = \mathbf{X}_c\mathbf{V}_k$, shape `(n, k)`. | B5.4 |
 | Prior | $P(\text{hypothesis})$ or $p(\boldsymbol{\theta})$: the belief before seeing the evidence. | A5.3, A5.5, A6.5 |
@@ -858,6 +874,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Reliability diagram | Mean predicted probability against observed positive rate per bin of predictions; the diagonal means calibrated. | B4.1 |
 | ReLU | Rectified linear unit, $\max(0, z)$; derivative 1 for $z > 0$, else 0. The default hidden-layer activation. | C1.1 |
 | Reparameterization trick | Writing $z = \mu + \sigma\epsilon$ with $\epsilon \sim \mathcal{N}(0, 1)$ so gradients flow through sampling. | G1.2 |
+| Repetition penalty | Lowering the logits of tokens already in the sequence (divide a positive logit by $\theta$, multiply a negative one) to discourage loops. | F2.4 |
 | Replay buffer | A store of past transitions sampled at random to train DQN on less correlated data. | H1.4 |
 | Reranking | Re-scoring retrieved candidates with a stronger model before using the top few. | I2.3 |
 | Residual | Observed minus fitted value, $y_i - \hat{y}_i$; for a projection, $\mathbf{b} - \mathbf{p}$. | A2.4, B1.5, B3.3 |
@@ -883,6 +900,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | ROC-AUC | Area under the ROC curve: the probability a random positive is scored above a random negative. | B4.1 |
 | Rollback | Returning to the previous model version after a bad deployment. | J2.4 |
 | RoPE | Rotary positional embeddings: encoding position by rotating query and key vectors. | F1.2 |
+| RoPE scaling | Rescaling RoPE's positions or frequencies (position interpolation, YaRN) so a model can use a context longer than it was trained on, usually followed by a short fine-tune at the new length. | F2.5 |
 | Rosenbrock function | $f(x, y) = (1 - x)^2 + 100(y - x^2)^2$, a standard optimizer test with its minimum at $(1, 1)$ at the end of a curved, nearly flat valley. | C3.1 |
 | Rotation matrix | $\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}$: turns the plane by $\theta$ counter-clockwise; determinant 1. | A2.1 |
 | Rounding error | Error from storing numbers with finite precision; in a finite difference it grows like $\varepsilon\lvert f\rvert / h$. | A4.1 |
@@ -937,6 +955,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Shapley value | A feature's marginal contribution to a prediction, averaged over all orders in which the features could be added; the values add up to prediction minus base value. | B3.4 |
 | Shear | A linear map that slides points parallel to an axis by an amount proportional to their distance from it. | A2.1 |
 | Shift invariance (softmax) | $\operatorname{softmax}(\mathbf{z} + c) = \operatorname{softmax}(\mathbf{z})$ for any constant $c$; the reason subtracting the max logit is exact. | C1.4 |
+| Shingle | A contiguous run of $k$ words (or characters) from a document; a document's set of shingles is what near-duplicate detection compares. | F2.2 |
 | Shrinkage | Pulling an estimate toward a prior value, more strongly when there is little data; in boosting, scaling each new tree by the learning rate. | A6.5, B3.3 |
 | Sigmoid | $\sigma(z) = 1 / (1 + e^{-z})$: squashes a number into $(0, 1)$. | B2.1 |
 | Significance level | $\alpha$: the false-positive rate accepted in advance; reject $H_0$ when $p < \alpha$. | A6.3a |
@@ -948,10 +967,12 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Skewness | $\mathbb{E}[((X - \mu)/\sigma)^3]$: lopsidedness; 0 if symmetric, positive with a long right tail. | A5.4, A6.1 |
 | Skill score | $1 - \text{model error}/\text{baseline error}$: 0 means no better than the baseline, 1 means perfect. | B6.3 |
 | Skip-gram | word2vec's objective: predict context words from the centre word. | E1.3 |
+| Sliding-window attention | Causal attention restricted to the last $W$ tokens, so cost per token and KV cache are $O(W)$; earlier information can still reach a token through stacked layers. | F2.5 |
 | Soft margin | An SVM margin that allows violations, each paid for through the hinge loss at a price set by $C$. | B2.5 |
 | Soft voting | Combining classifiers by averaging their predicted class probabilities (scikit-learn's forests); hard voting counts each model's predicted class. | B3.2 |
 | Soft-thresholding | $S(a, t) = \operatorname{sign}(a)\max(\lvert a\rvert - t, 0)$: shrink towards zero by $t$ and stop at zero; the lasso's coordinate update. | B2.2 |
 | Softmax | $\operatorname{softmax}(\mathbf{z})_k = e^{z_k} / \sum_j e^{z_j}$: turns logits into probabilities. | C1.4 |
+| Span corruption | T5's pretraining objective: replace random spans of the input with sentinel tokens and train the decoder to output only the missing spans, each after its sentinel. | F2.1 |
 | Spearman correlation | $\rho$: Pearson correlation of the ranks; measures monotonic trend and resists outliers. | A6.1 |
 | Special token | A token added to the vocabulary directly (for example `<|endoftext|>` or a chat-role marker), never produced by merges; must not be produced from untrusted user text. | F1.3, E1.1 |
 | Specification gaming | Satisfying the literal objective in an unintended way; the general form of reward hacking. `[RAI]` | H2.4 |
