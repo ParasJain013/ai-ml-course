@@ -6723,7 +6723,7 @@
         "F2.2-lesson",
         "F2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.4",
       "level": "Core",
       "rai": false
@@ -6738,7 +6738,7 @@
       "depends_on": [
         "F3.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.4",
       "level": "Core",
       "rai": false
@@ -6754,7 +6754,7 @@
         "F3.4-lab",
         "F3.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.4",
       "level": "Core",
       "rai": false
@@ -6781,7 +6781,7 @@
         "F2.4-lesson",
         "F3.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.1",
       "level": "Core",
       "rai": false
@@ -6796,7 +6796,7 @@
       "depends_on": [
         "F3.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.1",
       "level": "Core",
       "rai": false
@@ -6812,7 +6812,7 @@
         "F3.1-lab",
         "F3.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.1",
       "level": "Core",
       "rai": false
@@ -6839,7 +6839,7 @@
         "F2.4-lesson",
         "F3.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.2",
       "level": "Core",
       "rai": false
@@ -6854,7 +6854,7 @@
       "depends_on": [
         "F3.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.2",
       "level": "Core",
       "rai": false
@@ -6870,7 +6870,7 @@
         "F3.2-lab",
         "F3.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.2",
       "level": "Core",
       "rai": false
@@ -6898,7 +6898,7 @@
         "F3.1-lesson",
         "F3.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.3",
       "level": "Core",
       "rai": true
@@ -6913,7 +6913,7 @@
       "depends_on": [
         "F3.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.3",
       "level": "Core",
       "rai": true
@@ -6929,7 +6929,7 @@
         "F3.3-lab",
         "F3.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.3",
       "level": "Core",
       "rai": true
@@ -6944,7 +6944,7 @@
       "depends_on": [
         "F3.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.2"
     },
     {
@@ -6957,7 +6957,7 @@
       "depends_on": [
         "PAPER-2022_instructgpt-guide"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "F3.2"
     },
     {
@@ -6973,7 +6973,7 @@
         "F3.3-lesson",
         "F3.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W23-quiz-answers",
@@ -6985,7 +6985,7 @@
       "depends_on": [
         "W23-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W23-cheatsheet",
@@ -7000,7 +7000,7 @@
         "F3.3-lesson",
         "F3.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "PART_F-cheatsheet",
@@ -7014,7 +7014,7 @@
         "W22-cheatsheet",
         "W23-cheatsheet"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "I1.1-lesson",

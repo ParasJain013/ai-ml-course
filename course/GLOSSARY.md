@@ -13,6 +13,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 |---|---|---|
+| Absmax quantization | Quantization that sets the scale from the largest magnitude in a group, $s = \max_i \lvert w_i \rvert / q_{\max}$, and stores the integers $\mathrm{round}(w_i / s)$. | F3.4 |
+| Activation outlier | One of a few hidden-state channels whose values are tens of times larger than the rest; they make low-bit activation quantization lossy. | F3.4 |
 | Additive attention | Bahdanau's attention score $e_i = \mathbf{v}^\top\tanh(\mathbf{W}_s\mathbf{s} + \mathbf{W}_h\mathbf{h}_i)$: a one-hidden-layer network that scores how well encoder state $\mathbf{h}_i$ matches decoder state $\mathbf{s}$. | E2.4 |
 | AlexNet | The 8-layer CNN (Krizhevsky, Sutskever, Hinton, 2012) that won ImageNet 2012 by a wide margin using GPUs, ReLU, dropout and data augmentation. | D1.3 |
 | All-gather | A collective operation in which every worker contributes a piece and every worker receives all the pieces; the second half of a ring all-reduce. | C4.4 |
@@ -64,6 +66,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Backward stable | An algorithm whose computed answer is the exact answer to a problem within rounding of yours; its residual stays at rounding level (`np.linalg.solve`). | A3.4 |
 | Bag-of-words | Representing a text by the counts of its words, ignoring their order. | E1.2 |
 | Bagging | Bootstrap aggregating: training models on bootstrap resamples and averaging their predictions. | B3.2 |
+| Base model | A pretrained language model before instruction tuning: it continues text instead of answering. | F3.4, F3.1 |
 | Base rate | The prior probability of a condition in the population, before any evidence. | A5.3 |
 | Base value (SHAP) | The average prediction over the background data, $v(\varnothing)$; a prediction's SHAP values add up to the prediction minus this. | B3.4 |
 | Baseline | The simplest reasonable model or rule that a real model must beat to be worth deploying. | B1.1 |
@@ -102,6 +105,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Bottleneck block | A residual block of 1×1 (reduce channels), 3×3, 1×1 (restore channels) convolutions, so the 3×3 runs at a quarter of the width; used in ResNet-50 and deeper. | D1.3 |
 | Box–Muller transform | Turning two uniform numbers into two independent standard normals through a random radius $\sqrt{-2\log u_1}$ and angle $2\pi u_2$. | A5.2 |
 | BPE (byte-pair encoding) | A subword tokenizer that repeatedly merges the most frequent adjacent pair of symbols. | F1.3 |
+| Bradley–Terry model | $P(a \succ b) = \sigma(r_a - r_b)$: the probability that one item is preferred over another, from the difference of their scores. | F3.2, H2.3 |
 | Breakdown point | The share of values that can be replaced by garbage before a statistic can be pushed arbitrarily far: 0 for the mean, 50% for the median. | A6.1 |
 | Brier score | The mean squared error of predicted probabilities, $\frac1n\sum(\hat{p}_i - y_i)^2$; a proper scoring rule, baseline $\pi(1 - \pi)$. | B4.1 |
 | Broadcasting | NumPy's rule for combining arrays of different shapes by virtually repeating size-1 axes. | A1.2, C1.3 |
@@ -311,6 +315,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Empirical risk | The average loss of a model on a given set of rows; an estimate of the true risk. | B1.1 |
 | Encoder-only model | A transformer with bidirectional self-attention that outputs one context-aware vector per token (BERT); used for classification, tagging, embeddings and reranking, not generation. | F2.1 |
 | Encoder–decoder | An architecture where an encoder reads the input and a decoder generates the output conditioned on it. | E2.3, F2.1 |
+| End-of-turn token | The special token that closes a message (`<\|im_end\|>` in ChatML); generation stops when the model emits it. | F3.4, F3.1 |
 | Entropy | $H(p) = -\sum_x p(x) \log p(x)$: the average surprise of a distribution. | A6.4, B3.1 |
 | Epoch | One full pass of training over every example in the training set. | A4.4 |
 | Epsilon-greedy | Exploring by taking a random action with probability $\epsilon$, otherwise the best-known action. | H1.3 |
@@ -338,11 +343,14 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | float16 (fp16) | The IEEE 16-bit float: 5 exponent bits and 10 significand bits; range about $6 \times 10^{-8}$ to 65,504, so fp16 training needs loss scaling. | C4.2 |
 |---|---|---|
 | F1 score | The harmonic mean of precision and recall. | B4.1 |
+| Fabrication | A hallucination that invents a specific answer about something that does not exist or that the model cannot know. `[RAI]` | F3.3 |
 | Fairness | The absence of unjustified differences in a model's outcomes or errors across groups. `[RAI]` | B4.6 |
 | Fairness through unawareness | Dropping the sensitive attribute from the features; it does not remove group gaps because other features act as proxies. `[RAI]` | B4.6 |
 | Faithfulness | Whether a generated answer is supported by the retrieved context it claims to use. | I2.4 |
+| Fake quantization | Quantizing values and immediately dequantizing them in floating point, to measure a format's quality cost without integer kernels. | F3.4 |
 | False discovery rate (FDR) | The expected share of false positives among all rejected hypotheses. | A6.3b |
 | False positive rate | $P(\text{flagged} \mid \text{actually negative})$, equal to $1 -$ specificity. | A5.3, B4.1 |
+| False-premise question | A question built on a false assumption ("Why did Einstein win the Nobel Prize in Chemistry?"); a good answer corrects the premise. | F3.3 |
 | Family-wise error rate (FWER) | The probability of at least one false positive among a family of tests; $1 - (1 - \alpha)^m$ for $m$ independent true nulls. | A6.3b |
 | Fan-in, fan-out | A layer's number of inputs ($d_{\text{in}}$) and outputs ($d_{\text{out}}$); initialization variances are set from them. | C3.3 |
 | Fan-out | One value used by several later operations; in the backward pass the gradients from each use add up. | A4.3 |
@@ -414,6 +422,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Greedy decoding | Generating by taking the most probable token at every step. | E2.3, F2.4 |
 | Grid approximation | Computing a posterior by evaluating prior × likelihood on many parameter values and normalizing. | A6.5 |
 | Grid search | Trying every combination of hyperparameter values from a grid. | B4.3 |
+| Group-wise quantization | Quantization with one scale per small group of consecutive weights (for example 32), so an outlier only affects its own group. | F3.4 |
 | Grouped convolution | A convolution whose channels are split into $g$ groups, each output group seeing only its input group: $g$ times fewer weights; $g = C_{\text{in}}$ is depthwise. | D1.4 |
 | Group k-fold | Cross-validation that keeps all rows of a group (a user, a patient) in the same fold. | B4.3 |
 | Group sequential design | An experiment with a few planned interim looks, each with a stricter threshold so the total false-positive rate stays at $\alpha$. | A6.3b |
@@ -464,6 +473,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | i.i.d. | Independent and identically distributed: draws that do not influence each other and share one distribution. | A5.4 |
 | im2col | Copying every receptive-field patch of an input into a row of a matrix, so a convolution becomes one matrix multiplication (at about $k^2$ times the memory). | D1.1 |
 | Implicit feedback | User signals such as clicks and views, which show interest but not dislike. | B6.1 |
+| Implicit reward | In DPO, $\hat r(x, y) = \beta \log\frac{\pi_\theta(y \mid x)}{\pi_{\text{ref}}(y \mid x)}$: the reward the policy implicitly assigns to a response. | F3.2 |
 | Impurity (tree node) | How mixed a node's targets are: Gini or entropy for classes, variance for numbers; a split is chosen to lower it the most. | B3.1 |
 | Impurity-based importance | Mean decrease in impurity (MDI): a tree feature's summed, weighted impurity decreases; computed on training data and biased towards many-valued features. | B3.4 |
 | Imputation | Filling missing values with an estimate (mean, median, a model), learned on training rows only. | B1.2 |
@@ -478,6 +488,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Inner join | A join that keeps only rows whose key appears in both tables. | A1.3 |
 | Input gate | The LSTM gate $\mathbf{i}_t$ that scales how much of the candidate $\mathbf{g}_t$ is written to the cell state. | E2.2 |
 | Instance segmentation | Labelling each pixel with the object instance it belongs to. | D2.4 |
+| Instruct model | A model after instruction tuning (and usually preference tuning) that answers in a chat format and stops at its end-of-turn token. | F3.4, F3.1 |
 | Instruction tuning (SFT) | Supervised fine-tuning on instruction–response pairs so a base model follows instructions. | F3.1 |
 | Interaction feature | A feature built from two others (often their product) so the effect of one can depend on the other. | B1.3 |
 | Interpretability | Methods that explain what a model relies on and why it made a prediction. | B3.4 |
@@ -503,6 +514,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Term | Definition | Taught in |
 |---|---|---|
 | Jacobian | The matrix of all partial derivatives of a vector-valued function; shape `(m, n)` for $f: \mathbb{R}^n \to \mathbb{R}^m$. | A4.2 |
+| Jailbreak | A prompt crafted to make a model break its rules, often through role-play, a fake authority or an encoding trick. `[RAI]` | F3.3, I4.2 |
 | Jensen's inequality | For a concave function such as log, the function of an average is at least the average of the function; gives EM's lower bound and the ELBO. | B5.3, G1.2 |
 | Jitter | A small multiple of the identity added to a matrix that should be positive definite so Cholesky succeeds despite rounding. | A3.4 |
 | Joint distribution | The probabilities $p(x, y)$ of every pair of values of two random variables. | A5.1 |
@@ -568,6 +580,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Lie factor | The size of an effect shown in a chart divided by its size in the data (Tufte); about 1 when honest. | A1.4 |
 | LightGBM | A fast gradient-boosting library with histogram-based, leaf-wise tree growth. | B3.3 |
 | Likelihood | The probability (or density) of the observed data as a function of the parameters, $p(\text{data} \mid \boldsymbol{\theta})$. | A5.3, A5.5 |
+| Likelihood displacement | In DPO, the chosen responses becoming less likely during training along with the rejected ones, which moves probability to other outputs. | F3.2 |
 | Likelihood ratio | $P(\text{evidence} \mid H_1)/P(\text{evidence} \mid H_2)$: the factor by which the evidence multiplies the odds. | A5.3 |
 | Linear combination | A weighted sum of vectors, $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k$. | A2.1 |
 | Linear congruential generator (LCG) | A simple pseudo-random number generator, $x_{k+1} = (a x_k + c) \bmod m$. | A1.1 |
@@ -592,6 +605,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Logits | The raw, unnormalized scores a classifier's last layer outputs, one per class; softmax turns them into probabilities. | C1.4 |
 | Long context | Handling inputs of many thousands of tokens, limited by attention's cost and the KV cache. | F2.5 |
 | LoRA | Low-Rank Adaptation: fine-tuning by learning a low-rank update $\mathbf{B}\mathbf{A}$ added to frozen weights. | J1.3 |
+| Loss masking | Setting labels to −100 so the loss ignores some tokens; in SFT, the prompt and the padding (completion-only loss). | F3.1 |
 | Loss scaling | Multiplying the loss before backward in fp16 so small gradients do not underflow. | C4.2 |
 | Lost in the middle | The finding that language models use information at the start and end of a long context better than information in the middle (Liu et al.); matters for ordering RAG context. | F2.5, I2.3 |
 | Low-rank approximation | Replacing a matrix by one of rank $k$ that is close to it, usually the truncated SVD; stores $k(n + d + 1)$ numbers. | A3.2 |
@@ -727,6 +741,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Outer product | $\mathbf{u}\mathbf{v}^\top$: a column times a row, giving a matrix of rank 1. | A2.1, A2.2 |
 | Outlier | A value far from the bulk of the data. | A6.1, B1.2 |
 | Outlier detection (unsupervised) | Scoring a batch that may already contain anomalies, with no clean reference set. | B5.6 |
+| Over-refusal | A model refusing a safe request because it sounds risky ("how do I kill a Python process?"). `[RAI]` | F3.3 |
 | Overdispersion | Count data whose variance is larger than its mean, a sign that a Poisson model is too simple. | A5.2 |
 | Overfitting | Fitting noise in the training data, so training error is low but test error is high. | B4.5 |
 | Overflow and underflow | A result too large for the float type becomes `inf`; one too close to 0 becomes 0. `exp` overflows above 709.78 in float64 and 88.72 in float32. | A3.4, C1.4 |
@@ -866,6 +881,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Recursive forecasting | Forecasting several steps ahead with a one-step model by feeding each forecast back in as an input. | B6.3 |
 | Red-teaming | Deliberately attacking a model to find harmful or unsafe behaviour before users do. `[RAI]` | F3.3 |
 | Reduced row echelon form | Row echelon form in which every pivot is 1 and is the only non-zero entry in its column. | A2.3 |
+| Reference model | A frozen copy of the starting (SFT) model; RLHF's KL penalty and DPO's implicit reward measure the policy against it. | F3.2, H2.3 |
 | Refusal | A model declining a request it should not fulfil. `[RAI]` | F3.3 |
 | Regression suite | A fixed set of tests run on every change to catch quality that got worse. | I3.3 |
 | Regularization | Anything that discourages overfitting: penalties, dropout, early stopping, augmentation. | B2.2, C3.5 |
@@ -888,6 +904,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Retrieve-then-rank | A two-stage system: a cheap retriever finds candidates and a stronger model ranks them. | B6.2, I2.3 |
 | Return | The (discounted) sum of rewards from a time step on: $G_t = \sum_k \gamma^k r_{t+k+1}$. | H1.1 |
 | Reverse mode | Automatic differentiation that pushes derivatives from the output back to every input in one pass; backpropagation. | A4.3 |
+| Reward accuracy | The fraction of preference pairs whose chosen response gets the higher (implicit) reward. | F3.2 |
 | Reward hacking | An agent maximizing the reward signal in a way that defeats the designer's intent. `[RAI]` | H2.4 |
 | Reward model | A model trained on human preferences to score outputs; the reward in RLHF. | H2.3 |
 | RLHF | Reinforcement learning from human feedback: a reward model from preferences, then RL (usually PPO) against it. | F3.2, H2.3 |
@@ -1142,11 +1159,12 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## X–Z
 
 | Term | Definition | Taught in |
-| ZeRO | Zero Redundancy Optimizer: shards optimizer state (stage 1), then gradients (stage 2), then weights (stage 3, as in FSDP) across data-parallel GPUs. | C4.4 |
 |---|---|---|
+| ZeRO | Zero Redundancy Optimizer: shards optimizer state (stage 1), then gradients (stage 2), then weights (stage 3, as in FSDP) across data-parallel GPUs. | C4.4 |
 | Xavier (Glorot) initialization | Weight initialization with variance $2 / (d_{\text{in}} + d_{\text{out}})$, suited to tanh layers. | C3.3 |
 | XGBoost | A widely used gradient-boosting library with regularized trees. | B3.3 |
 | XOR problem | Four points no single line can separate ($(0,1), (1,0)$ positive; $(0,0), (1,1)$ negative); the classic proof that one layer is not enough. | C1.1 |
 | Yates' correction | A continuity correction SciPy applies by default to 2×2 chi-square tests; it makes them slightly conservative. | A6.3a |
+| Zero point | In asymmetric quantization, the integer that represents the real value 0: $\hat x = (q - z)\,s$. | F3.4 |
 | Zero-shot classification | Classifying into labels the model was not trained on, for example by comparing CLIP image and text embeddings. | G2.2 |
 | Zipf's law | In natural text, a word's frequency is roughly proportional to 1 / rank: a few very frequent words and a long tail of rare ones. | E1.1 |

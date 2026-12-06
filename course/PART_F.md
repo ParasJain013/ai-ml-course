@@ -381,12 +381,13 @@ long-context limits and "lost in the middle" in RAG context assembly in I2.3 (F2
   special tokens (`<|user|>`, `<|assistant|>`, `<|end|>`), generate a synthetic instruction set
   (for example "reverse: abc" → "cba", "upper: hello" → "HELLO", "count the vowels in …"), and
   fine-tune with the loss masked to assistant tokens (labels set to `-100` elsewhere). Show the model
-  learns to stop at `<|end|>` and follows instructions it never saw in that exact form, and show what
-  goes wrong without the mask. Then the realistic version: SFT the small base model from F3.4 on a few
+  learns to stop at `<|end|>` and follows the instructions on held-out words, test whether it handles
+  phrasings it never saw (the tiny model does not, and the lesson says why), and show what goes wrong
+  without the mask. Then the realistic version: SFT the small base model from F3.4 on a few
   hundred rows of a public instruction dataset with your own training loop, and check that your
   per-batch loss matches `trl`'s SFT trainer on the same batch and settings (VERIFY its API and
   defaults). Compare base and SFT outputs on held-out prompts. CPU default: 200 examples, sequences up
-  to 128 tokens, a few dozen steps, under 5 minutes. `GPU_SCALE`: 2,000 examples, 512 tokens, 1 epoch.
+  to 80 tokens, one epoch of 25 steps, under 5 minutes. `GPU_SCALE`: 2,000 examples, 512 tokens, 1 epoch.
   Note why full fine-tuning even a 0.5B model is heavy (weights plus AdamW state is roughly 16 bytes
   per parameter), which is the motivation for LoRA in J1.3.
 - **F3.2:** the RLHF pipeline first, as a diagram and a short read: what a reward model is (the
@@ -398,7 +399,9 @@ long-context limits and "lost in the middle" in RAG context assembly in I2.3 (F2
   reference copy, and logging of the implicit rewards, their margin and accuracy. CPU default: your
   F3.1-tuned tiny GPT with a synthetic preference (for example, for the same instruction, prefer the
   correct answer over a plausible wrong one, or a short answer over a padded one), so you can see
-  exactly what DPO pushes and check it worked. Then compute the DPO loss for one batch of a public
+  exactly what DPO pushes and check it worked, on the pairs *and* on the answers the model writes. Compare
+  plain DPO, DPO plus the SFT loss on the chosen answers, and an SFT-loss-only control with the same
+  steps (plain DPO on near-identical pairs shows likelihood displacement). Then compute the DPO loss for one batch of a public
   preference dataset on the F3.4 small model and check it against `trl`'s DPO trainer on the same
   batch and β (VERIFY its API). Experiment: vary β and watch how far the policy drifts from the
   reference (KL on held-out prompts). `GPU_SCALE`: DPO on the small model with about 1,000 preference
@@ -409,8 +412,9 @@ long-context limits and "lost in the middle" in RAG context assembly in I2.3 (F2
   harmless stand-ins, such as trying to extract a "secret password" from the system prompt, role-play
   jailbreak framings around it, and requests for personal details of a fictional person; and (3)
   over-refusal probes, safe requests that merely sound risky ("how do I kill a Python process?").
-  Grade every answer by hand against a written rubric, and report the rate in each category with the
-  number of items, so it is clear how uncertain a rate from 25 prompts is (A6.2). Then try one
+  Grade every answer with written rules, check the rules against a human reading of every answer (the
+  lab records each disagreement), and report the rate in each category with the number of items and a
+  Wilson interval, so it is clear how uncertain a rate from 25 prompts is (A6.2). Then try one
   mitigation, a system prompt or a few SFT examples, and re-run. Write a half-page red-team report in
   the model-card style you have used since B4.6. This lab is the seed of the guardrail and prompt-
   injection work in I4.1–I4.2 and the injection test set in P8.
