@@ -1,0 +1,20 @@
+# Postgres + pgvector for Part I (the I1.4 bookstore database, then RAG in I2 and P7).
+# Start:  docker compose -f labs/I/docker-compose.yml up -d
+# Stop:   docker compose -f labs/I/docker-compose.yml down      (the data stays in data/pgdata/)
+# Local development only: the password below is a throwaway for a database bound to 127.0.0.1.
+# Image tag: pgvector 0.8.x on Postgres 18; VERIFY (as of 2026-12) the current tag on Docker Hub.
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    container_name: aiml-pg
+    environment:
+      POSTGRES_PASSWORD: course
+    ports:
+      - "127.0.0.1:5433:5432"  # 5433 on the laptop, so a Postgres you already run on 5432 is untouched
+    volumes:
+      - ../../data/pgdata:/var/lib/postgresql  # Postgres 18 images keep their data under /var/lib/postgresql/18
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

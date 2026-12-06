@@ -52,9 +52,12 @@ console before the first lab. Every lab reads an `LLM_BACKEND` setting:
 - `api` calls your provider (for example Anthropic, OpenAI or Google; the labs are written so the
   provider is one adapter class). Use the provider's smallest, cheapest model for every default run,
   and a larger one only where a lab compares sizes. Model names and prices: VERIFY (as of 2026-10).
-- `local` runs a small instruct model in 4-bit GGUF through `llama-cpp-python` (the F3.4 path), about
-  0.5B–1.5B parameters, for example from the Qwen2.5 or SmolLM2 families (VERIFY names and licences).
-  It is slow and weaker, especially at tool calling and judging; that difference is itself something
+- `local` runs a small instruct model on the CPU. The labs' default is SmolLM2-360M-Instruct in-process
+  through `transformers` (the F3.4 path, fp32, a pinned revision, about 15 output tokens/s on the course
+  laptop; larger 0.5B–1.5B models were too slow to fit the 5-minute rule), with automatic prompt-prefix
+  caching; `GPU_SCALE` uses SmolLM2-1.7B-Instruct. A 4-bit GGUF model through `llama-cpp-python` is an
+  optional install (it needs a C++ build on Windows) and works behind the same adapter (VERIFY names
+  and licences). It is slow and weaker, especially at tool calling and judging; that difference is itself something
   the labs measure.
 - `replay` reads responses recorded on an earlier run from a cassette file (a request-hash → response
   cache, the exact cache of I4.4 built early). Re-runs cost nothing and are deterministic, which is
@@ -145,22 +148,25 @@ the end.
   official SDK and check both give the same usage numbers on the same request. Measure on 10 real
   calls: time to first token, total latency, output tokens per second, and compare a `tiktoken`
   estimate with the reported input tokens (it is only an estimate for non-OpenAI tokenizers, which is
-  the F1.3 lesson again). Show that two calls at temperature 0 can still differ. Finally the same
-  client pointed at the `local` backend through `llama-cpp-python`, with the chat template applied as
-  in F3.4. Bridge: this is the client you would write in NestJS for a payment or email provider:
+  the F1.3 lesson again). Show that two calls at temperature 0 can still differ. Without a key, all of this runs against a
+  fake provider the lab starts on `127.0.0.1`: a real HTTP server with the provider's request, response,
+  streaming and error formats, serving the `local` model with its chat template applied as in F3.4, so
+  the same client talks to it unchanged. Bridge: this is the client you would write in NestJS for a payment or email provider:
   timeouts, retries, idempotency, rate limits, a typed response. It breaks in three places: the same
   request does not give the same answer, latency grows with the length of the answer you asked for,
   and you pay for input and output tokens on every call, including retries.
 - **I1.2:** prompting as an experiment. Take about 200 rows of an intent dataset, split 50 dev / 150
   test, and classify with five prompt versions kept as files in `prompts/` with a version in the name:
-  a bare one-liner; clear instructions with the label list and delimited input; plus 3–5 examples
-  (few-shot); plus "think step by step, then give the label on the last line" (and parse that line);
-  and a version with the system prompt carrying the role and rules. Write the harness yourself: run a
+  a bare one-liner; clear instructions with the label list and delimited input; plus examples (one
+  per label, few-shot) inline; a version with the system prompt carrying the role, labels and rules
+  and the same examples as earlier user and assistant turns; and that version plus "state what the
+  customer wants, then give the label on the last line" (and parse that line). Write the harness yourself: run a
   prompt over the set, parse labels, compute accuracy with a bootstrap 95% interval (A6.2), and a
   paired comparison between two prompts on the same items (A6.3a). Compare with your E1.2 TF-IDF plus
   logistic-regression baseline trained on the same split, and say honestly whether the LLM is worth it
   here. Add a `pytest` test that fails if the chosen prompt's dev accuracy drops below a threshold:
-  this is the first eval in CI-shaped form, which I2.4 and I3.3 grow. `local` default: 50 test rows.
+  this is the first eval in CI-shaped form, which I2.4 and I3.3 grow. `local` default: 30 dev and 50
+  test rows, and only the chosen prompt and the instructions baseline run on test.
 - **I1.3:** extract fields (vendor, date, line items, total, currency) from 50 synthetic invoices and
   emails, some deliberately messy (missing fields, two dates, totals written in words). Define the
   target as a Pydantic model with types and validators (the total equals the sum of line items). Three
@@ -174,7 +180,9 @@ the end.
   produces invalid output and note what it cannot catch (a valid but wrong value). Mention libraries
   that do this for full JSON schemas (for example Outlines or llama.cpp grammars; VERIFY). Bridge: it
   is request validation with a DTO and `class-validator`, except that the "client" sending you bad
-  input is your own dependency and you can ask it to try again.
+  input is your own dependency and you can ask it to try again. `local` default: the first 8 of the 50
+  documents and one repair; the constrained decoder covers the whole invoice object, and with
+  `LLM_BACKEND=api` approach 3 uses the provider's schema mode instead.
 - **I1.4:** the tool loop from scratch. A tool registry that turns a typed Python function (or a
   Pydantic argument model) into a JSON-schema tool definition; three tools against the bookstore
   database (`search_books`, `get_order_status`, `calculate_shipping`), with the database user granted

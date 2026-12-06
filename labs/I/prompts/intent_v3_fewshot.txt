@@ -1,0 +1,15 @@
+# intent_v3_fewshot: v2 plus one labelled example per intent, written inline in the user turn.
+# Placeholders: {labels}, {examples}, {text}
+[user]
+Classify the bank customer's message into exactly one intent from this list:
+{labels}
+
+Examples:
+{examples}
+
+The message is between <message> tags.
+<message>
+{text}
+</message>
+
+Reply with the intent name only, exactly as written in the list, and nothing else.
