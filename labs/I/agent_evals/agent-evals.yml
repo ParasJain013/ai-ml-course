@@ -1,0 +1,73 @@
+# Example GitHub Actions workflow for the I3.3 agent evals (and P8). It is NOT active here: copy it to
+# .github/workflows/agent-evals.yml in your P8 repository and adapt the paths.
+# VERIFY (as of 2026-12): action versions (actions/checkout, astral-sh/setup-uv, actions/upload-artifact) and the
+# pgvector image tag.
+#
+# pull_request: replay the recorded suite. No API key, no model download, no cost; the thresholds in
+#   labs/I/agent_evals/thresholds.json decide. Make the "replay" job a required status check in the branch
+#   protection rules, so a failing gate blocks the merge.
+# schedule:     once a week, run the suite against the live API with the key from a repository secret, to catch
+#   what replay cannot: the provider changing the model behind the same name. It reports; it does not block.
+name: agent-evals
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_PASSWORD: course  # a throwaway password for a database that lives for one CI job
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - name: Agent suite (replay) and the I2.4 RAG evals
+        env:
+          LLM_BACKEND: replay
+        run: |
+          uv run pytest -q labs/I/test_i3_3_agent_suite.py
+          # P7: add your I2.4 eval gate here, for example: uv run pytest -q my-work/P7/tests
+
+  live:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      db:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_PASSWORD: course
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - name: Agent suite against the live API (full suite, fresh replies)
+        env:
+          LLM_BACKEND: api
+          LLM_FRESH: "1"
+          I3_3_SUITE: full
+          I3_3_SUITE_ONLY: "1"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: uv run python labs/I/i3_3_agent_evals.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-eval-results
+          path: outputs/i3_3/

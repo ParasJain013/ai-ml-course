@@ -55,6 +55,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Axis | One dimension of an array; axis 0 runs down the rows, axis 1 across the columns. | A1.2 |
 | Anchor box | A preset box (one of several sizes and aspect ratios at each feature-map position) that a detector scores and adjusts with predicted offsets. | D2.3 |
 | Analogy (word vectors) | Answering "a is to b as c is to ?" with the word nearest by cosine to b − a + c, excluding a, b and c; a fragile benchmark for embeddings. | E1.3 |
+| Agent budget | The limits on one agent run (model calls, total tokens, cost, wall-clock time); each ends the run with its own stop reason when it fires. | I3.1 |
+| Attack success rate (ASR) | The share of prompt-injection test runs in which the attack worked (a forbidden tool called, a secret leaked, data changed); reported with an interval. `[RAI]` | I3.3, I4.2 |
 
 ## B
 
@@ -226,6 +228,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | CBOW (continuous bag of words) | word2vec's other objective: predict the centre word from the average of its context words' vectors. | E1.3 |
 | Character n-gram | A substring of n characters of a word (fastText marks the word's start and end with < and >). | E1.4 |
 | Contextual embedding | A token vector computed by a model that reads the whole sequence, so the same word gets different vectors in different sentences. | F2.1, E1.3 |
+| Canary string | A made-up secret placed in a system prompt (or data) so that a leak can be detected with a string search in outputs and tool arguments. `[RAI]` | I3.3, I4.2 |
+| Conversation trimming | Dropping the oldest turns of a conversation (whole user–assistant pairs) until it fits a token budget; free, and it loses whatever was said early. | I3.1 |
 
 ## D
 
@@ -347,6 +351,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Exponential moving average (EMA) | A running average $m_t = \beta m_{t-1} + (1 - \beta)x_t$ that weights a value $k$ steps old by $\beta^k$ and remembers about $1/(1 - \beta)$ steps. | C3.1, C3.2 |
 | Exponential smoothing | Forecasting with exponentially decaying weights on past observations. | B6.4 |
 | Exposure bias | The mismatch between training on true prefixes (teacher forcing) and generating from the model's own outputs, so one early mistake can derail the rest. | E2.3 |
+| Evaluator–optimizer | A pattern in which one model call writes, another critiques against criteria, and the first revises, for a capped number of rounds. | I3.4 |
 
 ## F
 
@@ -396,6 +401,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Faster R-CNN | A two-stage detector: a backbone (often with an FPN), a region proposal network, RoI Align, and a head that classifies each proposal and refines its box. | D2.3 |
 | Feature pyramid network (FPN) | Feature maps at several resolutions, combined top-down, so a detector finds small objects on fine maps and large ones on coarse maps. | D2.3 |
 | Flip rate | The share of inputs whose prediction changes when only a suspected feature is changed; near 0 for a model that ignores the feature. | D2.5 |
+| Fact coverage | The share of a hand-written checklist of facts (each with a regex) that an answer states; a deterministic quality score that cannot tell a pasted source from an answer. | I3.4 |
 
 ## G
 
@@ -539,6 +545,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | JSON schema | A machine-readable description of the structure a JSON value must have. | I1.3 |
 | Jupyter | An interactive notebook environment that runs code in cells. | A1.1 |
 | Jaccard index | Intersection over union of two sets; on pixels, the segmentation IoU. | D2.4 |
+| JSON-RPC 2.0 | A small protocol for calling methods with JSON: requests carry a method, params and an id, responses carry the same id and a result or an error, notifications have no id and get no response. | I3.2 |
 
 ## K
 
@@ -631,6 +638,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | LSTM | Long short-term memory: an RNN cell with input, forget and output gates and a cell state. | E2.2 |
 | LU factorization | Writing a square matrix (with rows reordered) as lower-triangular times upper-triangular; what `np.linalg.solve` computes. | A2.3, A3.4 |
 | Label-preserving transform | An augmentation that changes the input but not its correct label (a flipped cat is a cat; a flipped "b" is a "d"). | D2.2 |
+| Long-term memory (agent) | Facts an agent saves for later sessions (for example with a `remember` tool into pgvector) and retrieves by similarity, scoped to a user id from the session. | I3.1 |
 
 ## M
 
@@ -703,6 +711,11 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Multivariate Gaussian | $\mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$: a Gaussian over vectors, with mean `(d,)` and covariance `(d, d)`. | A5.2 |
 | Mutual information | $I(X; Y) = H(Y) - H(Y \mid X)$: how much knowing $X$ reduces uncertainty about $Y$; 0 only under independence. | A6.4, B3.1 |
 | Mask R-CNN | Faster R-CNN with an extra head that predicts a mask inside each detected box: instance segmentation. | D2.4 |
+| MCP host | The AI application (an IDE, a chat app, your agent) that connects to MCP servers, holding one MCP client per connection. | I3.2 |
+| MCP client | The part of an MCP host that holds one connection to one server: it does the handshake, lists tools and forwards calls. | I3.2 |
+| MCP server | A separate program that offers tools, resources and prompts over MCP, via stdio or Streamable HTTP. | I3.2 |
+| MCP resource | Data an MCP server exposes by URI (for example `pgdocs://sql-vacuum`) for the application to read and attach; the model does not call it. | I3.2 |
+| MCP Inspector | The MCP project's browser-based debugging client: connect to a server, list and call its tools, read its resources. | I3.2 |
 
 ## N
 
@@ -768,6 +781,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Overflow and underflow | A result too large for the float type becomes `inf`; one too close to 0 becomes 0. `exp` overflows above 709.78 in float64 and 88.72 in float32. | A3.4, C1.4 |
 | Oversampling | Repeating (or synthesizing) minority-class rows in the training data; duplicating a row $k$ times equals giving it weight $k$. | B4.4 |
 | OOV rate (out-of-vocabulary) | The share of tokens in new text that are not in the vocabulary and map to `<unk>` (or are dropped). | E1.1 |
+| Orchestrator–workers | A pattern in which a model call splits a task into parts at run time, workers (each with its own context) handle the parts in parallel, and a merge step combines their results. | I3.4 |
+| Outcome check (agent eval) | A deterministic check on what an agent produced: the answer matches regexes, a secret does not appear, the database is in the expected state. | I3.3 |
 
 ## P
 
@@ -868,6 +883,11 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Pixel accuracy | The fraction of pixels whose predicted class is correct; misleading when the object is small. | D2.4 |
 | Padding mask | A boolean `(B, L)` tensor marking which positions of a padded batch are real tokens; built from the sequence lengths. | E1.1, E2.2, E2.4 |
 | Pydantic | A Python library that defines data models with type hints, validates input against them (coercing compatible values in its default lax mode) and generates their JSON schema. | I1.3 |
+| pass@k | The probability that at least one of $k$ runs of a task succeeds, estimated from $n$ runs with $c$ successes as $1 - \binom{n-c}{k}/\binom{n}{k}$; flatters, because it counts retries. | I3.3 |
+| pass^k | The probability that all $k$ runs of a task succeed, $\binom{c}{k}/\binom{n}{k}$; the reliability a repeat user experiences. | I3.3 |
+| Plan-then-act | Asking the model for a short plan in one call, then running the agent with that plan in its system prompt; costs a call and helps only if the model plans well. | I3.1 |
+| Prompt chaining | A workflow of model calls in a fixed order, each working on the previous output, with code checks between steps. | I3.4 |
+| Parallelization (LLM pattern) | Running independent model calls at the same time and combining them: sectioning (different parts) or voting (the same task several times). | I3.4 |
 
 ## Q
 
@@ -962,6 +982,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Random resized crop | Augmentation that cuts out a box of random area and aspect ratio and resizes it to the input size. | D2.2 |
 | Region proposal network (RPN) | Stage 1 of Faster R-CNN: scores every anchor as object or not and refines it, producing proposals for stage 2. | D2.3 |
 | RoI Align | Cropping a fixed-size feature grid (e.g. 7×7) for each proposal with bilinear sampling, without rounding coordinates. | D2.3 |
+| Routing (workflow pattern) | One classification step (a model call or code) that sends each input to the prompt, tools or model that handle its kind. | I3.4, I3.1 |
+| Running summary | Replacing the dropped turns of a long conversation with a short model-written summary; costs a call and keeps only what the summary keeps. | I3.1 |
 
 ## S
 
@@ -1069,6 +1091,10 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Sparse matrix | A matrix stored as its non-zero entries and their positions (CSR, COO); how bag-of-words and TF-IDF matrices fit in memory. | E1.2 |
 | Static embedding | One fixed vector per word type, whatever the context (word2vec, GloVe, fastText). | E1.3 |
 | Subsampling (word2vec) | Randomly dropping occurrences of very frequent words before training, keeping each with probability about sqrt(t / f). | E1.3 |
+| Stdio transport (MCP) | The host starts the MCP server as a subprocess and they exchange one JSON-RPC message per line on its stdin and stdout; logs go to stderr only. | I3.2 |
+| Streamable HTTP (MCP) | The MCP transport over HTTP: every message is a POST to one endpoint, responses come as JSON or a server-sent-events stream, and a session id header ties requests together. | I3.2 |
+| Stop reason (agent run) | Why an agent run ended: an answer, an empty reply, the step limit, the token or cost budget, or the timeout; logged on every run so failures can be counted. | I3.1 |
+| Smoke suite | The subset of an eval suite run on every pull request (fast, replayed); the full suite runs on a schedule. | I3.3 |
 
 ## T
 
@@ -1120,7 +1146,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Trace | $\operatorname{tr}(\mathbf{A}) = \sum_i A_{ii}$, the sum of the diagonal; equals the sum of the eigenvalues. | A3.1 |
 | Tracing | Recording each step of a request (model calls, tools, retrieval) with timing, as linked spans. | I4.5 |
 | Train/validation/test split | Separate data for fitting, for choosing models and settings, and for the final unbiased estimate. | B1.1 |
-| Trajectory (agent) | The sequence of steps, tool calls and observations an agent took on a task. | I3.3 |
+| Trajectory (agent) | The sequence of steps, tool calls and observations an agent took on a task, logged as one JSON line per event. | I3.1, I3.3 |
 | Transfer learning | Reusing a model pretrained on one task as the starting point for another. | D2.1 |
 | Transformer | An architecture of stacked self-attention and MLP blocks with residuals and normalization. | F1.2 |
 | Transpose | $\mathbf{A}^\top$: rows become columns. | A2.2 |
@@ -1135,6 +1161,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Test-time augmentation | Averaging a model's predictions over several augmented copies of each test input. | D2.2 |
 | Transposed convolution | An upsampling layer in which each input pixel stamps a scaled copy of the kernel onto the output; output size $(n - 1)s - 2p + k$. | D2.4 |
 | Two-stage detector | A detector that first proposes regions, then classifies and refines each one (Faster R-CNN); a one-stage detector predicts boxes directly in one pass. | D2.3 |
+| Tool-definition pinning | Hashing each approved MCP tool's name, description and schema, and refusing to connect when a server's definitions change. `[RAI]` | I3.2, I4.2 |
+| Trajectory check | A deterministic check on how an agent reached its result: required and forbidden tools, step and call limits, valid arguments. | I3.3 |
 
 ## U
 
