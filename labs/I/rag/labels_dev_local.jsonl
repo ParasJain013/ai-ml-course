@@ -1,0 +1,18 @@
+{"id": "q01", "answer_sha": "a97ade1d09ce4cbd", "correct": false, "faithful": false, "note": "64MB is maintenance_work_mem's default; the context says 4MB; cites an id not in the context", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q03", "answer_sha": "87b245e47c292925", "correct": false, "faithful": false, "note": "copies the few-shot example about temp_buffers", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q04", "answer_sha": "0df548185965df87", "correct": true, "faithful": true, "note": "", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q07", "answer_sha": "b72432eddbd000d2", "correct": true, "faithful": true, "note": "quotes the context", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q11", "answer_sha": "897cfa3c60ad8c66", "correct": false, "faithful": false, "note": "says the INSERT command does not execute; it does, only the conflicting row is skipped; the context does not say this", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q12", "answer_sha": "3fcd176073525309", "correct": true, "faithful": true, "note": "", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q13", "answer_sha": "087eeff7727f858f", "correct": true, "faithful": true, "note": "", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q17", "answer_sha": "87b245e47c292925", "correct": false, "faithful": false, "note": "copies the few-shot example about temp_buffers", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q20", "answer_sha": "a972b172075144fd", "correct": false, "faithful": true, "note": "describes plain EXPLAIN; misses that ANALYZE executes the statement and reports actual times; what it says is in the context", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q21", "answer_sha": "2b479e0bc5eed6ae", "correct": false, "faithful": true, "note": "states a consequence (fewer flushes), not the rule (WAL before data files); the sentence is in the context", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q22", "answer_sha": "1a813c13c89f78a5", "correct": false, "faithful": false, "note": "borderline: misses 'its own output'; the second sentence is invented", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q24", "answer_sha": "ccfd7514325efce3", "correct": true, "faithful": true, "note": "", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q26", "answer_sha": "f73a963e6cde53cf", "correct": true, "faithful": true, "note": "", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q29", "answer_sha": "3e3ccb54f5954dcc", "correct": true, "faithful": true, "note": "", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q31", "answer_sha": "5532555391c3404d", "correct": true, "faithful": true, "note": "", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q35", "answer_sha": "49d10b769c10cc6f", "correct": false, "faithful": true, "note": "does not name GIN; the syntax it gives is in the context", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q40", "answer_sha": "70c9ed20fae6f1ad", "correct": false, "faithful": false, "note": "unanswerable; invents steps and degenerates into repetition", "labeller": "course author (Claude), not you: relabel in exercise 1"}
+{"id": "q43", "answer_sha": "bcf4820295a627b6", "correct": false, "faithful": false, "note": "unanswerable; invents a number", "labeller": "course author (Claude), not you: relabel in exercise 1"}

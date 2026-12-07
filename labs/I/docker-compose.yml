@@ -11,6 +11,9 @@ services:
       POSTGRES_PASSWORD: course
     ports:
       - "127.0.0.1:5433:5432"  # 5433 on the laptop, so a Postgres you already run on 5432 is untouched
+    # Parallel index builds (pgvector HNSW in I2.2) keep maintenance_work_mem in shared memory; Docker's default
+    # /dev/shm is 64 MB. Added in week 25: recreate the container (down, then up -d) to apply it.
+    shm_size: 512mb
     volumes:
       - ../../data/pgdata:/var/lib/postgresql  # Postgres 18 images keep their data under /var/lib/postgresql/18
     healthcheck:
