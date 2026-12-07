@@ -7945,7 +7945,7 @@
         "I3.1-lesson",
         "I3.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.1",
       "level": "Core",
       "rai": true
@@ -7960,7 +7960,7 @@
       "depends_on": [
         "I4.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.1",
       "level": "Core",
       "rai": true
@@ -7976,7 +7976,7 @@
         "I4.1-lab",
         "I4.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.1",
       "level": "Core",
       "rai": true
@@ -8005,7 +8005,7 @@
         "I3.3-lesson",
         "I4.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.2",
       "level": "Core",
       "rai": true
@@ -8020,7 +8020,7 @@
       "depends_on": [
         "I4.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.2",
       "level": "Core",
       "rai": true
@@ -8036,7 +8036,7 @@
         "I4.2-lab",
         "I4.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.2",
       "level": "Core",
       "rai": true
@@ -8064,7 +8064,7 @@
         "I3.1-lesson",
         "I3.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.5",
       "level": "Core",
       "rai": false
@@ -8079,7 +8079,7 @@
       "depends_on": [
         "I4.5-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.5",
       "level": "Core",
       "rai": false
@@ -8095,7 +8095,7 @@
         "I4.5-lab",
         "I4.5-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.5",
       "level": "Core",
       "rai": false
@@ -8123,7 +8123,7 @@
         "I3.1-lesson",
         "I3.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.3",
       "level": "Core",
       "rai": false
@@ -8138,7 +8138,7 @@
       "depends_on": [
         "I4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.3",
       "level": "Core",
       "rai": false
@@ -8154,7 +8154,7 @@
         "I4.3-lab",
         "I4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.3",
       "level": "Core",
       "rai": false
@@ -8182,7 +8182,7 @@
         "I3.1-lesson",
         "I3.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.4",
       "level": "Core",
       "rai": false
@@ -8197,7 +8197,7 @@
       "depends_on": [
         "I4.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.4",
       "level": "Core",
       "rai": false
@@ -8213,7 +8213,7 @@
         "I4.4-lab",
         "I4.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "I4.4",
       "level": "Core",
       "rai": false
@@ -8232,7 +8232,7 @@
         "I4.4-lesson",
         "I4.5-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W27-quiz-answers",
@@ -8244,7 +8244,7 @@
       "depends_on": [
         "W27-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W27-cheatsheet",
@@ -8260,7 +8260,7 @@
         "I4.4-lesson",
         "I4.5-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "PART_I-cheatsheet",
@@ -8275,7 +8275,7 @@
         "W26-cheatsheet",
         "W27-cheatsheet"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "J1.1-lesson",

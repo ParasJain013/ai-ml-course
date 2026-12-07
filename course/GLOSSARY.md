@@ -61,6 +61,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## B
 
 | Term | Definition | Taught in |
+| Batch API | A provider endpoint that takes many requests at once and returns the results within hours, at a discount; for offline work such as eval runs and backfills. | I4.3 |
 | bfloat16 (bf16) | A 16-bit float with float32's 8 exponent bits and 7 significand bits: float32's range, about 2 decimal digits of precision; trains without loss scaling. | C4.2 |
 |---|---|---|
 | Back substitution | Solving an upper-triangular system from the last equation up. | A2.3 |
@@ -123,6 +124,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## C
 
 | Term | Definition | Taught in |
+| Cache invalidation | Removing cached entries when what they were built from changes, for example deleting every cached answer that cited a re-ingested chunk. | I4.4 |
 | Cassette (record and replay) | A file of recorded model responses keyed by a hash of each exact request; replaying it reproduces an evaluation with no model calls, and a changed request misses. | I1.2 |
 | Cell state | The LSTM's memory vector $\mathbf{c}_t$, updated additively: $\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \mathbf{i}_t \odot \mathbf{g}_t$. | E2.2 |
 | Character-level language model | A language model whose tokens are single characters: it predicts the next character from the previous ones. | E2.1 |
@@ -234,7 +236,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## D
 
 | Term | Definition | Taught in |
+| Data exfiltration | Getting data out of a system through a channel the attacker controls; with LLMs, often a Markdown image or link whose URL carries the data and is fetched when the UI renders it. `[RAI]` | I4.2 |
 | Dot-product attention | Attention whose score is the dot product $\mathbf{s}^\top\mathbf{h}_i$ of query and key, with no parameters; divided by $\sqrt d$ in transformers. | E2.4, F1.1 |
+| Dual-LLM pattern | A design where a privileged model plans and calls tools but never reads untrusted text, and a quarantined model reads untrusted text but has no tools; its output is shown by code, never fed back. `[RAI]` | I4.2 |
 | Dynamic loss scaling | Loss scaling whose scale halves (and skips the step) when a gradient overflows and doubles after a run of good steps; `torch.amp.GradScaler`. | C4.2 |
 |---|---|---|
 | Damped trend | A Holt–Winters trend shrunk by $\phi^h$ ($0 < \phi < 1$) so that long-horizon forecasts level off. | B6.4 |
@@ -333,11 +337,13 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Epsilon-greedy | Exploring by taking a random action with probability $\epsilon$, otherwise the best-known action. | H1.3 |
 | Equal opportunity | A fairness criterion: true-positive rates are equal across groups. `[RAI]` | B4.6 |
 | Equalized odds | A fairness criterion: true-positive and false-positive rates are equal across groups. `[RAI]` | B4.6 |
+| Escalation rate | In model routing, the share of requests the cheap model does not settle and that are sent on to the stronger model; routing saves money only below $1 - C_s/C_\ell$. | I4.3 |
 | Euclidean distance | The straight-line distance between two points, $\lVert\mathbf{a} - \mathbf{b}\rVert_2$. | A1.2, A1.5, B2.3 |
 | Eval mode | `model.eval()`: sets `training = False` on every module, so dropout is off and batch norm uses its running statistics. Does not stop gradients. | C2.2 |
 | Evals | Systematic tests that score an ML or LLM system against a fixed set of cases. | I2.4, I3.3 |
 | Evidence (Bayes) | $P(B)$, the normalizer in Bayes' theorem, computed with the law of total probability. | A5.3 |
 | Evidence string | A short span copied from a document that a correct answer must rest on; a chunk is relevant if it contains one, which makes golden-set labels independent of the chunker. | I2.1, I2.4 |
+| Exact cache | A cache keyed by a hash of everything that determines the answer (model, parameters, prompt version, scope, normalized text); a hit is an identical request. | I4.4 |
 | Exact match | The share of outputs that equal the reference exactly, character for character. | E2.3 |
 | Exact search (vectors) | Nearest-neighbour search that computes the distance to every row and sorts (`ORDER BY embedding <=> q LIMIT k` with no index); always correct, linear in the number of rows. | I2.2 |
 | Exact test | A test that computes the p-value by listing every possible relabelling instead of sampling or approximating. | A6.3a |
@@ -356,6 +362,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## F
 
 | Term | Definition | Taught in |
+| False-block rate | The share of good requests or answers a guardrail wrongly blocks; it compounds over checks as $1 - \prod_j (1 - f_j)$. `[RAI]` | I4.1 |
+| Feedback loop (LLM evals) | Turning production signals (thumbs-down, judge failures) into candidate golden-set items that a person completes, so the offline eval learns from real failures. | I4.5 |
 | float16 (fp16) | The IEEE 16-bit float: 5 exponent bits and 10 significand bits; range about $6 \times 10^{-8}$ to 65,504, so fp16 training needs loss scaling. | C4.2 |
 |---|---|---|
 | F1 score | The harmonic mean of precision and recall. | B4.1 |
@@ -639,11 +647,13 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | LU factorization | Writing a square matrix (with rows reordered) as lower-triangular times upper-triangular; what `np.linalg.solve` computes. | A2.3, A3.4 |
 | Label-preserving transform | An augmentation that changes the input but not its correct label (a flipped cat is a cat; a flipped "b" is a "d"). | D2.2 |
 | Long-term memory (agent) | Facts an agent saves for later sessions (for example with a `remember` tool into pgvector) and retrieves by similarity, scoped to a user id from the session. | I3.1 |
+| Luhn checksum | The check-digit rule of card numbers: from the right, double every second digit (minus 9 if above 9) and sum; valid if the sum is a multiple of 10. | I4.1 |
 
 ## M
 
 | Term | Definition | Taught in |
 | Masked softmax | A softmax in which masked positions get the score $-\infty$ (weight exactly 0) and the remaining weights are renormalized. | E2.4, F1.1 |
+| Masking (PII) | Replacing a detected personal value with its type, such as `[CARD]`; the value is gone. Compare reversible pseudonymization. `[RAI]` | I4.1 |
 | Master weights | The float32 copy of the weights that mixed-precision training updates, so small updates are not rounded away in 16 bits. | C4.2 |
 | McNemar's test | A paired test for two classifiers on the same items that uses only the discordant items: under the null, $n_{10} \sim \mathrm{Binomial}(n_{10} + n_{01}, 0.5)$. | I1.2 |
 | Mean pooling | Averaging a transformer's token vectors (ignoring padding) to get one vector for a text. | I2.1 |
@@ -724,6 +734,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Naive forecast | Forecasting every future value as the last observed value. | B6.3 |
 | Nat | The unit of information with the natural log; 1 nat = 1.443 bits. | A6.4 |
 | Nats per character | A language model's mean cross-entropy (natural log) per character of text; comparable across tokenizers, unlike loss per token. | E2.1, F2.2 |
+| Near-miss (semantic cache) | A question that embeds almost like a stored one but needs a different answer ("order 1041" vs "order 1042"); a semantic hit on it is a wrong answer. | I4.4 |
 | Negative log-likelihood (NLL) | $-\sum_i \log p(x_i \mid \boldsymbol{\theta})$; minimizing it is MLE, and most training losses are an NLL. | A5.5 |
 | Nested cross-validation | An inner cross-validation tunes hyperparameters inside each fold of an outer one, which scores the whole tuning procedure on unseen rows. | B4.3 |
 | n-gram | A sequence of $n$ consecutive tokens. | E1.1 |
@@ -836,7 +847,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Proper scoring rule | A score (log-loss, Brier) whose expected value is optimized by reporting the true probability. | B4.1 |
 | Prosecutor's fallacy | Mistaking $P(\text{evidence} \mid \text{hypothesis})$ for $P(\text{hypothesis} \mid \text{evidence})$. | A5.3 |
 | Proxy (feature) | A feature correlated with a sensitive attribute (postcode for race, relationship for sex) that lets a model use it indirectly. `[RAI]` | B4.6 |
-| Pseudonymization | Replacing an identifier with a token (for example a keyed hash, HMAC) so records can be joined but not directly identified; still personal data. | B1.2 |
+| Pseudonymization | Replacing an identifier with a token (for example a keyed hash, HMAC) so records can be joined but not directly identified; still personal data. Reversible pseudonymization in an LLM pipeline swaps values for placeholders (`<CARD_1>`) before a model call and restores them after. | B1.2, I4.1 |
 | Pseudo-residuals | The negative gradient of the loss with respect to the current predictions, $-\partial\ell/\partial F$; boosting fits each tree to them ($y - p$ for log-loss). | B3.3 |
 | p-value | The probability of data at least as extreme as observed if the null hypothesis were true. | A6.3a |
 | Padding (convolution) | Adding a border of zeros around the input to control the output size. | D1.1 |
@@ -923,7 +934,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Random search | Sampling hyperparameter combinations at random; usually beats grid search for the same budget. | B4.3 |
 | Random variable | A quantity whose value is determined by a random outcome. | A5.1 |
 | Rank | The number of linearly independent rows or columns of a matrix. | A2.3 |
-| Rate limit | A provider's cap on requests or tokens per minute. | I1.1 |
+| Rate limit | A provider's cap on requests or tokens per minute. | I1.1, I4.3 |
 | Rayleigh quotient | $\mathbf{x}^\top\mathbf{A}\mathbf{x}/\mathbf{x}^\top\mathbf{x}$: the eigenvalue estimate for an approximate eigenvector $\mathbf{x}$. | A3.1 |
 | RBF kernel | The Gaussian kernel $e^{-\gamma\lVert\mathbf{x} - \mathbf{z}\rVert^2}$: a similarity that is 1 for identical points and decays with distance at a rate set by $\gamma$. | B2.5 |
 | Recall | Of the true positives, the share the model finds. | B4.1 |
@@ -976,6 +987,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Rounding error | Error from storing numbers with finite precision; in a finite difference it grows like $\varepsilon\lvert f\rvert / h$. | A4.1 |
 | Row echelon form | The staircase shape elimination produces: each row's first non-zero entry is right of the row above's, zero rows last. | A2.3 |
 | Row operations | Swapping two rows, scaling a row, or subtracting a multiple of one row from another; they never change a system's solutions. | A2.2, A2.3 |
+| Row-level security (RLS) | A Postgres feature where a policy on a table adds a condition to every query a role runs, so the role only sees and changes the rows the policy allows. `[RAI]` | I4.2 |
 | Rule of succession | With a flat prior, the probability that the next trial succeeds after $k$ of $n$ is $(k + 1)/(n + 2)$. | A6.5 |
 | Rule of three | After 0 events in $n$ trials, $3/n$ is roughly the upper end of a 95% interval for the rate. | A6.2 |
 | Running statistics (BatchNorm) | Exponential moving averages of the batch means and (unbiased) variances, stored as buffers during training and used in eval mode. | C3.4 |
@@ -991,6 +1003,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Scheduled sampling | Lowering the teacher forcing ratio during training, so the decoder gradually learns from its own predictions. | E2.3 |
 | Self-preference bias | An LLM judge rating outputs of its own model more favourably than equally good outputs of other models. | I2.4 |
 | Server-sent events (SSE) | A streaming HTTP format of `event:` and `data:` lines with a blank line ending each event; how LLM APIs stream tokens. | I1.1 |
+| Span (tracing) | One timed step of a traced request: name, start and end time, parent span, status and attributes. | I4.5 |
+| Spotlighting | Delimiting untrusted text (with tags or encoding) and telling the model what the delimiters mean, to lower the chance it follows instructions inside; a partial defence. `[RAI]` | I4.2 |
 | Stop reason | Why a model stopped generating: end of turn, `max_tokens`, a stop sequence, or a tool call. | I1.1 |
 | Stop sequence | A string that ends generation as soon as the model produces it. | I1.4 |
 | Subnormal number | A float smaller than the smallest normal value, stored with fewer significant bits; imprecise, and the last step before underflow to 0. | C4.2 |
@@ -1107,7 +1121,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Target encoding | Replacing a category by the mean target of its rows; must be computed out of fold, or it leaks the label. | B1.4 |
 | Tensor (PyTorch) | An n-dimensional array (storage, shape, strides, dtype, device) that can record operations for autograd. | C2.1 |
 | Test set | Rows used once, at the end, to report the chosen model's performance (also holdout set). | B1.1 |
-| Time to first token (TTFT) | The time from sending a request until the first output token arrives: queueing plus prefill. | I1.1 |
+| Time to first token (TTFT) | The time from sending a request until the first output token arrives: queueing plus prefill. | I1.1, I4.3 |
 | Time-series split | Expanding-window validation: each fold trains on all rows before a block and validates on that block. | B4.3 |
 | Token bucket | A rate limiter holding up to $C$ units that refill at $\rho$ per second; each request takes its cost, and waits if the balance goes negative. | I1.1 |
 | Token-boundary problem | Constrained decoding that masks token by token can forbid the token the model would naturally use (for example a quote fused with a comma), changing what it writes next. | I1.3 |
@@ -1116,6 +1130,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Top-k accuracy | The share of examples whose true class is among the model's $k$ highest-scoring classes. | C2.2 |
 | Topological order | A listing of a graph's nodes in which every node comes after all of its inputs; reversed, it is the order of the backward pass. | C1.3 |
 | TPE | Tree-structured Parzen estimator: Bayesian search that proposes settings where the density of good trials exceeds that of bad ones (Optuna's default). | B4.3 |
+| Trace id | The identifier shared by every span of one request, which links them into a trace across services. | I4.5 |
 | Train mode | `model.train()`: the default mode, in which dropout is active and batch norm uses and updates batch statistics. | C2.2 |
 | Training set | Rows a model's parameters are fitted on. | B1.1 |
 | Train/serve skew | A feature computed differently in training and in production, so the model sees different inputs live. | B1.3, J2.2 |
@@ -1156,6 +1171,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Truncated SVD | Keeping only the top $k$ singular values and vectors; `sklearn.decomposition.TruncatedSVD` computes it without centering. | A3.2 |
 | Truncation error | Error from cutting off the Taylor series; in a finite difference it shrinks as $h$ shrinks. | A4.1 |
 | Trustworthiness | An embedding-quality score in [0, 1] that penalizes each point's embedding neighbours by how far down its input-space neighbour ranking they sit; 1 = no intruders. | B5.5 |
+| TTL (time to live) | How long a cache entry stays valid before it expires. | I4.4 |
 | Tukey's fences | $[Q_1 - 1.5\,\mathrm{IQR},\ Q_3 + 1.5\,\mathrm{IQR}]$: values outside are flagged as possible outliers. | A6.1 |
 | Type I and type II errors | A false positive (rejecting a true $H_0$, rate $\alpha$) and a false negative (missing a real effect, rate $\beta$). | A6.3a |
 | Test-time augmentation | Averaging a model's predictions over several augmented copies of each test input. | D2.2 |
