@@ -63,9 +63,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## B
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Batch API | A provider endpoint that takes many requests at once and returns the results within hours, at a discount; for offline work such as eval runs and backfills. | I4.3 |
 | bfloat16 (bf16) | A 16-bit float with float32's 8 exponent bits and 7 significand bits: float32's range, about 2 decimal digits of precision; trains without loss scaling. | C4.2 |
-|---|---|---|
 | Back substitution | Solving an upper-triangular system from the last equation up. | A2.3 |
 | Backpropagation | Computing every parameter's gradient by applying the chain rule backward through the network. | C1.2 |
 | Backpropagation through time (BPTT) | Backpropagation through an RNN unrolled over the time steps of a sequence. | E2.1 |
@@ -123,17 +123,18 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | BatchNorm trap | Freezing a backbone's weights but leaving it in `train()` mode, so BatchNorm's running statistics keep updating on the new data and change the "frozen" features. | D2.1 |
 | Box regression | Predicting offsets $(t_x, t_y, t_w, t_h)$ that move and rescale an anchor or proposal into the final box. | D2.3 |
 | Byte-level BPE | BPE whose base vocabulary is the 256 byte values, so any UTF-8 text can be encoded and nothing is ever out of vocabulary; unseen scripts fall back to one token per byte. | F1.3 |
+| Behavioural test (CheckList) | A test of what a model does on constructed inputs rather than its aggregate score: minimum functionality, invariance and directional tests (Ribeiro et al., 2020). | J2.3 |
 
 ## C
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Cache invalidation | Removing cached entries when what they were built from changes, for example deleting every cached answer that cited a re-ingested chunk. | I4.4 |
 | Cassette (record and replay) | A file of recorded model responses keyed by a hash of each exact request; replaying it reproduces an evaluation with no model calls, and a changed request misses. | I1.2 |
 | Cell state | The LSTM's memory vector $\mathbf{c}_t$, updated additively: $\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \mathbf{i}_t \odot \mathbf{g}_t$. | E2.2 |
 | Character-level language model | A language model whose tokens are single characters: it predicts the next character from the previous ones. | E2.1 |
 | Cohen's kappa | Agreement between two raters beyond chance, $\kappa = (p_o - p_e)/(1 - p_e)$; 1 is perfect, 0 is chance. Used to validate an LLM judge against human labels. | I2.4 |
 | Compute-bound | An operation limited by the hardware's arithmetic rate, because it does many FLOPs per byte it reads (a large matrix multiply). | C4.1 |
-|---|---|---|
 | Cache (backprop) | Values saved during the forward pass (inputs, activations) that the backward pass needs to compute local derivatives. | A4.3 |
 | Caching (LLM) | Reusing earlier results instead of paying for a new model call; see exact, prompt and semantic caching. | I4.4 |
 | Calibration | Whether predicted probabilities match observed frequencies (of cases predicted 0.8, about 80% are positive). | B4.1 |
@@ -236,15 +237,18 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Contextual embedding | A token vector computed by a model that reads the whole sequence, so the same word gets different vectors in different sentences. | F2.1, E1.3 |
 | Canary string | A made-up secret placed in a system prompt (or data) so that a leak can be detected with a string search in outputs and tool arguments. `[RAI]` | I3.3, I4.2 |
 | Conversation trimming | Dropping the oldest turns of a conversation (whole user–assistant pairs) until it fits a token budget; free, and it loses whatever was said early. | I3.1 |
+| Composition (privacy) | Privacy budgets add up: $k$ releases at $\varepsilon$ each about the same people cost $k\varepsilon$; releases about disjoint groups share one $\varepsilon$. `[RAI]` | J2.5 |
+| Continuous batching | LLM serving in which sequences join and leave the running batch at every decoding step, so finished sequences free their slot at once. | J2.1 |
+| Cost cap (evals) | A hard spending limit on an eval job that stops it, and fails the check, once the estimated API cost reaches the cap. | J2.3 |
 
 ## D
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Data exfiltration | Getting data out of a system through a channel the attacker controls; with LLMs, often a Markdown image or link whose URL carries the data and is fetched when the UI renders it. `[RAI]` | I4.2 |
 | Dot-product attention | Attention whose score is the dot product $\mathbf{s}^\top\mathbf{h}_i$ of query and key, with no parameters; divided by $\sqrt d$ in transformers. | E2.4, F1.1 |
 | Dual-LLM pattern | A design where a privileged model plans and calls tools but never reads untrusted text, and a quarantined model reads untrusted text but has no tools; its output is shown by code, never fed back. `[RAI]` | I4.2 |
 | Dynamic loss scaling | Loss scaling whose scale halves (and skips the step) when a gradient overflows and doubles after a run of good steps; `torch.amp.GradScaler`. | C4.2 |
-|---|---|---|
 | Damped trend | A Holt–Winters trend shrunk by $\phi^h$ ($0 < \phi < 1$) so that long-horizon forecasts level off. | B6.4 |
 | Data cleaning | Fixing types, missing values, outliers and duplicates before modelling. | B1.2 |
 | Data drift | The distribution of model inputs changes over time. | J2.2 |
@@ -315,6 +319,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Dice loss (soft) | $1 - 2\sum p y / (\sum p + \sum y)$ on predicted probabilities: a differentiable Dice that is not dominated by background pixels. | D2.4 |
 | Distributional hypothesis | Words that appear in similar contexts have similar meanings ("a word is known by the company it keeps"). | E1.3 |
 | Document frequency (df) | The number of documents in a corpus that contain a term at least once. | E1.2 |
+| Directional expectation test | A behavioural test that a change to an input moves the output in a known direction (more capital gain never lowers the income score). | J2.3 |
+| DP-SGD | Differentially private training: clip each example's gradient to norm $C$, add Gaussian noise $\mathcal N(0, \sigma^2 C^2)$ to the sum, then step; an accountant computes the $\varepsilon$ spent. `[RAI]` | J2.5 |
 
 ## E
 
@@ -365,14 +371,15 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Exponential smoothing | Forecasting with exponentially decaying weights on past observations. | B6.4 |
 | Exposure bias | The mismatch between training on true prefixes (teacher forcing) and generating from the model's own outputs, so one early mistake can derail the rest. | E2.3 |
 | Evaluator–optimizer | A pattern in which one model call writes, another critiques against criteria, and the first revises, for a capped number of rounds. | I3.4 |
+| Eval cache | A store of model outputs keyed by a hash of the exact prompt, model and sampling parameters, so unchanged eval items cost nothing on a rerun. | J2.3 |
 
 ## F
 
 | Term | Definition | Taught in |
+|---|---|---|
 | False-block rate | The share of good requests or answers a guardrail wrongly blocks; it compounds over checks as $1 - \prod_j (1 - f_j)$. `[RAI]` | I4.1 |
 | Feedback loop (LLM evals) | Turning production signals (thumbs-down, judge failures) into candidate golden-set items that a person completes, so the offline eval learns from real failures. | I4.5 |
 | float16 (fp16) | The IEEE 16-bit float: 5 exponent bits and 10 significand bits; range about $6 \times 10^{-8}$ to 65,504, so fp16 training needs loss scaling. | C4.2 |
-|---|---|---|
 | F1 score | The harmonic mean of precision and recall. | B4.1 |
 | Fabrication | A hallucination that invents a specific answer about something that does not exist or that the model cannot know. `[RAI]` | F3.3 |
 | Fairness | The absence of unjustified differences in a model's outcomes or errors across groups. `[RAI]` | B4.6 |
@@ -546,6 +553,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | ImageNet normalization | Subtracting the ImageNet channel means $(0.485, 0.456, 0.406)$ and dividing by the standard deviations $(0.229, 0.224, 0.225)$: the input contract of ImageNet-pretrained models. | D2.1 |
 | Interpolated precision | $\tilde{P}(r) = \max_{r' \ge r} P(r')$: the precision–recall curve made monotone before it is integrated into AP. | D2.3 |
 | Inverse document frequency (idf) | A term weight that is large for terms in few documents and small for terms in most; scikit-learn's default is ln((1 + n)/(1 + df)) + 1. | E1.2 |
+| Image digest | The SHA-256 content id of a container image (`python:3.12-slim@sha256:...`); unlike a tag it never moves. | J2.4 |
+| Invariance test | A behavioural test that a change which should not matter (a protected attribute, a typo, row order) leaves the output within a tolerance. | J2.3 |
 
 ## J
 
@@ -656,10 +665,13 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Label-preserving transform | An augmentation that changes the input but not its correct label (a flipped cat is a cat; a flipped "b" is a "d"). | D2.2 |
 | Long-term memory (agent) | Facts an agent saves for later sessions (for example with a `remember` tool into pgvector) and retrieves by similarity, scoped to a user id from the session. | I3.1 |
 | Luhn checksum | The check-digit rule of card numbers: from the right, double every second digit (minus 9 if above 9) and sum; valid if the sum is a multiple of 10. | I4.1 |
+| Laplace mechanism | Releasing $f(D) + \mathrm{Laplace}(0, \Delta/\varepsilon)$ for a numeric query with sensitivity $\Delta$; it is $\varepsilon$-differentially private. `[RAI]` | J2.5 |
+| Liveness probe | An endpoint (`/healthz`) that says the process is running; when it fails, the orchestrator restarts the container. | J2.1 |
 
 ## M
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Masked softmax | A softmax in which masked positions get the score $-\infty$ (weight exactly 0) and the remaining weights are renormalized. | E2.4, F1.1 |
 | Masking (PII) | Replacing a detected personal value with its type, such as `[CARD]`; the value is gone. Compare reversible pseudonymization. `[RAI]` | I4.1 |
 | Master weights | The float32 copy of the weights that mixed-precision training updates, so small updates are not rounded away in 16 bits. | C4.2 |
@@ -667,7 +679,6 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Mean pooling | Averaging a transformer's token vectors (ignoring padding) to get one vector for a text. | I2.1 |
 | Memory-bound | An operation limited by memory bandwidth, because it does few FLOPs per byte it reads (elementwise operations, small-batch layers). | C4.1 |
 | Micro-batch | One of the small batches whose gradients are accumulated into one optimizer step. | C4.2 |
-|---|---|---|
 | Machine epsilon | The gap between 1 and the next float: $\varepsilon \approx 2.2 \times 10^{-16}$ in float64, $1.2 \times 10^{-7}$ in float32; the relative rounding error per operation. | A3.4, A4.1 |
 | MAE | Mean absolute error, $\frac1n\sum\lvert y_i - \hat{y}_i\rvert$; minimized by the median; robust to outliers. | B4.2 |
 | Mahalanobis distance | $\sqrt{(\mathbf{x} - \boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})}$: distance from the mean in standard deviations along each eigen-direction of $\boldsymbol{\Sigma}$. | A5.2 |
@@ -735,6 +746,10 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | MCP server | A separate program that offers tools, resources and prompts over MCP, via stdio or Streamable HTTP. | I3.2 |
 | MCP resource | Data an MCP server exposes by URI (for example `pgdocs://sql-vacuum`) for the application to read and attach; the model does not call it. | I3.2 |
 | MCP Inspector | The MCP project's browser-based debugging client: connect to a server, list and call its tools, read its resources. | I3.2 |
+| Micro-batching | Collecting requests for at most `max_wait_ms` or `max_batch` items and scoring them in one vectorized call: more throughput for a little latency. | J2.1 |
+| Minimum functionality test (MFT) | A behavioural test of fixed inputs with a known correct output, like a unit test for a model. | J2.3 |
+| Monotonic constraint | A training constraint that forces a model's output to rise (or fall) with a feature, such as `monotonic_cst` in scikit-learn's gradient boosting. | J2.3 |
+| Multi-stage build | A Dockerfile in which an early stage installs and builds, and the final image copies only the results onto a clean base, leaving build tools behind. | J2.4 |
 
 ## N
 
@@ -773,9 +788,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## O
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Output gate | The LSTM gate $\mathbf{o}_t$ that scales how much of $\tanh(\mathbf{c}_t)$ becomes the output $\mathbf{h}_t$. | E2.2 |
 | Overfit one batch | The test of training each new pipeline on one small batch until the loss is near zero; failure proves a bug in the model, loss or loop. | C4.3 |
-|---|---|---|
 | Object detection | Finding each object in an image as a class label and a bounding box. | D2.3 |
 | Observability | Tracing, logging and metrics that let you see what a system did and why. | I4.5 |
 | Odds | $P/(1 - P)$: probability 0.2 is odds 0.25, "1 to 4". | A5.3 |
@@ -804,16 +819,17 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | OOV rate (out-of-vocabulary) | The share of tokens in new text that are not in the vocabulary and map to `<unk>` (or are dropped). | E1.1 |
 | Orchestrator–workers | A pattern in which a model call splits a task into parts at run time, workers (each with its own context) handle the parts in parallel, and a merge step combines their results. | I3.4 |
 | Outcome check (agent eval) | A deterministic check on what an agent produced: the answer matches regexes, a secret does not appear, the database is in the expected state. | I3.3 |
+| OpenAI-compatible API | A server that exposes `/v1/chat/completions` with the OpenAI request and response format, so any client written for that API can call it (vLLM, llama.cpp, Ollama). | J2.1 |
 
 ## P
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Packed sequence | PyTorch's `PackedSequence` (from `pack_padded_sequence`): a padded batch stored without its padding, so an RNN skips padded steps and returns each sequence's state at its last real token. | E2.2 |
 | Paired bootstrap | Resampling items with replacement and recomputing both systems' metrics on the same resampled items, giving an interval for their difference. | I1.2, I2.4 |
 | Parametric memory | Knowledge stored in a model's weights during training; changing it needs more training. | I2.3 |
 | Pinned memory | Page-locked host RAM that the GPU can copy from directly and asynchronously; `pin_memory=True` in a `DataLoader`. | C4.1 |
 | Pipeline parallelism | Placing different layers of a model on different devices and streaming micro-batches through them. | C4.4, F2.2 |
-|---|---|---|
 | Packing (sequence packing) | Concatenating tokenized documents, separated by an end-of-text token, into one stream cut into fixed-length blocks, so no compute is spent on padding. | F2.2 |
 | Paged optimizer | An optimizer whose state can be moved between GPU and CPU memory automatically, so a memory spike pages it out instead of crashing the run (QLoRA). | J1.3 |
 | Pareto front | The options that no other option beats on every objective at once (for example higher quality and lower cost); every other option is dominated. | J1.4 |
@@ -911,6 +927,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Plan-then-act | Asking the model for a short plan in one call, then running the agent with that plan in its system prompt; costs a call and helps only if the model plans well. | I3.1 |
 | Prompt chaining | A workflow of model calls in a fixed order, each working on the previous output, with code checks between steps. | I3.4 |
 | Parallelization (LLM pattern) | Running independent model calls at the same time and combining them: sectioning (different parts) or voting (the same task several times). | I3.4 |
+| Paged KV cache | A KV cache stored in fixed-size blocks allocated on demand (PagedAttention in vLLM), so memory is not reserved for each sequence's maximum length. | J2.1 |
+| Privacy budget | The total $\varepsilon$ a system allows to be spent on queries or training about the same people; each release spends part of it. `[RAI]` | J2.5 |
 
 ## Q
 
@@ -929,18 +947,18 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## R
 
 | Term | Definition | Taught in |
+|---|---|---|
 | RAG-Sequence / RAG-Token | The two models of the 2020 RAG paper: one retrieved passage explains the whole answer (sum outside the product), or each token may use a different passage (sum inside). | I2.3 |
 | Rank (distributed) | The index of one process in a distributed job, from 0 to world size − 1; rank 0 usually logs and saves checkpoints. | C4.4 |
 | Reciprocal rank fusion (RRF) | Merging ranked lists by $\sum_\ell 1/(k + r_\ell)$ over the lists an item appears in; it uses ranks only, so scores on different scales need no calibration. | I2.2 |
 | Reduce-scatter | A collective operation that sums arrays across workers and leaves each worker with one chunk of the sum; the first half of a ring all-reduce. | C4.4 |
 | Refusal precision and recall | For a RAG system: the share of refusals that were right (the question was unanswerable), and the share of unanswerable questions it refused. | I2.4 |
-| Regression gate | A test in CI that fails the build when an evaluation metric drops below a threshold. | I1.2 |
+| Regression gate | A test in CI that fails the build when an evaluation metric drops below a threshold; in J2.3, when a paired interval shows the candidate worse than the champion by more than a margin. | I1.2, J2.3 |
 | Repair loop | Sending a model its invalid output and the validation error and asking for a corrected version, capped at a few attempts. | I1.3 |
 | Reset gate | The GRU gate $\mathbf{r}_t$ that scales how much of the old state enters the candidate. | E2.2 |
 | Retry-after | An HTTP response header in which the server says how many seconds to wait before retrying. | I1.1 |
 | Ring all-reduce | An all-reduce in which workers in a circle pass chunks to a neighbour (reduce-scatter, then all-gather); each worker sends $2N(1 - 1/K)$ numbers. | C4.4 |
 | Roofline | The bound achieved FLOP/s $\le \min(\text{peak compute}, \text{bandwidth} \times \text{arithmetic intensity})$; the ridge point (peak / bandwidth) separates memory-bound from compute-bound. | C4.1 |
-|---|---|---|
 | RAG | Retrieval-augmented generation: retrieving relevant documents and giving them to an LLM as context. | I2.3 |
 | Random forest | An ensemble of decision trees trained on bootstrap samples with feature subsampling. | B3.2 |
 | Random search | Sampling hyperparameter combinations at random; usually beats grid search for the same budget. | B4.3 |
@@ -1008,10 +1026,13 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | RoI Align | Cropping a fixed-size feature grid (e.g. 7×7) for each proposal with bilinear sampling, without rounding coordinates. | D2.3 |
 | Routing (workflow pattern) | One classification step (a model call or code) that sends each input to the prompt, tools or model that handle its kind. | I3.4, I3.1 |
 | Running summary | Replacing the dropped turns of a long conversation with a short model-written summary; costs a call and keeps only what the summary keeps. | I3.1 |
+| Randomized response | A survey method in which each person answers truthfully with probability $p = e^\varepsilon/(1+e^\varepsilon)$ and lies otherwise; each answer is deniable, the average is still estimable. `[RAI]` | J2.5 |
+| Readiness probe | An endpoint (`/readyz`) that says the service can take traffic (the model is loaded); when it fails, the load balancer stops sending requests but does not restart it. | J2.1 |
 
 ## S
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Scheduled sampling | Lowering the teacher forcing ratio during training, so the decoder gradually learns from its own predictions. | E2.3 |
 | Self-preference bias | An LLM judge rating outputs of its own model more favourably than equally good outputs of other models. | I2.4 |
 | Server-sent events (SSE) | A streaming HTTP format of `event:` and `data:` lines with a blank line ending each event; how LLM APIs stream tokens. | I1.1 |
@@ -1022,7 +1043,6 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Subnormal number | A float smaller than the smallest normal value, stored with fewer significant bits; imprecise, and the last step before underflow to 0. | C4.2 |
 | SyncBatchNorm | BatchNorm whose batch statistics are all-reduced across data-parallel processes, so every rank normalizes with the global batch. | C4.4 |
 | Synchronize (CUDA) | `torch.cuda.synchronize()`: block the CPU until all queued GPU work is done; needed before reading a timer. `.item()` and `.cpu()` synchronize implicitly. | C4.1 |
-|---|---|---|
 | safetensors | A file format that stores only tensors and metadata, so loading it cannot execute code; the usual format for sharing weights. | C2.3 |
 | Safety (LLM) | Preventing harmful outputs and misuse of a model. `[RAI]` | F3.3 |
 | Sample ratio mismatch (SRM) | A split of users between arms that differs from the planned one by more than chance; a sign the experiment is broken. | A6.3b |
@@ -1123,13 +1143,14 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Streamable HTTP (MCP) | The MCP transport over HTTP: every message is a POST to one endpoint, responses come as JSON or a server-sent-events stream, and a session id header ties requests together. | I3.2 |
 | Stop reason (agent run) | Why an agent run ended: an answer, an empty reply, the step limit, the token or cost budget, or the timeout; logged on every run so failures can be counted. | I3.1 |
 | Smoke suite | The subset of an eval suite run on every pull request (fast, replayed); the full suite runs on a schedule. | I3.3 |
+| Sensitivity (differential privacy) | $\Delta$: the most one person's data can change a query's answer; a count has $\Delta = 1$. `[RAI]` | J2.5 |
 
 ## T
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Teacher forcing ratio | The probability, at each step, of feeding the true previous token rather than the model's own prediction during training. | E2.3 |
 | Tensor parallelism | Splitting the matrices of individual layers across devices so each computes part of every matrix multiply. | C4.4, F2.2 |
-|---|---|---|
 | t distribution | The distribution of $(\bar{X} - \mu)/(s/\sqrt{n})$ for Gaussian data, with heavier tails than the normal; gives the t interval. | A6.2 |
 | Tanh | Hyperbolic tangent, $(e^z - e^{-z})/(e^z + e^{-z})$, range $(-1, 1)$, derivative $1 - \tanh^2 z$; a zero-centred sigmoid. | C1.1 |
 | Target encoding | Replacing a category by the mean target of its rows; must be computed out of fold, or it leaks the label. | B1.4 |
@@ -1197,10 +1218,10 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## U
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Underflow | A result too small for the float format, rounded to 0 (or to an imprecise subnormal); the reason fp16 needs loss scaling. | A3.4, C4.2 |
 | Update gate | The GRU gate $\mathbf{z}_t$ that interpolates between the old state and the new candidate: $\mathbf{h}_t = (1 - \mathbf{z}_t) \odot \mathbf{n}_t + \mathbf{z}_t \odot \mathbf{h}_{t-1}$. | E2.2 |
 | Update-to-weight ratio | $\lVert\Delta\mathbf{W}\rVert/\lVert\mathbf{W}\rVert$ per step for a layer; about $10^{-3}$ is a common heuristic, 0 means the layer is not updated. | C4.3 |
-|---|---|---|
 | Unbiased estimator | An estimator whose average over repeated samples equals the true value. | A5.1 |
 | Unbroadcast | Summing a gradient over the axes that broadcasting added or stretched, so it gets the shape of the original input. | C1.3 |
 | Undersampling | Discarding majority-class rows from the training data; multiplies the model's odds by the inverse of the kept share. | B4.4 |
@@ -1239,9 +1260,9 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 ## W
 
 | Term | Definition | Taught in |
+|---|---|---|
 | Winner's curse | The best of several options chosen on one evaluation set scores optimistically on that set, because it was chosen partly for favourable noise. | I1.2 |
 | World size | The number of processes in a distributed job. | C4.4 |
-|---|---|---|
 | Walk-forward validation | Repeatedly training on data up to a time and testing on the next period, moving forward. | B6.3 |
 | WAPE | Weighted absolute percentage error, $\sum\lvert e_i\rvert/\sum\lvert y_i\rvert$; a relative error that survives zero targets. | B4.2 |
 | Ward linkage | Agglomerative merging that joins the pair of clusters whose merge least increases the within-cluster sum of squares, $\frac{n_A n_B}{n_A + n_B}\lVert\boldsymbol{\mu}_A - \boldsymbol{\mu}_B\rVert^2$. | B5.2 |
