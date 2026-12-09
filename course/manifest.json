@@ -8312,7 +8312,7 @@
         "I1.3-lesson",
         "I4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.1",
       "level": "Core",
       "rai": false
@@ -8327,7 +8327,7 @@
       "depends_on": [
         "J1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.1",
       "level": "Core",
       "rai": false
@@ -8343,7 +8343,7 @@
         "J1.1-lab",
         "J1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.1",
       "level": "Core",
       "rai": false
@@ -8384,7 +8384,7 @@
         "I4.3-lesson",
         "J1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.2",
       "level": "Core",
       "rai": false
@@ -8399,7 +8399,7 @@
       "depends_on": [
         "J1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.2",
       "level": "Core",
       "rai": false
@@ -8415,7 +8415,7 @@
         "J1.2-lab",
         "J1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.2",
       "level": "Core",
       "rai": false
@@ -8455,7 +8455,7 @@
         "I1.3-lesson",
         "I4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.3",
       "level": "Core",
       "rai": false
@@ -8470,7 +8470,7 @@
       "depends_on": [
         "J1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.3",
       "level": "Core",
       "rai": false
@@ -8486,7 +8486,7 @@
         "J1.3-lab",
         "J1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.3",
       "level": "Core",
       "rai": false
@@ -8529,7 +8529,7 @@
         "I4.3-lesson",
         "J1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.4",
       "level": "Core",
       "rai": false
@@ -8544,7 +8544,7 @@
       "depends_on": [
         "J1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.4",
       "level": "Core",
       "rai": false
@@ -8560,7 +8560,7 @@
         "J1.4-lab",
         "J1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.4",
       "level": "Core",
       "rai": false
@@ -8579,7 +8579,7 @@
         "J1.4-lesson",
         "P8-brief"
       ],
-      "status": "todo",
+      "status": "done",
       "project": "P9",
       "due_week": 28
     },
@@ -8593,7 +8593,7 @@
       "depends_on": [
         "P9-brief"
       ],
-      "status": "todo",
+      "status": "done",
       "project": "P9"
     },
     {
@@ -8606,7 +8606,7 @@
       "depends_on": [
         "J1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.3"
     },
     {
@@ -8619,7 +8619,7 @@
       "depends_on": [
         "PAPER-2021_lora-guide"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "J1.3"
     },
     {
@@ -8635,7 +8635,7 @@
         "J1.3-lesson",
         "J1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W28-quiz-answers",
@@ -8647,7 +8647,7 @@
       "depends_on": [
         "W28-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W28-cheatsheet",
@@ -8662,7 +8662,7 @@
         "J1.3-lesson",
         "J1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "J2.1-lesson",

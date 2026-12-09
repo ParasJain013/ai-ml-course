@@ -15,6 +15,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 |---|---|---|
 | Absmax quantization | Quantization that sets the scale from the largest magnitude in a group, $s = \max_i \lvert w_i \rvert / q_{\max}$, and stores the integers $\mathrm{round}(w_i / s)$. | F3.4 |
 | Activation outlier | One of a few hidden-state channels whose values are tens of times larger than the rest; they make low-bit activation quantization lossy. | F3.4 |
+| Adapter (LoRA) | The small set of trained LoRA matrices $\mathbf{A}$, $\mathbf{B}$ for one task, saved apart from the frozen base model; it only fits the exact base weights it was trained against. | J1.3 |
+| Adapter merge | Folding a LoRA update into the frozen weight, $\mathbf{W}' = \mathbf{W} + \frac{\alpha}{r}\mathbf{B}\mathbf{A}$: the same function as one ordinary matrix, so no extra latency. | J1.3 |
 | Additive attention | Bahdanau's attention score $e_i = \mathbf{v}^\top\tanh(\mathbf{W}_s\mathbf{s} + \mathbf{W}_h\mathbf{h}_i)$: a one-hidden-layer network that scores how well encoder state $\mathbf{h}_i$ matches decoder state $\mathbf{s}$. | E2.4 |
 | AlexNet | The 8-layer CNN (Krizhevsky, Sutskever, Hinton, 2012) that won ImageNet 2012 by a wide margin using GPUs, ReLU, dropout and data augmentation. | D1.3 |
 | All-gather | A collective operation in which every worker contributes a piece and every worker receives all the pieces; the second half of a ring all-reduce. | C4.4 |
@@ -112,6 +114,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Box–Muller transform | Turning two uniform numbers into two independent standard normals through a random radius $\sqrt{-2\log u_1}$ and angle $2\pi u_2$. | A5.2 |
 | BPE (byte-pair encoding) | A subword tokenizer that repeatedly merges the most frequent adjacent pair of symbols. | F1.3 |
 | Bradley–Terry model | $P(a \succ b) = \sigma(r_a - r_b)$: the probability that one item is preferred over another, from the difference of their scores. | F3.2, H2.3 |
+| Break-even volume | The number of requests $N^* = F / (c_a - c_b)$ after which an option with a one-off cost $F$ and a lower per-request cost $c_b$ becomes cheaper in total than one with per-request cost $c_a$. | J1.4 |
 | Breakdown point | The share of values that can be replaced by garbage before a statistic can be pushed arbitrarily far: 0 for the mean, 50% for the median. | A6.1 |
 | Brier score | The mean squared error of predicted probabilities, $\frac1n\sum(\hat{p}_i - y_i)^2$; a proper scoring rule, baseline $\pi(1 - \pi)$. | B4.1 |
 | Broadcasting | NumPy's rule for combining arrays of different shapes by virtually repeating size-1 axes. | A1.2, C1.3 |
@@ -192,6 +195,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Constrained decoding | Generation that sets the logit of every token that would break a grammar or schema to $-\infty$ at each step, so the output is valid by construction (but not necessarily correct). | I1.3 |
 | Constrained optimization | Minimizing a function subject to equality or inequality constraints. | A4.5 |
 | Contamination (anomaly detection) | The expected share of anomalies, used only to set the score threshold (scikit-learn's `contamination`); it does not change the scores. | B5.6 |
+| Content hash | A digest of a file's bytes (for example SHA-256) used as its identity: same bytes, same id; any change, a new id. | J1.2 |
 | Context assembly | Choosing, ordering and formatting retrieved chunks into the prompt within a token budget. | I2.3 |
 | Context vector | The summary of the input that a decoder reads: the encoder's final state in a plain seq2seq model, an attention-weighted average of all encoder states with attention. | E2.3, E2.4 |
 | Contextual header | A chunk's document title and heading path prepended to its text before embedding, so the vector knows where the chunk comes from; it costs tokens of the model's limit. | I2.1 |
@@ -247,6 +251,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Data leakage | Information unavailable at prediction time reaches training or evaluation, inflating scores. | B1.4 |
 | Data minimization | Collecting and keeping only the personal data a task needs. `[RAI]` | B1.2 |
 | Data parallel | Copying the model to several devices, each processing part of the batch, then averaging gradients. | C4.4 |
+| Data snapshot | An immutable, content-addressed record of exactly which file versions made up a dataset at one moment, referred to by an id. | J1.2 |
 | Data versioning | Tracking exact dataset snapshots so any model can be traced to the data that trained it. | J1.2 |
 | DataFrame | pandas' in-memory table: named columns (Series) that share one row index. | A1.3 |
 | DataLoader | PyTorch's iterator that batches, shuffles and loads examples from a Dataset. | C2.2 |
@@ -297,12 +302,14 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Distributed training | Training one model across several devices or machines. | C4.4 |
 | Docker image | A packaged, versioned file system and start command that runs the same everywhere. | J2.4 |
 | Dot product | $\mathbf{a}\cdot\mathbf{b} = \sum_j a_j b_j$. | A1.5 |
+| Double quantization | Quantizing the per-block scales of a 4-bit model as well (QLoRA: 8-bit scales, one fp32 constant per 256 of them), cutting the overhead from 0.5 to about 0.13 bits per weight. | J1.3 |
 | DPO | Direct Preference Optimization: tuning a model on preference pairs with a classification-style loss, no RL loop. | F3.2 |
 | DQN | Deep Q-Network: Q-learning with a neural network, a replay buffer and a target network. | H1.4 |
 | Dropout | Randomly zeroing activations during training so the network cannot rely on any one unit. | C3.5 |
 | dtype | The element type of an array or column, such as `float64`, `int64` or `str`. | A1.2 |
 | Dual problem (SVM) | The SVM rewritten in terms of one multiplier $\alpha_i$ per training point; it uses the data only through dot products, which enables kernels. | B2.5 |
 | Dummy variable trap | One-hot columns for every category plus an intercept column: the columns are linearly dependent. | A2.3, B1.3 |
+| DVC | Data Version Control: a tool that keeps large data files out of Git, committing small pointer files with their hashes and storing the data in a cache or remote. | J1.2 |
 | Dynamic programming (RL) | Computing exact values or policies from a known model of the environment by repeated Bellman updates. | H1.2 |
 | Discriminative learning rates | Different learning rates for different parts of a network, typically about 10× lower for the pretrained backbone than for the new head. | D2.1 |
 | Dice loss (soft) | $1 - 2\sum p y / (\sum p + \sum y)$ on predicted probabilities: a differentiable Dice that is not dominated by background pixels. | D2.4 |
@@ -615,6 +622,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Likelihood | The probability (or density) of the observed data as a function of the parameters, $p(\text{data} \mid \boldsymbol{\theta})$. | A5.3, A5.5 |
 | Likelihood displacement | In DPO, the chosen responses becoming less likely during training along with the rejected ones, which moves probability to other outputs. | F3.2 |
 | Likelihood ratio | $P(\text{evidence} \mid H_1)/P(\text{evidence} \mid H_2)$: the factor by which the evidence multiplies the odds. | A5.3 |
+| Lineage | The recorded chain from a model back to the code version, data snapshot, parameters and run that produced it, so it can be rebuilt or audited. | J1.2 |
 | Linear combination | A weighted sum of vectors, $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k$. | A2.1 |
 | Linear congruential generator (LCG) | A simple pseudo-random number generator, $x_{k+1} = (a x_k + c) \bmod m$. | A1.1 |
 | Linear independence | A set of vectors none of which is a linear combination of the others; otherwise they are linearly dependent. | A2.3 |
@@ -701,9 +709,10 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | MLP | Multilayer perceptron: stacked fully connected layers with non-linear activations. | C1.1 |
 | MobileNet | A CNN family built on depthwise separable convolutions for phones and edge devices. | D1.4 |
 | Mode collapse | A GAN generator producing only a few kinds of output. | G1.3 |
+| Model alias | A movable name (for example `champion`) that points at one registered model version; serving loads the alias, and promotion or rollback moves it. | J1.2 |
 | Model card | Documentation of a model's purpose, data, metrics, per-group performance, limits and risks. `[RAI]` | B4.6, J2.5 |
 | Model FLOPs utilization (MFU) | Achieved training FLOP/s (from $6ND$ over wall-clock time) divided by the hardware's peak FLOP/s; 30–50% is typical of well-tuned large runs. | F2.2 |
-| Model registry | A versioned store of trained models with their lineage and stage (staging, production). | J1.2 |
+| Model registry | A versioned store of trained models with their lineage, where aliases (for example `champion`) mark which version each environment serves; older tools used fixed stages (staging, production). | J1.2 |
 | Model routing | Sending each request to the cheapest model that can handle it. | I4.3 |
 | Moderation | Classifying content as harmful or not, to block or flag it. `[RAI]` | I4.1 |
 | Momentum | Accumulating a running average of gradients to smooth and speed up descent. | C3.1 |
@@ -744,6 +753,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Nearest-neighbour search | Finding the stored vectors most similar to a query vector. | A1.5, I2.1 |
 | Negative sampling | Training embeddings by contrasting each true pair with a few random "negative" pairs. | E1.3, B6.1 |
 | Neuron (unit) | A weighted sum of its inputs plus a bias, passed through an activation function. | C1.1 |
+| NF4 | 4-bit NormalFloat: a 4-bit data type whose 16 levels sit at quantiles of a normal distribution, scaled to $[-1, 1]$, so normally distributed weights are stored with less error than with evenly spaced levels. | J1.3 |
 | nn.Module | PyTorch's base class for models and layers; it registers parameters, buffers and sub-modules assigned in `__init__`. | C2.1 |
 | nn.Parameter | A tensor that an `nn.Module` registers as trainable: returned by `parameters()`, saved in `state_dict()`. | C2.1 |
 | no_grad | `torch.no_grad()`: a context in which operations are not recorded for autograd, so no activations are kept; used for evaluation and manual updates. | C2.1 |
@@ -805,6 +815,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Pipeline parallelism | Placing different layers of a model on different devices and streaming micro-batches through them. | C4.4, F2.2 |
 |---|---|---|
 | Packing (sequence packing) | Concatenating tokenized documents, separated by an end-of-text token, into one stream cut into fixed-length blocks, so no compute is spent on padding. | F2.2 |
+| Paged optimizer | An optimizer whose state can be moved between GPU and CPU memory automatically, so a memory spike pages it out instead of crashing the run (QLoRA). | J1.3 |
+| Pareto front | The options that no other option beats on every objective at once (for example higher quality and lower cost); every other option is dominated. | J1.4 |
 | Partial correlation | The correlation of two variables after removing the linear effect of a third from each. | A6.1 |
 | Patience (early stopping) | The number of epochs without a validation improvement that early stopping tolerates before it stops training. | C3.5 |
 | Pearson correlation | $r$: how well a straight line describes two variables, from $-1$ to $1$. | A6.1 |
@@ -1057,6 +1069,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Skewness | $\mathbb{E}[((X - \mu)/\sigma)^3]$: lopsidedness; 0 if symmetric, positive with a long right tail. | A5.4, A6.1 |
 | Skill score | $1 - \text{model error}/\text{baseline error}$: 0 means no better than the baseline, 1 means perfect. | B6.3 |
 | Skip-gram | word2vec's objective: predict context words from the centre word. | E1.3 |
+| skops | A library that saves scikit-learn models in a format that is loaded without running arbitrary code, unlike pickle; the loader must be told which types to trust. | J1.2 |
 | Sliding-window attention | Causal attention restricted to the last $W$ tokens, so cost per token and KV cache are $O(W)$; earlier information can still reach a token through stacked layers. | F2.5 |
 | Soft margin | An SVM margin that allows violations, each paid for through the hinge loss at a price set by $C$. | B2.5 |
 | Soft voting | Combining classifiers by averaging their predicted class probabilities (scikit-learn's forests); hard voting counts each model's predicted class. | B3.2 |
@@ -1069,6 +1082,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Specificity | $P(\text{negative} \mid \text{condition absent})$, the true negative rate. | A5.3, B4.1 |
 | Spectral theorem | A real symmetric matrix has real eigenvalues and an orthonormal basis of eigenvectors: $\mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$. | A3.1 |
 | Squeeze-and-excitation (SE) | A block that pools each channel to one number, passes them through a small MLP with sigmoid output and rescales the channels by the result. | D1.4 |
+| Stable rank | $\lVert\mathbf{M}\rVert_F^2 / \sigma_1^2$: about 1 when one direction dominates a matrix, about its full rank when the energy is spread evenly. | J1.3 |
 | Standard basis vectors | $\mathbf{e}_1, \dots, \mathbf{e}_d$: a 1 in one position and 0 elsewhere; the columns of $\mathbf{I}$. | A2.1 |
 | Standard deviation | The square root of the variance, in the units of the variable: the typical distance from the mean. | A5.1 |
 | Standard error | The standard deviation of an estimate across repeated samples; $\sigma/\sqrt{n}$ for a sample mean. | A5.1, A5.4 |
