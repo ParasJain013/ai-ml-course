@@ -15,12 +15,15 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 |---|---|---|
 | Absmax quantization | Quantization that sets the scale from the largest magnitude in a group, $s = \max_i \lvert w_i \rvert / q_{\max}$, and stores the integers $\mathrm{round}(w_i / s)$. | F3.4 |
 | Activation outlier | One of a few hidden-state channels whose values are tens of times larger than the rest; they make low-bit activation quantization lossy. | F3.4 |
+| Active unit | A VAE latent dimension whose posterior mean varies across inputs, $\operatorname{Var}_{\mathbf{x}}[\mu_j(\mathbf{x})] > 0.01$; a dimension that ignores the input is pinned at the prior. | G1.2 |
 | Adapter (LoRA) | The small set of trained LoRA matrices $\mathbf{A}$, $\mathbf{B}$ for one task, saved apart from the frozen base model; it only fits the exact base weights it was trained against. | J1.3 |
 | Adapter merge | Folding a LoRA update into the frozen weight, $\mathbf{W}' = \mathbf{W} + \frac{\alpha}{r}\mathbf{B}\mathbf{A}$: the same function as one ordinary matrix, so no extra latency. | J1.3 |
 | Additive attention | Bahdanau's attention score $e_i = \mathbf{v}^\top\tanh(\mathbf{W}_s\mathbf{s} + \mathbf{W}_h\mathbf{h}_i)$: a one-hidden-layer network that scores how well encoder state $\mathbf{h}_i$ matches decoder state $\mathbf{s}$. | E2.4 |
 | AlexNet | The 8-layer CNN (Krizhevsky, Sutskever, Hinton, 2012) that won ImageNet 2012 by a wide margin using GPUs, ReLU, dropout and data augmentation. | D1.3 |
 | All-gather | A collective operation in which every worker contributes a piece and every worker receives all the pieces; the second half of a ring all-reduce. | C4.4 |
 | All-reduce | A collective operation in which every worker contributes an array and every worker receives their sum (or mean); how data-parallel training averages gradients. | C4.4 |
+| Amortized inference | Training one encoder network to output the approximate posterior for any input, instead of fitting a separate distribution per data point. | G1.2 |
+| Ancestral sampling | Sampling each variable from its distribution given its parent, in order; in a DDPM, $\mathbf{x}_{t-1} \sim p_\theta(\mathbf{x}_{t-1} \mid \mathbf{x}_t)$ for $t = T, \dots, 1$. | G1.4 |
 | Anisotropy (embeddings) | Embedding vectors crowding into a narrow cone, so even unrelated texts have a high cosine; raw BERT pooling has it, contrastively trained embedders much less. | I2.1 |
 | Anomaly detection (autograd) | `torch.autograd.set_detect_anomaly(True)`: checks every backward function for NaN and names the first one that produced it, with the forward traceback; slow, so used only on a short replay. | C4.3 |
 | Arithmetic intensity | FLOPs performed per byte moved to or from memory; low intensity makes an operation memory-bound, high intensity compute-bound. | C4.1 |
@@ -65,6 +68,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Term | Definition | Taught in |
 |---|---|---|
 | Batch API | A provider endpoint that takes many requests at once and returns the results within hours, at a discount; for offline work such as eval runs and backfills. | I4.3 |
+| Beta-VAE (β-VAE) | A VAE whose loss multiplies the KL term by β: larger β gives codes closer to the prior and worse reconstructions. | G1.2 |
 | bfloat16 (bf16) | A 16-bit float with float32's 8 exponent bits and 7 significand bits: float32's range, about 2 decimal digits of precision; trains without loss scaling. | C4.2 |
 | Back substitution | Solving an upper-triangular system from the last equation up. | A2.3 |
 | Backpropagation | Computing every parameter's gradient by applying the chain rule backward through the network. | C1.2 |
@@ -109,6 +113,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Boolean mask | An array of True/False values that selects the matching entries of an array or rows of a DataFrame. | A1.2, A1.3 |
 | Bootstrap | Estimating the uncertainty of a statistic by recomputing it on resamples drawn with replacement. | A6.2, B3.2 |
 | Border point | In DBSCAN, a non-core point within $\varepsilon$ of a core point; it joins that core's cluster. | B5.2 |
+| Bottleneck (autoencoder) | The narrowest layer of an autoencoder; its small width forces the network to learn a compressed code. | G1.1 |
 | Bottleneck (seq2seq) | The limit of squeezing a whole input into one fixed-size context vector: accuracy falls as inputs get longer. | E2.3, E2.4 |
 | Bottleneck block | A residual block of 1×1 (reduce channels), 3×3, 1×1 (restore channels) convolutions, so the 3×3 runs at a quarter of the width; used in ResNet-50 and deeper. | D1.3 |
 | Box–Muller transform | Turning two uniform numbers into two independent standard normals through a random radius $\sqrt{-2\log u_1}$ and angle $2\pi u_2$. | A5.2 |
@@ -246,6 +251,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Term | Definition | Taught in |
 |---|---|---|
 | Data exfiltration | Getting data out of a system through a channel the attacker controls; with LLMs, often a Markdown image or link whose URL carries the data and is fetched when the UI renders it. `[RAI]` | I4.2 |
+| Denoising autoencoder | An autoencoder trained to reconstruct clean inputs from corrupted ones, so it must learn the data's structure instead of an identity map. | G1.1, G1.4 |
 | Dot-product attention | Attention whose score is the dot product $\mathbf{s}^\top\mathbf{h}_i$ of query and key, with no parameters; divided by $\sqrt d$ in transformers. | E2.4, F1.1 |
 | Dual-LLM pattern | A design where a privileged model plans and calls tools but never reads untrusted text, and a quarantined model reads untrusted text but has no tools; its output is shown by code, never fed back. `[RAI]` | I4.2 |
 | Dynamic loss scaling | Loss scaling whose scale halves (and skips the step) when a gradient overflows and doubles after a run of good steps; `torch.amp.GradScaler`. | C4.2 |
@@ -379,6 +385,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 |---|---|---|
 | False-block rate | The share of good requests or answers a guardrail wrongly blocks; it compounds over checks as $1 - \prod_j (1 - f_j)$. `[RAI]` | I4.1 |
 | Feedback loop (LLM evals) | Turning production signals (thumbs-down, judge failures) into candidate golden-set items that a person completes, so the offline eval learns from real failures. | I4.5 |
+| FID | Fréchet Inception Distance: the Fréchet distance between Gaussians fitted to Inception-v3 features of many generated and real images; lower is better, comparable only within one setup. | G1.4, P10 |
 | float16 (fp16) | The IEEE 16-bit float: 5 exponent bits and 10 significand bits; range about $6 \times 10^{-8}$ to 65,504, so fp16 training needs loss scaling. | C4.2 |
 | F1 score | The harmonic mean of precision and recall. | B4.1 |
 | Fabrication | A hallucination that invents a specific answer about something that does not exist or that the model cannot know. `[RAI]` | F3.3 |
@@ -412,6 +419,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Forward hook | A function registered with `module.register_forward_hook` that PyTorch calls with the module's input and output after every forward pass; used to record activations. | C3.3 |
 | Forward mode | Automatic differentiation that pushes derivatives from inputs to outputs; one pass per input direction. | A4.3 |
 | Forward substitution | Solving a lower-triangular system from the first equation down. | A3.4 |
+| Fréchet distance (generative models) | $\lVert\boldsymbol\mu_r - \boldsymbol\mu_g\rVert^2 + \operatorname{Tr}(\boldsymbol\Sigma_r + \boldsymbol\Sigma_g - 2(\boldsymbol\Sigma_r\boldsymbol\Sigma_g)^{1/2})$ between Gaussians fitted to feature vectors of real and generated images. | P10, G1.4 |
+| Free bits | A fix for posterior collapse: each latent dimension's KL is replaced by $\max(\text{KL}_j, \lambda)$, so the first $\lambda$ nats per dimension cost nothing. | G1.2 |
 | Free variable | An unknown of a linear system that can take any value; there are $d - \operatorname{rank}(\mathbf{A})$ of them. | A2.3 |
 | Freedman–Diaconis rule | A histogram bin width of $2\,\mathrm{IQR}\,n^{-1/3}$, robust to outliers. | A1.4 |
 | Frobenius norm | $\lVert\mathbf{A}\rVert_F = \sqrt{\sum_{ij} A_{ij}^2} = \sqrt{\sum_j \sigma_j^2}$: the matrix as one long vector. | A3.2 |
@@ -563,6 +572,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Jacobian | The matrix of all partial derivatives of a vector-valued function; shape `(m, n)` for $f: \mathbb{R}^n \to \mathbb{R}^m$. | A4.2 |
 | Jailbreak | A prompt crafted to make a model break its rules, often through role-play, a fake authority or an encoding trick. `[RAI]` | F3.3, I4.2 |
 | Jensen's inequality | For a concave function such as log, the function of an average is at least the average of the function; gives EM's lower bound and the ELBO. | B5.3, G1.2 |
+| Jensen–Shannon divergence | $\mathrm{JSD}(p \,\|\, q) = \frac12 D_{\mathrm{KL}}(p \,\|\, m) + \frac12 D_{\mathrm{KL}}(q \,\|\, m)$ with $m = \frac12(p + q)$: symmetric, between 0 and $\log 2$; what a GAN generator minimizes against an optimal discriminator. | G1.3 |
 | Jitter | A small multiple of the identity added to a matrix that should be positive definite so Cholesky succeeds despite rounding. | A3.4 |
 | Jitter (retries) | Randomness added to retry waits so that clients that failed together do not retry together. | I1.1 |
 | Joint distribution | The probabilities $p(x, y)$ of every pair of values of two random variables. | A5.1 |
@@ -578,6 +588,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | k-anonymity | A table property: every combination of quasi-identifier values is shared by at least k rows. | B1.2 |
 | k-distance curve | Each point's distance to its $k$-th nearest neighbour, sorted; DBSCAN's $\varepsilon$ is read off its bend. | B5.2 |
 | k-fold cross-validation | Splitting data into $k$ folds and validating on each in turn. | B4.3 |
+| KL annealing | Ramping a VAE's KL weight from 0 to 1 over the first training steps (KL warm-up), to delay posterior collapse. | G1.2 |
 | k-means | Clustering that alternates assigning points to the nearest centroid and recomputing centroids. | B5.1 |
 | k-means++ | k-means seeding that picks each new centroid with probability proportional to its squared distance from the nearest centroid already chosen. | B5.1 |
 | k-nearest neighbours (kNN) | Predicting from the labels of the $k$ closest training examples. | B2.3 |
@@ -707,6 +718,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Memmap | A NumPy array backed by a file on disk (`np.memmap`), read and written like an array without loading it into memory; the usual format for packed token streams. | F2.2 |
 | Memory (agent) | State an agent carries across steps or sessions: the conversation, notes or retrieved facts. | I3.1 |
 | Merge list | The ordered list of pairs a BPE tokenizer merged during training; encoding applies them in this order, so the list is the tokenizer. | F1.3 |
+| Minibatch standard deviation | A discriminator layer that appends the batch's average feature standard deviation to every example, so batches with too little variety are easy to reject. | G1.3 |
 | Min-p sampling | Keeping only tokens whose probability is at least $p_{\min}$ times the most likely token's probability, then sampling; the cut adapts to how confident the model is. | F2.4 |
 | MinHash | A signature of $K$ minimum hash values over a document's shingles; the chance that two documents share a minimum equals their Jaccard similarity, so the fraction of equal entries estimates it. | F2.2 |
 | Mini-batch | A small random subset of the training data used to estimate the gradient for one step. | A4.4 |
@@ -773,8 +785,11 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | nn.Parameter | A tensor that an `nn.Module` registers as trainable: returned by `parameters()`, saved in `state_dict()`. | C2.1 |
 | no_grad | `torch.no_grad()`: a context in which operations are not recorded for autograd, so no activations are kept; used for evaluation and manual updates. | C2.1 |
 | Noise ball | The region around a minimum in which SGD with a constant learning rate keeps bouncing because of gradient noise; its variance is proportional to the learning rate. | C3.2 |
+| Noise prediction (ε-prediction) | Training a diffusion network to output the noise mixed into $\mathbf{x}_t$, with loss $\lVert\boldsymbol\epsilon - \boldsymbol\epsilon_\theta(\mathbf{x}_t, t)\rVert^2$. | G1.4 |
+| Noise schedule | The variances $\beta_1, \dots, \beta_T$ that a diffusion model's forward process adds at each step; linear ($10^{-4}$ to 0.02) or cosine. | G1.4 |
 | Non-maximum suppression (NMS) | Removing overlapping detection boxes, keeping the highest-scoring one. | D2.3 |
 | Non-parametric memory | Knowledge stored outside the model's weights, such as a document index searched at inference time; it can be inspected and updated without retraining. | I2.3 |
+| Non-saturating loss | The GAN generator loss $-\log D(G(\mathbf{z}))$, used instead of $\log(1 - D(G(\mathbf{z})))$ because its gradient stays large when the discriminator easily rejects fakes. | G1.3 |
 | Norm | The length of a vector: L2 $\sqrt{\sum_j x_j^2}$, L1 $\sum_j \lvert x_j \rvert$. | A1.5 |
 | Normal equations | $\mathbf{X}^\top\mathbf{X}\mathbf{w} = \mathbf{X}^\top\mathbf{y}$: the closed-form least-squares solution. | A2.4 |
 | Normalization (layers) | Rescaling activations to a stable range inside a network (BatchNorm, LayerNorm). | C3.4 |
@@ -789,6 +804,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 |---|---|---|
+| Optimal discriminator | $D^*(\mathbf{x}) = p_{\text{data}}(\mathbf{x})/(p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x}))$, the best discriminator for a fixed generator. | G1.3 |
 | Output gate | The LSTM gate $\mathbf{o}_t$ that scales how much of $\tanh(\mathbf{c}_t)$ becomes the output $\mathbf{h}_t$. | E2.2 |
 | Overfit one batch | The test of training each new pipeline on one small batch until the loss is near zero; failure proves a bug in the model, loss or loop. | C4.3 |
 | Object detection | Finding each object in an image as a class label and a bounding box. | D2.3 |
@@ -828,6 +844,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Packed sequence | PyTorch's `PackedSequence` (from `pack_padded_sequence`): a padded batch stored without its padding, so an RNN skips padded steps and returns each sequence's state at its last real token. | E2.2 |
 | Paired bootstrap | Resampling items with replacement and recomputing both systems' metrics on the same resampled items, giving an interval for their difference. | I1.2, I2.4 |
 | Parametric memory | Knowledge stored in a model's weights during training; changing it needs more training. | I2.3 |
+| Pathwise gradient | A Monte Carlo gradient of an expectation obtained by differentiating through a reparameterized sample; much lower variance than the score-function estimator. | G1.2 |
 | Pinned memory | Page-locked host RAM that the GPU can copy from directly and asynchronously; `pin_memory=True` in a `DataLoader`. | C4.1 |
 | Pipeline parallelism | Placing different layers of a model on different devices and streaming micro-batches through them. | C4.4, F2.2 |
 | Packing (sequence packing) | Concatenating tokenized documents, separated by an end-of-text token, into one stream cut into fixed-length blocks, so no compute is spent on padding. | F2.2 |
@@ -853,6 +870,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Pointwise convolution | A 1×1 convolution: a dense layer applied at every pixel that mixes channels without looking at neighbours. | D1.4 |
 | Popularity bias | A recommender's tendency to over-expose already popular items, reinforced when it is trained on what it showed. | B6.1 |
 | Position bias (judge) | An LLM judge preferring an answer because of where it appears (first or second) in a pairwise comparison; tested and mitigated by swapping the order. | I2.4 |
+| Posterior collapse | A VAE failure where the decoder models the data without using $\mathbf{z}$ and the encoder outputs the prior for every input: the KL term falls to near zero. | G1.2 |
 | Post-LN | The original transformer block, $\operatorname{LN}(\mathbf{x} + f(\mathbf{x}))$: LayerNorm on the residual path; needs learning-rate warmup to train deep stacks. | F1.2 |
 | Posterior | $P(\text{hypothesis} \mid \text{evidence})$ or $p(\boldsymbol{\theta} \mid \text{data})$: the belief after seeing the evidence. | A5.3, A6.5 |
 | Posterior predictive | The distribution of future data averaged over the posterior, wider than plugging in one estimate. | A6.5 |
@@ -862,10 +880,12 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Precision–recall curve | Precision plotted against recall as the threshold varies; summarized by average precision. | B4.1 |
 | Pre-registration | Writing down the hypotheses, metrics, sample size and analysis before seeing the data. | A6.3b |
 | Prefill | The first phase of LLM inference: one forward pass over the whole prompt that fills the KV cache; large matrix multiplications, so compute-bound. | F2.4 |
+| Principal angles | The angles between two subspaces: the arccosines of the singular values of $\mathbf{Q}_a^\top\mathbf{Q}_b$ for orthonormal bases; all zero means the subspaces are equal. | G1.1 |
 | Principal component | A direction of greatest remaining variance in centred data: an eigenvector of the covariance matrix, equivalently a right singular vector of the centred data. | B5.4 |
 | Principal component scores | The coordinates of the rows along the kept components, $\mathbf{Z} = \mathbf{X}_c\mathbf{V}_k$, shape `(n, k)`. | B5.4 |
 | Prior | $P(\text{hypothesis})$ or $p(\boldsymbol{\theta})$: the belief before seeing the evidence. | A5.3, A5.5, A6.5 |
 | Prior correction | Undoing a change in class balance by multiplying a model's odds by $1/w$ (class weight $w$) or $\beta$ (kept share of negatives). | B4.4 |
+| Prior hole | A region where the prior $\mathcal{N}(\mathbf{0}, \mathbf{I})$ has mass but no training image's code distribution does; prior samples from it decode to poor images. | G1.2 |
 | Probability density function (pdf) | Probability per unit of $x$ for a continuous variable; probabilities are areas under it, and it can exceed 1. | A5.2 |
 | Probability mass function (pmf) | $P(X = x)$ for each value of a discrete variable; the values add up to 1. | A5.2 |
 | Probes (IVF) | The number of nearest clusters an IVF index scans per query; more probes means higher recall and slower queries. | I2.2 |
@@ -1034,12 +1054,14 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Term | Definition | Taught in |
 |---|---|---|
 | Scheduled sampling | Lowering the teacher forcing ratio during training, so the decoder gradually learns from its own predictions. | E2.3 |
+| Score-function estimator | The gradient estimate $f(z)\nabla_\theta\log q_\theta(z)$ of $\nabla_\theta\mathbb{E}_{q_\theta}[f(z)]$ (REINFORCE): unbiased and works for discrete variables, but high variance. | G1.2, H2.1 |
 | Self-preference bias | An LLM judge rating outputs of its own model more favourably than equally good outputs of other models. | I2.4 |
 | Server-sent events (SSE) | A streaming HTTP format of `event:` and `data:` lines with a blank line ending each event; how LLM APIs stream tokens. | I1.1 |
 | Span (tracing) | One timed step of a traced request: name, start and end time, parent span, status and attributes. | I4.5 |
 | Spotlighting | Delimiting untrusted text (with tags or encoding) and telling the model what the delimiters mean, to lower the chance it follows instructions inside; a partial defence. `[RAI]` | I4.2 |
 | Stop reason | Why a model stopped generating: end of turn, `max_tokens`, a stop sequence, or a tool call. | I1.1 |
 | Stop sequence | A string that ends generation as soon as the model produces it. | I1.4 |
+| Strided sampling | Running a diffusion sampler on an evenly spaced subset of the training steps, with effective $\alpha = \bar\alpha_t/\bar\alpha_s$ per jump: fewer network calls, lower quality. | G1.4 |
 | Subnormal number | A float smaller than the smallest normal value, stored with fewer significant bits; imprecise, and the last step before underflow to 0. | C4.2 |
 | SyncBatchNorm | BatchNorm whose batch statistics are all-reduced across data-parallel processes, so every rank normalizes with the global batch. | C4.4 |
 | Synchronize (CUDA) | `torch.cuda.synchronize()`: block the CPU until all queued GPU work is done; needed before reading a timer. `.item()` and `.cpu()` synchronize implicitly. | C4.1 |
@@ -1158,6 +1180,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Test set | Rows used once, at the end, to report the chosen model's performance (also holdout set). | B1.1 |
 | Time to first token (TTFT) | The time from sending a request until the first output token arrives: queueing plus prefill. | I1.1, I4.3 |
 | Time-series split | Expanding-window validation: each fold trains on all rows before a block and validates on that block. | B4.3 |
+| Timestep embedding | A vector encoding of the diffusion step $t$ (sinusoidal, then an MLP) added inside the denoising network so every layer knows the noise level. | G1.4 |
 | Token bucket | A rate limiter holding up to $C$ units that refill at $\rho$ per second; each request takes its cost, and waits if the balance goes negative. | I1.1 |
 | Token-boundary problem | Constrained decoding that masks token by token can forbid the token the model would naturally use (for example a quote fused with a comma), changing what it writes next. | I1.3 |
 | Tokens per character | Number of tokens divided by number of characters on a text: a tokenizer's compression on that kind of text, which sets cost and how much text fits in a context window. | F1.3 |

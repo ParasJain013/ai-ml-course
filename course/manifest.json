@@ -9119,7 +9119,7 @@
         "D2.4-lesson",
         "F1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.1",
       "level": "Core",
       "rai": false
@@ -9134,7 +9134,7 @@
       "depends_on": [
         "G1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.1",
       "level": "Core",
       "rai": false
@@ -9150,7 +9150,7 @@
         "G1.1-lab",
         "G1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.1",
       "level": "Core",
       "rai": false
@@ -9189,7 +9189,7 @@
         "F1.2-lesson",
         "G1.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.2",
       "level": "Core",
       "rai": false
@@ -9204,7 +9204,7 @@
       "depends_on": [
         "G1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.2",
       "level": "Core",
       "rai": false
@@ -9220,7 +9220,7 @@
         "G1.2-lab",
         "G1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.2",
       "level": "Core",
       "rai": false
@@ -9258,7 +9258,7 @@
         "D2.4-lesson",
         "F1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.3",
       "level": "Depth",
       "rai": false
@@ -9273,7 +9273,7 @@
       "depends_on": [
         "G1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.3",
       "level": "Depth",
       "rai": false
@@ -9289,7 +9289,7 @@
         "G1.3-lab",
         "G1.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.3",
       "level": "Depth",
       "rai": false
@@ -9329,7 +9329,7 @@
         "G1.1-lesson",
         "G1.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.4",
       "level": "Core",
       "rai": false
@@ -9344,7 +9344,7 @@
       "depends_on": [
         "G1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.4",
       "level": "Core",
       "rai": false
@@ -9360,7 +9360,7 @@
         "G1.4-lab",
         "G1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.4",
       "level": "Core",
       "rai": false
@@ -9379,7 +9379,7 @@
         "G1.4-lesson",
         "P9-brief"
       ],
-      "status": "todo",
+      "status": "done",
       "project": "P10",
       "due_week": 31
     },
@@ -9393,7 +9393,7 @@
       "depends_on": [
         "P10-brief"
       ],
-      "status": "todo",
+      "status": "done",
       "project": "P10"
     },
     {
@@ -9406,7 +9406,7 @@
       "depends_on": [
         "G1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.4"
     },
     {
@@ -9419,7 +9419,7 @@
       "depends_on": [
         "PAPER-2020_ddpm-guide"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G1.4"
     },
     {
@@ -9435,7 +9435,7 @@
         "G1.3-lesson",
         "G1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W30-quiz-answers",
@@ -9447,7 +9447,7 @@
       "depends_on": [
         "W30-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W30-cheatsheet",
@@ -9462,7 +9462,7 @@
         "G1.3-lesson",
         "G1.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "G2.1-lesson",
