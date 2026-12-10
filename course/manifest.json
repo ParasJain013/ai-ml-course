@@ -9497,7 +9497,7 @@
         "I2.4-lesson",
         "I4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.1",
       "level": "Core",
       "rai": false
@@ -9512,7 +9512,7 @@
       "depends_on": [
         "G2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.1",
       "level": "Core",
       "rai": false
@@ -9528,7 +9528,7 @@
         "G2.1-lab",
         "G2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.1",
       "level": "Core",
       "rai": false
@@ -9567,7 +9567,7 @@
         "I2.4-lesson",
         "I4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.2",
       "level": "Core",
       "rai": false
@@ -9582,7 +9582,7 @@
       "depends_on": [
         "G2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.2",
       "level": "Core",
       "rai": false
@@ -9598,7 +9598,7 @@
         "G2.2-lab",
         "G2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.2",
       "level": "Core",
       "rai": false
@@ -9638,7 +9638,7 @@
         "I2.4-lesson",
         "I4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.3",
       "level": "Depth",
       "rai": false
@@ -9653,7 +9653,7 @@
       "depends_on": [
         "G2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.3",
       "level": "Depth",
       "rai": false
@@ -9669,7 +9669,7 @@
         "G2.3-lab",
         "G2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.3",
       "level": "Depth",
       "rai": false
@@ -9709,7 +9709,7 @@
         "I2.4-lesson",
         "I4.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.4",
       "level": "Depth",
       "rai": true
@@ -9724,7 +9724,7 @@
       "depends_on": [
         "G2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.4",
       "level": "Depth",
       "rai": true
@@ -9740,7 +9740,7 @@
         "G2.4-lab",
         "G2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "G2.4",
       "level": "Depth",
       "rai": true
@@ -9758,7 +9758,7 @@
         "G2.3-lesson",
         "G2.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W31-quiz-answers",
@@ -9770,7 +9770,7 @@
       "depends_on": [
         "W31-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W31-cheatsheet",
@@ -9785,7 +9785,7 @@
         "G2.3-lesson",
         "G2.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "PART_G-cheatsheet",
@@ -9798,7 +9798,7 @@
         "W30-cheatsheet",
         "W31-cheatsheet"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "H1.1-lesson",
