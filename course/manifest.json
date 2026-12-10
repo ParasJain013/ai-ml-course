@@ -10168,7 +10168,7 @@
         "H1.3-lesson",
         "H1.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.1",
       "level": "Core",
       "rai": false
@@ -10183,7 +10183,7 @@
       "depends_on": [
         "H2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.1",
       "level": "Core",
       "rai": false
@@ -10199,7 +10199,7 @@
         "H2.1-lab",
         "H2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.1",
       "level": "Core",
       "rai": false
@@ -10234,7 +10234,7 @@
         "H1.4-lesson",
         "H2.1-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.2",
       "level": "Depth",
       "rai": false
@@ -10249,7 +10249,7 @@
       "depends_on": [
         "H2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.2",
       "level": "Depth",
       "rai": false
@@ -10265,7 +10265,7 @@
         "H2.2-lab",
         "H2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.2",
       "level": "Depth",
       "rai": false
@@ -10300,7 +10300,7 @@
         "H1.4-lesson",
         "H2.2-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.3",
       "level": "Core",
       "rai": false
@@ -10315,7 +10315,7 @@
       "depends_on": [
         "H2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.3",
       "level": "Core",
       "rai": false
@@ -10331,7 +10331,7 @@
         "H2.3-lab",
         "H2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.3",
       "level": "Core",
       "rai": false
@@ -10366,7 +10366,7 @@
         "H1.4-lesson",
         "H2.3-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.4",
       "level": "Depth",
       "rai": true
@@ -10381,7 +10381,7 @@
       "depends_on": [
         "H2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.4",
       "level": "Depth",
       "rai": true
@@ -10397,7 +10397,7 @@
         "H2.4-lab",
         "H2.4-lesson"
       ],
-      "status": "todo",
+      "status": "done",
       "topic": "H2.4",
       "level": "Depth",
       "rai": true
@@ -10415,7 +10415,7 @@
         "H2.3-lesson",
         "H2.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W33-quiz-answers",
@@ -10427,7 +10427,7 @@
       "depends_on": [
         "W33-quiz"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "W33-cheatsheet",
@@ -10442,7 +10442,7 @@
         "H2.3-lesson",
         "H2.4-lesson"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "PART_H-cheatsheet",
@@ -10455,7 +10455,7 @@
         "W32-cheatsheet",
         "W33-cheatsheet"
       ],
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "L1.1-lesson",
