@@ -164,14 +164,19 @@ $$\mathbf{v}^\pi = \mathbf{r}^\pi + \gamma\, \mathbf{P}^\pi \mathbf{v}^\pi \quad
 
 with $\mathbf{I}$ the `(|S|, |S|)` identity. Shapes: $\mathbf{P}^\pi \mathbf{v}^\pi$ is `(|S|, |S|) @ (|S|,) -> (|S|,)`. So
 evaluating a policy, when you know the model, is one call: `np.linalg.solve(np.eye(n) - gamma * P_pi, r_pi)`. The
-system has a unique solution when $\gamma < 1$ (every eigenvalue of $\mathbf{P}^\pi$ has size at most 1, so none of
-$\gamma \mathbf{P}^\pi$'s reach 1 and $\mathbf{I} - \gamma\mathbf{P}^\pi$ is invertible), and also when $\gamma = 1$ as long
-as every episode ends with probability 1. You write $(\mathbf{I} - \gamma\mathbf{P}^\pi)^{-1}$ on paper; you never compute
+system has a unique solution when $\gamma < 1$. The reason in one line: each row of $\mathbf{P}^\pi$ is a probability
+distribution (it sums to 1, or less when some probability leaks to a terminal state that was left out), so multiplying a
+vector by $\mathbf{P}^\pi$ averages its entries and can never make the largest one bigger. Every eigenvalue of
+$\mathbf{P}^\pi$ therefore has size at most 1, those of $\gamma\mathbf{P}^\pi$ at most $\gamma < 1$, so no nonzero
+$\mathbf{v}$ satisfies $\gamma\mathbf{P}^\pi\mathbf{v} = \mathbf{v}$ and $\mathbf{I} - \gamma\mathbf{P}^\pi$ is invertible
+(A2.3: a square matrix is invertible when only $\mathbf{v} = \mathbf{0}$ maps to $\mathbf{0}$). It is also unique when
+$\gamma = 1$ as long as every episode ends with probability 1. You write $(\mathbf{I} - \gamma\mathbf{P}^\pi)^{-1}$ on paper; you never compute
 the inverse (A3.4).
 
 **The Bellman optimality equation.** Among all policies, some do best in every state at once. Their value is $V^*$ and
 their action value $Q^*$. An optimal agent in $s$ takes the best action, not an average one, so the sum over $\pi$
-becomes a max:
+becomes a max. The same two links as before hold for the optimal values, with $V^*(s') = \max_{a'} Q^*(s', a')$ in
+place of the average over $\pi$; substituting one into the other in each direction gives
 
 $$V^*(s) = \max_a \Big[R(s, a) + \gamma \sum_{s'} p(s' \mid s, a)\, V^*(s')\Big], \qquad Q^*(s, a) = R(s, a) + \gamma \sum_{s'} p(s' \mid s, a) \max_{a'} Q^*(s', a').$$
 
@@ -187,8 +192,9 @@ episodes $N$.
 **Terminated versus truncated.** Gymnasium's `step` returns two booleans. `terminated` means the MDP itself ended (goal,
 pit): the value after it is truly 0. `truncated` means *your code* stopped the episode, usually a time limit: the world
 would have continued, and the state you stopped in still has a value. When an algorithm estimates the return from where
-it stopped, it must add $\gamma^k V(s_k)$ for a truncated episode (**bootstrap**: use a current estimate of the value in
-place of the rest of the return) and add nothing for a terminated one. Treating truncation as termination teaches the
+it stopped, it must add $\gamma^k V(s_k)$ for a truncated episode, where $k$ is the number of steps taken before the cut
+and $s_k$ the state the episode was cut in (**bootstrap**: use a current estimate of the value in place of the rest of
+the return), and add nothing for a terminated one. Treating truncation as termination teaches the
 agent that the clock running out is a real event, which biases every value it learns. The lab measures that bias.
 
 ## Worked example by hand
@@ -328,7 +334,7 @@ start state: V_MC = -0.0564 +/- 0.0063 (95% CI), exact -0.0552
 ```
 
 The exact value $-0.0552$ is inside the Monte Carlo confidence interval (A6.2). Note what each method needed: the linear
-solve needed the whole model and one millisecond; Monte Carlo needed only the ability to *act* in the environment, and
+solve needed the whole model and a single call; Monte Carlo needed only the ability to *act* in the environment, and
 36,000 episodes for two-decimal accuracy. That trade, model versus samples, is the theme of this week.
 
 ## With Gymnasium

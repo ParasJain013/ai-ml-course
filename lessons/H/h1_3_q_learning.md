@@ -84,7 +84,9 @@ $$y = \begin{cases} r & \text{if } s' \text{ is terminal (terminated)}, \\ r + \
 
 Read it as: new estimate $= (1 - \alpha)\cdot$ old estimate $+ \alpha \cdot$ target. With $\alpha = 1$ the estimate is replaced
 by the latest target; with $\alpha = 0.1$ it is an exponential moving average whose memory is about $1/\alpha = 10$ recent
-targets. The quantity $\delta = y - Q(s, a)$ is the **TD error**: how surprised the agent is. It is zero exactly when
+targets. (Unroll the update: the latest target gets weight $\alpha$, the one before $\alpha(1 - \alpha)$, the one $k$
+updates back $\alpha(1 - \alpha)^k$. With $\alpha = 0.1$ the weight has fallen to about a third of its starting value after
+10 updates, since $0.9^{10} = 0.35$.) The quantity $\delta = y - Q(s, a)$ is the **TD error**: how surprised the agent is. It is zero exactly when
 the estimate already equals the target, and the Bellman optimality equation says that, *on average over $s'$*, it is
 zero when $Q = Q^*$.
 
@@ -96,7 +98,9 @@ the sweep over all states is replaced by whatever states the agent happens to vi
 **When does it converge?** Watkins and Dayan (1992) proved that tabular Q-learning converges to $Q^*$ with probability 1
 if (a) every $(s, a)$ pair is updated infinitely often (exploration never stops entirely) and (b) the step sizes for each
 pair satisfy $\sum_k \alpha_k = \infty$ and $\sum_k \alpha_k^2 < \infty$ (for example $\alpha_k = 1/k$ for the $k$-th visit:
-big enough to get anywhere, shrinking fast enough to average the noise away). In practice people use a small constant
+$1 + \tfrac12 + \tfrac13 + \dots$ grows without limit, so the steps are big enough to get anywhere, while
+$1 + \tfrac14 + \tfrac19 + \dots$ stays finite, so they shrink fast enough to average the noise away; with $\alpha_k = 1/k$
+the estimate is exactly the plain average of the targets seen so far). In practice people use a small constant
 $\alpha$, which converges to a neighbourhood of $Q^*$ and keeps wobbling in stochastic environments; the lab shows the
 wobble.
 
@@ -106,13 +110,14 @@ epsilon-greedy policy *first*, then
 $$y = r + \gamma\, Q(s', a') \quad(\text{or } r \text{ if terminated}),$$
 
 and actually take $a'$ on the next step. Its fixed point is $Q^{\pi_\epsilon}$, the value of the epsilon-greedy policy
-itself, so it accounts for the agent's own future random actions. If $\epsilon$ decays to 0, SARSA's policy becomes greedy
+itself (written $\pi_\epsilon$), so it accounts for the agent's own future random actions. If $\epsilon$ decays to 0, SARSA's policy becomes greedy
 and both methods converge to $Q^*$; with a fixed $\epsilon$ they learn different things.
 
 **Evaluation is separate from training.** The success rate *during training* includes exploratory actions and keeps
 changing as $Q$ changes. To know how good the learned policy is, freeze $Q$, switch exploration off (act greedily) and run
 fresh episodes. In this lab the environments' models are available, so we also compute the greedy policy's success
-probability *exactly* (H1.2's `policy_value`), which has no sampling noise. With 100 evaluation episodes and a true success
+probability *exactly* (the lab's `policy_value`, the same $h$-step backward computation as H1.2's
+`success_probability`), which has no sampling noise. With 100 evaluation episodes and a true success
 rate around 0.7, the 95% confidence interval is about $\pm 1.96\sqrt{0.7 \times 0.3/100} = \pm 0.09$: wide enough to make a
 mediocre policy look optimal, as the lab shows.
 

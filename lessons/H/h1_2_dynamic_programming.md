@@ -74,7 +74,9 @@ that takes a whole value vector and returns a new one; writing the Bellman equat
 $V^* = \mathcal{T}^* V^*$ says "the true values are the vectors these functions leave unchanged" (their **fixed points**).
 
 **The one-step lookahead in code.** `P` has shape `(|S|, |A|, |S|)` and `V` has shape `(|S|,)`; `P @ V` sums over the last
-axis and gives `(|S|, |A|)`, the expected next value for every state and action. So the whole table $Q_V$ is one line:
+axis and gives `(|S|, |A|)`, the expected next value for every state and action. (NumPy treats the leading axes of a 3-D
+array as a batch: `(P @ V)[s, a]` is `P[s, a] @ V` $= \sum_{s'} p(s' \mid s, a)\,V(s')$, one dot product per state–action
+pair.) So the whole table $Q_V$ is one line:
 `Q = R + gamma * P @ V`. Value iteration is `V = Q.max(axis=1)` in a loop; the greedy policy is `Q.argmax(axis=1)`.
 
 **Iterative policy evaluation.** Instead of solving $(\mathbf{I} - \gamma\mathbf{P}^\pi)\mathbf{v} = \mathbf{r}^\pi$, repeat
@@ -110,10 +112,19 @@ general theorem is Banach's fixed-point theorem, which you do not need beyond th
 **Value iteration** is therefore: $V_{k+1} = \mathcal{T}^* V_k$ until $\lVert V_{k+1} - V_k\rVert_\infty < \text{tol}$, then return the
 greedy policy $\pi(s) = \arg\max_a Q_{V}(s, a)$.
 
+**How far off you are when you stop.** Say the last sweep changed no value by more than $\delta$ (below tol). The
+contraction means the next sweep changes values by at most $\gamma\delta$, the one after by at most $\gamma^2\delta$, and so
+on, and $V^*$ is where all those future changes add up to. So the distance still to go is at most
+$\gamma\delta + \gamma^2\delta + \dots = \delta\,\gamma/(1 - \gamma)$ (the geometric series from H1.1). With
+$\gamma = 0.99$ that factor is 99: a change below $10^{-8}$ guarantees an error below about $10^{-6}$.
+
 **Policy improvement.** Given $V^\pi$, define the greedy policy $\pi'(s) = \arg\max_a Q^\pi(s, a)$. In every state,
 $Q^\pi(s, \pi'(s)) \ge Q^\pi(s, \pi(s)) = V^\pi(s)$ for a deterministic $\pi$: taking the greedy action *once* and then
 following $\pi$ is at least as good as following $\pi$ throughout. Doing the same at the next step, and the next, and so
-on, only adds more such improvements, so $V^{\pi'}(s) \ge V^\pi(s)$ in every state (the **policy improvement theorem**,
+on, only adds more such improvements. Written out for one step, with $s'$ the state reached by acting with $\pi'$:
+$V^\pi(s) \le Q^\pi(s, \pi'(s)) = \mathbb{E}[r + \gamma V^\pi(s')] \le \mathbb{E}[r + \gamma\, Q^\pi(s', \pi'(s'))]$, and the
+last expression is "follow $\pi'$ for two steps, then $\pi$". Unrolling forever turns the right side into "follow $\pi'$
+always", which is $V^{\pi'}(s)$. So $V^{\pi'}(s) \ge V^\pi(s)$ in every state (the **policy improvement theorem**,
 Sutton and Barto §4.2). If the greedy policy equals $\pi$, then $V^\pi$ satisfies the optimality equation and $\pi$ is
 optimal.
 
@@ -182,7 +193,8 @@ never into the pit. With $\gamma = 0.99$, waiting a few extra steps costs almost
 
 **Iterative policy evaluation** matches H1.1's linear solve for the random policy (now with $\gamma = 0.99$, so the random
 walker's value is lower: the pit gets more chances). The difference of $2.4 \times 10^{-7}$ is what is left when the
-largest change per sweep falls below $10^{-8}$: the remaining error is at most $10^{-8}\gamma/(1 - \gamma) \approx 10^{-6}$.
+largest change per sweep falls below $10^{-8}$: by the stopping bound in the math section, the remaining error is at most
+$10^{-8}\gamma/(1 - \gamma) \approx 10^{-6}$.
 
 ```text
 == the gridworld and policy evaluation by iteration ==
@@ -268,7 +280,7 @@ slip 0.5, gamma 0.99: V*(start) 0.8486, state 11 -> >, state 14 -> v,  184 sweep
   stay), "down" scores $0.1 \times 1 + 0.1\,\gamma V(13) + 0.8\,\gamma V(14)$ (goal, slip left, bump). With the converged
   $V(13) = 0.90$, $V(14) = 0.91$ and $\gamma = 0.99$: right $= 0.7 + 0.090 = 0.790$, down $= 0.1 + 0.089 + 0.721 = 0.910$.
 - *Slip 0.5:* even the impatient agent avoids the pit. And the patient agent loses almost nothing from the slip (0.849
-  against 0.951 with no slip and 0.99 per step), because it can always wait.
+  against 0.951 with no slip, both at $\gamma = 0.99$), because it can always wait.
 - More slip and larger $\gamma$ both need more sweeps: values propagate along slower, longer chains.
 
 **Value iteration as shortest paths.** With no slip, reward −1 per step (including the step into the goal), −100 for the
@@ -288,8 +300,10 @@ FrozenLake's map is `SFFF | FHFH | FFFH | HFFG` (S start, F frozen, H hole, G go
 holes end the episode). `model_from_gym` copies `env.unwrapped.P` into the same `(S, A, S)` and `(S, A)` arrays, so
 the value-iteration code runs unchanged. One detail: Gymnasium lists self-loops for holes and the goal; we zero them,
 because an absorbing terminal state contributes no further value. `success_probability` computes, exactly, the chance of
-reaching the goal within $h$ steps under a policy: with reward 1 for entering the goal and $\gamma = 1$, the value after
-$h$ backward steps *is* that probability.
+reaching the goal within $h$ steps under a policy. It runs $h$ sweeps of iterative policy evaluation from $V = 0$ with
+$\gamma = 1$. Because the only reward is a single 1 on entering the goal, the return of an episode is 1 if it reached the
+goal and 0 otherwise, so its expected value is a probability; $V_h(s)$ is the expected return when only $h$ steps are
+left, which is the probability of reaching the goal within $h$ steps.
 
 ```text
 == FrozenLake: the optimum from the environment's own model ==
