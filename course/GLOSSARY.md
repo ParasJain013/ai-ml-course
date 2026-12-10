@@ -14,6 +14,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Term | Definition | Taught in |
 |---|---|---|
 | Absmax quantization | Quantization that sets the scale from the largest magnitude in a group, $s = \max_i \lvert w_i \rvert / q_{\max}$, and stores the integers $\mathrm{round}(w_i / s)$. | F3.4 |
+| Action value | The expected return from taking action $a$ in state $s$ and following $\pi$ afterwards, $Q^\pi(s, a)$; acting greedily on $Q^*$ needs no model. | H1.1, H1.3 |
 | Activation outlier | One of a few hidden-state channels whose values are tens of times larger than the rest; they make low-bit activation quantization lossy. | F3.4 |
 | Active unit | A VAE latent dimension whose posterior mean varies across inputs, $\operatorname{Var}_{\mathbf{x}}[\mu_j(\mathbf{x})] > 0.01$; a dimension that ignores the input is pinned at the prior. | G1.2 |
 | Adapter (LoRA) | The small set of trained LoRA matrices $\mathbf{A}$, $\mathbf{B}$ for one task, saved apart from the frozen base model; it only fits the exact base weights it was trained against. | J1.3 |
@@ -112,6 +113,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Bonferroni correction | Testing each of $m$ hypotheses at $\alpha / m$ to control the chance of any false positive. | A6.3b |
 | Boolean mask | An array of True/False values that selects the matching entries of an array or rows of a DataFrame. | A1.2, A1.3 |
 | Bootstrap | Estimating the uncertainty of a statistic by recomputing it on resamples drawn with replacement. | A6.2, B3.2 |
+| Bootstrapping (RL) | Building a learning target from the current estimate of the next state's value, as in $r + \gamma\max_{a'}Q(s', a')$, instead of waiting for the full return. | H1.3, H1.4 |
 | Border point | In DBSCAN, a non-core point within $\varepsilon$ of a core point; it joins that core's cluster. | B5.2 |
 | Bottleneck (autoencoder) | The narrowest layer of an autoencoder; its small width forces the network to learn a compressed code. | G1.1 |
 | Bottleneck (seq2seq) | The limit of squeezing a whole input into one fixed-size context vector: accuracy falls as inputs get longer. | E2.3, E2.4 |
@@ -208,6 +210,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Context vector | The summary of the input that a decoder reads: the encoder's final state in a plain seq2seq model, an attention-weighted average of all encoder states with attention. | E2.3, E2.4 |
 | Contextual header | A chunk's document title and heading path prepended to its text before embedding, so the vector knows where the chunk comes from; it costs tokens of the model's limit. | I2.1 |
 | Contiguous tensor | A tensor whose rows lie one after another in storage (strides `(c, 1)` for shape `(r, c)`); a transpose is not contiguous. | C2.1 |
+| Contraction (Bellman) | An update that shrinks the max-norm distance between any two value functions by at least $\gamma$; it guarantees convergence to one fixed point from any start. | H1.2 |
 | Contrastive learning | Training embeddings so matching pairs are close and non-matching pairs are far apart. | G2.2 |
 | Convexity | A function is convex if every chord lies above it; then any local minimum is global. | A4.5 |
 | Convolution | Sliding a small kernel over an input and taking a weighted sum at each position. | D1.1 |
@@ -254,8 +257,10 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 |---|---|---|
 | Data exfiltration | Getting data out of a system through a channel the attacker controls; with LLMs, often a Markdown image or link whose URL carries the data and is fetched when the UI renders it. `[RAI]` | I4.2 |
 | DDIM | Denoising diffusion implicit models: a sampler for a trained diffusion model that takes deterministic steps through a subset of the timesteps, so 20–50 steps suffice. | G2.4 |
+| Deadly triad | Function approximation, bootstrapping and off-policy learning: each is safe alone, together they can make values diverge. | H1.4 |
 | Denoising autoencoder | An autoencoder trained to reconstruct clean inputs from corrupted ones, so it must learn the data's structure instead of an identity map. | G1.1, G1.4 |
 | Dot-product attention | Attention whose score is the dot product $\mathbf{s}^\top\mathbf{h}_i$ of query and key, with no parameters; divided by $\sqrt d$ in transformers. | E2.4, F1.1 |
+| Double DQN | DQN whose target lets the online network choose the next action and the target network score it, $r + \gamma Q(s', \arg\max_{a'}Q(s', a'; \boldsymbol\theta); \boldsymbol\theta^-)$, reducing overestimation. | H1.4 |
 | Dual-LLM pattern | A design where a privileged model plans and calls tools but never reads untrusted text, and a quarantined model reads untrusted text but has no tools; its output is shown by code, never fed back. `[RAI]` | I4.2 |
 | Dynamic loss scaling | Loss scaling whose scale halves (and skips the step) when a gradient overflows and doubles after a run of good steps; `torch.amp.GradScaler`. | C4.2 |
 | Damped trend | A Holt–Winters trend shrunk by $\phi^h$ ($0 < \phi < 1$) so that long-horizon forecasts level off. | B6.4 |
@@ -355,6 +360,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Encoder–decoder | An architecture where an encoder reads the input and a decoder generates the output conditioned on it. | E2.3, F2.1 |
 | End-of-turn token | The special token that closes a message (`<\|im_end\|>` in ChatML); generation stops when the model emits it. | F3.4, F3.1 |
 | Entropy | $H(p) = -\sum_x p(x) \log p(x)$: the average surprise of a distribution. | A6.4, B3.1 |
+| Episode | One run of an agent from a start state until it is terminated or truncated. | H1.1 |
 | Epoch | One full pass of training over every example in the training set. | A4.4 |
 | Epsilon-greedy | Exploring by taking a random action with probability $\epsilon$, otherwise the best-known action. | H1.3 |
 | Equal opportunity | A fairness criterion: true-positive rates are equal across groups. `[RAI]` | B4.6 |
@@ -455,6 +461,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | GELU | Gaussian error linear unit, $z\,\Phi(z)$ with $\Phi$ the standard normal CDF: a smooth ReLU used in transformer MLPs. | F1.2 |
 | Generalization | How well a model performs on new data from the same distribution, not just its training data. | B1.1 |
 | Generalization gap | The difference between a model's error on new data and on its training data. | B1.1, B4.5 |
+| Generalized policy iteration | Alternating, to any degree of completeness, between making values consistent with a policy and making the policy greedy with respect to the values; the pattern behind most RL methods. | H1.2 |
 | Generative model | A model of how each class produces the data, $p(\mathbf{x} \mid y)\,p(y)$, turned into $p(y \mid \mathbf{x})$ by Bayes' theorem (naive Bayes, GMMs); in Part G, a model that samples new data. | B2.4, G1.1 |
 | Geometric mean | $\exp$ of the mean of $\log x$; for data whose log is symmetric it sits near the median. | A6.1 |
 | Gibbs' inequality | $D_{\mathrm{KL}}(p \,\|\, q) \ge 0$, with equality only when $q = p$; so $H(p, q) \ge H(p)$. | A6.4 |
@@ -512,6 +519,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Holm procedure | Step-down FWER correction: compare sorted p-values with $\alpha/m, \alpha/(m - 1), \dots$ and stop at the first failure; never rejects less than Bonferroni. | A6.3b |
 | Holt–Winters | Exponential smoothing with separately smoothed level, trend and seasonal components. | B6.4 |
 | Householder reflection | A reflection that zeroes a column below its first entry; the stable way to compute QR (`np.linalg.qr`). | A3.4 |
+| Huber loss | Quadratic for errors up to a threshold (1) and linear beyond it, so its gradient is the error clipped to $[-1, 1]$; `F.smooth_l1_loss` / `F.huber_loss`. | H1.4 |
 | Hybrid search | Combining keyword (full-text) and vector search results. | I2.2 |
 | Hyperparameter | A setting chosen before training (learning rate, depth), not learned from data. | B4.3 |
 | Hypothesis test | A procedure that decides whether data are surprising enough under a null hypothesis to reject it. | A6.3a |
@@ -696,6 +704,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 |---|---|---|
+| Markov property | The next state and reward depend only on the current state and action, not on the history before it. | H1.1 |
 | Masked softmax | A softmax in which masked positions get the score $-\infty$ (weight exactly 0) and the remaining weights are renormalized. | E2.4, F1.1 |
 | Masking (PII) | Replacing a detected personal value with its type, such as `[CARD]`; the value is gone. Compare reversible pseudonymization. `[RAI]` | I4.1 |
 | Master weights | The float32 copy of the weights that mixed-precision training updates, so small updates are not rounded away in 16 bits. | C4.2 |
@@ -756,6 +765,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Monitoring | Tracking a live model's inputs, outputs, quality and costs over time. | J2.2 |
 | Monte Carlo dropout | Keeping dropout on at prediction time and averaging many forward passes; the average is better calibrated and the spread is an uncertainty signal. | C3.5 |
 | Monte Carlo estimation | Estimating an expectation by averaging over random samples. | A5.4 |
+| Monte Carlo evaluation | Estimating $V^\pi(s)$ by averaging the returns of complete episodes from $s$; needs no model, error falls as $1/\sqrt{N}$. | H1.1 |
 | Moving average (MA) term | In ARIMA, a term that makes the next value depend on recent forecast errors; not a rolling mean. | B6.4 |
 | MRR | Mean reciprocal rank: the average of 1 / (rank of the first relevant result). | B6.2, I2.4 |
 | Multi-agent system | Several LLM agents with different roles coordinated by an orchestrator or by messages. | I3.4 |
@@ -819,8 +829,12 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Term | Definition | Taught in |
 |---|---|---|
 | Object hallucination | A VLM describing or confirming objects that are not in the image; measured with yes/no probes such as POPE. | G2.3 |
+| Off-policy | Learning the value of one policy (usually the greedy one) from data generated by another, as Q-learning and DQN do; it is what makes replay buffers valid. | H1.3, H1.4 |
+| On-policy | Learning the value of the policy that is generating the data, exploration included, as SARSA and PPO do. | H1.3, H2.2 |
 | Optimal discriminator | $D^*(\mathbf{x}) = p_{\text{data}}(\mathbf{x})/(p_{\text{data}}(\mathbf{x}) + p_g(\mathbf{x}))$, the best discriminator for a fixed generator. | G1.3 |
+| Optimistic initialization | Starting all value estimates above the largest possible return, so every untried action looks best until tried: directed exploration without random actions. | H1.3 |
 | Output gate | The LSTM gate $\mathbf{o}_t$ that scales how much of $\tanh(\mathbf{c}_t)$ becomes the output $\mathbf{h}_t$. | E2.2 |
+| Overestimation bias | The upward bias of $\max_a \hat Q(s, a)$ when the estimates are noisy: the max picks whichever action is overestimated most, and bootstrapping spreads it. | H1.4 |
 | Overfit one batch | The test of training each new pipeline on one small batch until the loss is near zero; failure proves a bug in the model, loss or loop. | C4.3 |
 | Object detection | Finding each object in an image as a class label and a bounding box. | D2.3 |
 | Observability | Tracing, logging and metrics that let you see what a system did and why. | I4.5 |
@@ -885,6 +899,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Plug-in principle | Using the empirical distribution of the sample in place of the unknown population; the basis of the bootstrap. | A6.2 |
 | Point estimate | A single number computed from data as the best guess of an unknown quantity. | A6.2 |
 | Pointwise convolution | A 1×1 convolution: a dense layer applied at every pixel that mixes channels without looking at neighbours. | D1.4 |
+| Policy evaluation | Computing $V^\pi$ for a fixed policy: a linear solve with a known model, iterative sweeps, or Monte Carlo/TD from experience. | H1.1, H1.2 |
+| Policy improvement | Making a policy greedy with respect to its own action values; the result is at least as good in every state (policy improvement theorem). | H1.2 |
 | POPE | Polling-based object probing evaluation: yes/no questions about objects that are and are not in an image, measuring a VLM's object hallucination and yes-bias. | G2.3 |
 | Popularity bias | A recommender's tendency to over-expose already popular items, reinforced when it is trained on what it showed. | B6.1 |
 | Position bias (judge) | An LLM judge preferring an answer because of where it appears (first or second) in a pairwise comparison; tested and mitigated by swapping the order. | I2.4 |
@@ -1073,10 +1089,13 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 |---|---|---|
+| SARSA | On-policy TD control: move $Q(s, a)$ toward $r + \gamma Q(s', a')$ with $a'$ the action actually taken next. | H1.3 |
 | Scheduled sampling | Lowering the teacher forcing ratio during training, so the decoder gradually learns from its own predictions. | E2.3 |
 | Score-function estimator | The gradient estimate $f(z)\nabla_\theta\log q_\theta(z)$ of $\nabla_\theta\mathbb{E}_{q_\theta}[f(z)]$ (REINFORCE): unbiased and works for discrete variables, but high variance. | G1.2, H2.1 |
 | Self-preference bias | An LLM judge rating outputs of its own model more favourably than equally good outputs of other models. | I2.4 |
+| Semi-gradient | A TD update that treats the bootstrapped target as a constant and differentiates only the prediction (target computed under `torch.no_grad()`). | H1.4 |
 | Server-sent events (SSE) | A streaming HTTP format of `event:` and `data:` lines with a blank line ending each event; how LLM APIs stream tokens. | I1.1 |
+| Soft target update | Polyak averaging of the target network after every step, $\boldsymbol\theta^- \leftarrow \tau\boldsymbol\theta + (1 - \tau)\boldsymbol\theta^-$; mean lag about $1/\tau$ steps. | H1.4 |
 | Span (tracing) | One timed step of a traced request: name, start and end time, parent span, status and attributes. | I4.5 |
 | Spotlighting | Delimiting untrusted text (with tags or encoding) and telling the model what the delimiters mean, to lower the chance it follows instructions inside; a partial defence. `[RAI]` | I4.2 |
 | Spread-spectrum watermark | A weak pseudo-random pattern added across many frequency coefficients and detected blind by correlation; survives mild compression, not crops or resizing. `[RAI]` | G2.4 |
@@ -1192,12 +1211,14 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 |---|---|---|
+| TD error | The temporal-difference error $\delta = y - Q(s, a)$, target minus current estimate; tabular TD methods move $Q$ by $\alpha\delta$. | H1.3, H1.4 |
 | Teacher forcing ratio | The probability, at each step, of feeding the true previous token rather than the model's own prediction during training. | E2.3 |
 | Tensor parallelism | Splitting the matrices of individual layers across devices so each computes part of every matrix multiply. | C4.4, F2.2 |
 | t distribution | The distribution of $(\bar{X} - \mu)/(s/\sqrt{n})$ for Gaussian data, with heavier tails than the normal; gives the t interval. | A6.2 |
 | Tanh | Hyperbolic tangent, $(e^z - e^{-z})/(e^z + e^{-z})$, range $(-1, 1)$, derivative $1 - \tanh^2 z$; a zero-centred sigmoid. | C1.1 |
 | Target encoding | Replacing a category by the mean target of its rows; must be computed out of fold, or it leaks the label. | B1.4 |
 | Tensor (PyTorch) | An n-dimensional array (storage, shape, strides, dtype, device) that can record operations for autograd. | C2.1 |
+| Terminated (episode) | The episode ended in a true terminal state of the MDP (goal, crash); its value is 0 and the target does not bootstrap. | H1.1 |
 | Test set | Rows used once, at the end, to report the chosen model's performance (also holdout set). | B1.1 |
 | Text encoder | The network that turns a prompt into vectors, one per token or one pooled; CLIP's conditions Stable Diffusion through cross-attention. | G2.2, G2.4 |
 | Time to first token (TTFT) | The time from sending a request until the first output token arrives: queueing plus prefill. | I1.1, I4.3 |
@@ -1247,6 +1268,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Transpose | $\mathbf{A}^\top$: rows become columns. | A2.2 |
 | Trend | The long-term direction of a time series. | B6.3 |
 | Trimmed mean | The mean after dropping a fixed share of the smallest and largest values. | A6.1 |
+| Truncated (episode) | The episode was cut off from outside, usually by a time limit; the state is not terminal, so the target still bootstraps. | H1.1 |
 | Truncated BPTT | Backpropagation through time limited to chunks of $k$ steps: the hidden state is carried between chunks but detached, so no gradient crosses a chunk boundary. | E2.1 |
 | Truncated SVD | Keeping only the top $k$ singular values and vectors; `sklearn.decomposition.TruncatedSVD` computes it without centering. | A3.2 |
 | Truncation error | Error from cutting off the Taylor series; in a finite difference it shrinks as $h$ shrinks. | A4.1 |
