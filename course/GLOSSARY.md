@@ -70,6 +70,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 
 | Term | Definition | Taught in |
 |---|---|---|
+| Back-of-envelope sizing | A quick estimate of cost, latency and capacity from a few inputs (requests a day, tokens per call, price, speed), done before building, to rule designs in or out. | L1.1 |
 | Baseline (RL) | A quantity $b(s)$ subtracted from the return in a policy gradient; it lowers variance without bias as long as it does not depend on the action. | H2.1 |
 | Batch API | A provider endpoint that takes many requests at once and returns the results within hours, at a discount; for offline work such as eval runs and backfills. | I4.3 |
 | Beta-VAE (β-VAE) | A VAE whose loss multiplies the KL term by β: larger β gives codes closer to the prior and worse reconstructions. | G1.2 |
@@ -124,7 +125,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Box–Muller transform | Turning two uniform numbers into two independent standard normals through a random radius $\sqrt{-2\log u_1}$ and angle $2\pi u_2$. | A5.2 |
 | BPE (byte-pair encoding) | A subword tokenizer that repeatedly merges the most frequent adjacent pair of symbols. | F1.3 |
 | Bradley–Terry model | $P(a \succ b) = \sigma(r_a - r_b)$: the probability that one item is preferred over another, from the difference of their scores. | F3.2, H2.3 |
-| Break-even volume | The number of requests $N^* = F / (c_a - c_b)$ after which an option with a one-off cost $F$ and a lower per-request cost $c_b$ becomes cheaper in total than one with per-request cost $c_a$. | J1.4 |
+| Break-even volume | The number of requests $N^* = F / (c_a - c_b)$ after which an option with a one-off cost $F$ and a lower per-request cost $c_b$ becomes cheaper in total than one with per-request cost $c_a$. | J1.4, L1.1 |
 | Breakdown point | The share of values that can be replaced by garbage before a statistic can be pushed arbitrarily far: 0 for the mean, 50% for the median. | A6.1 |
 | Brier score | The mean squared error of predicted probabilities, $\frac1n\sum(\hat{p}_i - y_i)^2$; a proper scoring rule, baseline $\pi(1 - \pi)$. | B4.1 |
 | Broadcasting | NumPy's rule for combining arrays of different shapes by virtually repeating size-1 axes. | A1.2, C1.3 |
@@ -146,7 +147,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Class token | A learned vector prepended to a ViT's patch tokens; its output after the encoder summarizes the image for the classifier head. | G2.1 |
 | Clip fraction | The share of samples in a PPO update whose ratio is outside $[1 - \epsilon, 1 + \epsilon]$, i.e. where the clip is active. | H2.2 |
 | Clipped surrogate objective | PPO's $\min(\rho A, \operatorname{clip}(\rho, 1 - \epsilon, 1 + \epsilon)A)$: removes the incentive to move an action's probability by more than $\epsilon$ in one update. | H2.2 |
-| Cohen's kappa | Agreement between two raters beyond chance, $\kappa = (p_o - p_e)/(1 - p_e)$; 1 is perfect, 0 is chance. Used to validate an LLM judge against human labels. | I2.4 |
+| Cohen's kappa | Agreement between two raters beyond chance, $\kappa = (p_o - p_e)/(1 - p_e)$; 1 is perfect, 0 is chance. Used to validate an LLM judge against human labels. | I2.4, L1.2 |
 | Compute-bound | An operation limited by the hardware's arithmetic rate, because it does many FLOPs per byte it reads (a large matrix multiply). | C4.1 |
 | Cache (backprop) | Values saved during the forward pass (inputs, activations) that the backward pass needs to compute local derivatives. | A4.3 |
 | Caching (LLM) | Reusing earlier results instead of paying for a new model call; see exact, prompt and semantic caching. | I4.4 |
@@ -234,6 +235,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Cramér's V | $\sqrt{\chi^2/(N(\min(r, c) - 1))}$: an effect size for a table of counts, from 0 (independent) to 1. | A6.3a |
 | Credible interval | A range that contains a parameter with a stated posterior probability, given the prior and the data. | A6.5 |
 | Critic | The learned value function in an actor–critic method; it supplies the baseline and the bootstrap. In RLHF it is the value model. | H2.2, H2.3 |
+| Critical slice | A slice of the golden set (e.g. prompt injection) on which a candidate may not fail any case the release passes, whatever its overall score; a zero-tolerance rule in the regression gate. | L1.2 |
 | Cross-attention | Attention whose queries come from one sequence (the decoder) and whose keys and values come from another (the encoder's output); its score matrix is `(T_target, T_source)`. In latent diffusion the image positions attend to the prompt's tokens. | F2.1, E2.4, G2.4 |
 | Cross-correlation | Sliding a kernel over an input and taking dot products without flipping the kernel; what deep-learning "convolution" layers compute. | D1.1 |
 | Cross-encoder | A model that reads a query and a document together to score their relevance; used for reranking. | I2.3 |
@@ -243,6 +245,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Cumulative distribution function (CDF) | $F(x) = P(X \le x)$; climbs from 0 to 1, in steps for discrete variables. | A5.2 |
 | Curse of dimensionality | In high dimensions points are all far apart and distances lose contrast. | B2.3 |
 | Custom autograd Function | A `torch.autograd.Function` subclass with a hand-written `forward` and `backward`, called through `.apply`; checked with `gradcheck`. | C2.1 |
+| Cut list | The part of a design doc listing, in order, what you will drop if the project runs late, decided before the work starts. | L1.1 |
 | CutMix | Augmentation that pastes a patch of one image into another and mixes the labels by area. | D2.2 |
 | Cyclic encoding | Encoding a periodic value (hour, month) as the sine and cosine of an angle, so the ends of the cycle are neighbours. | B1.3 |
 | Catastrophic forgetting | Losing what a pretrained network knew when fine-tuning moves its weights too far, for example with a large learning rate and a random new head. | D2.1 |
@@ -265,6 +268,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | DDIM | Denoising diffusion implicit models: a sampler for a trained diffusion model that takes deterministic steps through a subset of the timesteps, so 20–50 steps suffice. | G2.4 |
 | Deadly triad | Function approximation, bootstrapping and off-policy learning: each is safe alone, together they can make values diverge. | H1.4 |
 | Denoising autoencoder | An autoencoder trained to reconstruct clean inputs from corrupted ones, so it must learn the data's structure instead of an identity map. | G1.1, G1.4 |
+| Design doc | A short written plan for a system (problem, metric and target, data, baseline, approach and alternatives, architecture, cost, evaluation, risks, cut list, milestones), reviewed before it is built. | L1.1 |
 | Dot-product attention | Attention whose score is the dot product $\mathbf{s}^\top\mathbf{h}_i$ of query and key, with no parameters; divided by $\sqrt d$ in transformers. | E2.4, F1.1 |
 | Double DQN | DQN whose target lets the online network choose the next action and the target network score it, $r + \gamma Q(s', \arg\max_{a'}Q(s', a'; \boldsymbol\theta); \boldsymbol\theta^-)$, reducing overestimation. | H1.4 |
 | Dual-LLM pattern | A design where a privileged model plans and calls tools but never reads untrusted text, and a quarantined model reads untrusted text but has no tools; its output is shown by code, never fed back. `[RAI]` | I4.2 |
@@ -372,8 +376,11 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Epsilon-greedy | Exploring by taking a random action with probability $\epsilon$, otherwise the best-known action. | H1.3 |
 | Equal opportunity | A fairness criterion: true-positive rates are equal across groups. `[RAI]` | B4.6 |
 | Equalized odds | A fairness criterion: true-positive and false-positive rates are equal across groups. `[RAI]` | B4.6 |
+| Error analysis | Grouping a system's failures by the stage that failed (retrieval, ranking, answer, refusal) and sorting the groups by their cost, to decide what to fix first. | L1.2 |
+| Error cost (metric) | A metric that prices each outcome by what it costs the user (e.g. minutes lost: a wrong answer 10, a false refusal 2, a correct answer 0) and averages over cases; lower is better. | L1.1, L1.2 |
 | Escalation rate | In model routing, the share of requests the cheap model does not settle and that are sent on to the stronger model; routing saves money only below $1 - C_s/C_\ell$. | I4.3 |
 | Euclidean distance | The straight-line distance between two points, $\lVert\mathbf{a} - \mathbf{b}\rVert_2$. | A1.2, A1.5, B2.3 |
+| Eval harness | The code that scores any implementation of a system: a versioned golden set, a runner with retries, scorers, a per-slice report with confidence intervals, and a CI gate. | L1.2 |
 | Eval mode | `model.eval()`: sets `training = False` on every module, so dropout is off and batch norm uses its running statistics. Does not stop gradients. | C2.2 |
 | Evals | Systematic tests that score an ML or LLM system against a fixed set of cases. | I2.4, I3.3 |
 | Evidence (Bayes) | $P(B)$, the normalizer in Bayes' theorem, computed with the law of total probability. | A5.3 |
@@ -476,7 +483,8 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Gini impurity | $1 - \sum_k p_k^2$: the chance that a random row is misclassified by a random label drawn from the node's class shares; 0 for a pure node. | B3.1 |
 | Global average pooling (GAP) | Averaging each channel over all spatial positions, $(N, C, H, W) \to (N, C)$; the standard CNN head before the classifier, independent of input size. | D1.2 |
 | Global forecasting model | One model trained across many related series, with series attributes as features, instead of one local model per series. | B6.4 |
-| Golden set | A curated, versioned set of inputs with known good outputs used to evaluate a system. | I2.4 |
+| Golden set | A curated, versioned set of inputs with known good outputs used to evaluate a system. | I2.4, L1.2 |
+| Golden-set version | A hash of the golden set's bytes (e.g. the first 12 hex digits of its sha256); scores are comparable only between runs on the same version. | L1.2 |
 | Goodhart's law | A measure that is a good indicator stops being one once it is optimized against; in RL, the proxy reward rising while the true goal falls. `[RAI]` | H2.4 |
 | GPT | A decoder-only transformer pretrained on next-token prediction. | F1.4, F2.1 |
 | Grad-CAM | A heat map of which image regions most influenced a CNN's prediction, from gradients of the last conv layer. | D2.5 |
@@ -500,7 +508,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | GroupNorm | Normalization over groups of channels within each example; independent of the batch size, used when batches are small. | C3.4 |
 | GRPO | Group relative policy optimization: a PPO variant for LLMs with no value model, using the mean reward of several responses to the same prompt as the baseline. | H2.3 |
 | GRU | Gated recurrent unit: an RNN cell with update and reset gates. | E2.2 |
-| Guardrail metric | An experiment metric that must not get worse (latency, errors), checked alongside the primary metric. | A6.3b |
+| Guardrail metric | An experiment metric that must not get worse (latency, errors), checked alongside the primary metric. | A6.3b, L1.1 |
 | Guardrails | Checks on an LLM system's inputs and outputs that block or fix unsafe or invalid content. `[RAI]` | I4.1 |
 | Guidance weight | $w$ in classifier-free guidance (`guidance_scale` in `diffusers`): 0 is unconditional, 1 conditional, larger is more on-condition and less varied. | G2.4 |
 | Gymnasium | The standard Python API for RL environments (`reset`, `step`). | H1.3 |
@@ -696,6 +704,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Logistic regression | A linear model whose output goes through a sigmoid to give a probability. | B2.1 |
 | Log-loss | Binary cross-entropy: $-[y \log p + (1 - y)\log(1 - p)]$. | B2.1, A5.5 |
 | Logits | The raw, unnormalized scores a classifier's last layer outputs, one per class; softmax turns them into probabilities. | C1.4 |
+| Lognormal distribution | The distribution of $X$ when $\log X$ is normal with mean $\mu$ and standard deviation $\sigma$: positive, right-skewed; median $e^{\mu}$, mean $e^{\mu + \sigma^2/2}$. | L1.1 |
 | Long context | Handling inputs of many thousands of tokens, limited by attention's cost and the KV cache. | F2.5 |
 | LoRA | Low-Rank Adaptation: fine-tuning by learning a low-rank update $\mathbf{B}\mathbf{A}$ added to frozen weights. | J1.3 |
 | Loss masking | Setting labels to −100 so the loss ignores some tokens; in SFT, the prompt and the padding (completion-only loss). | F3.1 |
@@ -823,6 +832,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Noise ball | The region around a minimum in which SGD with a constant learning rate keeps bouncing because of gradient noise; its variance is proportional to the learning rate. | C3.2 |
 | Noise prediction (ε-prediction) | Training a diffusion network to output the noise mixed into $\mathbf{x}_t$, with loss $\lVert\boldsymbol\epsilon - \boldsymbol\epsilon_\theta(\mathbf{x}_t, t)\rVert^2$. | G1.4 |
 | Noise schedule | The variances $\beta_1, \dots, \beta_T$ that a diffusion model's forward process adds at each step; linear ($10^{-4}$ to 0.02) or cosine. | G1.4 |
+| Non-goal | Something a design doc states the system will deliberately not do, so reviewers and users do not expect it. | L1.1 |
 | Non-maximum suppression (NMS) | Removing overlapping detection boxes, keeping the highest-scoring one. | D2.3 |
 | Non-parametric memory | Knowledge stored outside the model's weights, such as a document index searched at inference time; it can be inspected and updated without retraining. | I2.3 |
 | Non-saturating loss | The GAN generator loss $-\log D(G(\mathbf{z}))$, used instead of $\log(1 - D(G(\mathbf{z})))$ because its gradient stays large when the discriminator easily rejects fakes. | G1.3 |
@@ -888,6 +898,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Parametric memory | Knowledge stored in a model's weights during training; changing it needs more training. | I2.3 |
 | Patch embedding | Cutting an image into $P \times P$ patches and mapping each flattened patch with one shared linear layer (equivalently a `Conv2d` with kernel and stride $P$) to a token vector. | G2.1 |
 | Pathwise gradient | A Monte Carlo gradient of an expectation obtained by differentiating through a reparameterized sample; much lower variance than the score-function estimator. | G1.2 |
+| Peak factor | The ratio of the busiest period's request rate to the average rate, used to size capacity for the peak, not the mean. | L1.1 |
 | Pinned memory | Page-locked host RAM that the GPU can copy from directly and asynchronously; `pin_memory=True` in a `DataLoader`. | C4.1 |
 | Pipeline parallelism | Placing different layers of a model on different devices and streaming micro-batches through them. | C4.4, F2.2 |
 | Packing (sequence packing) | Concatenating tokenized documents, separated by an end-of-text token, into one stream cut into fixed-length blocks, so no compute is spent on padding. | F2.2 |
@@ -916,7 +927,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Policy improvement | Making a policy greedy with respect to its own action values; the result is at least as good in every state (policy improvement theorem). | H1.2 |
 | POPE | Polling-based object probing evaluation: yes/no questions about objects that are and are not in an image, measuring a VLM's object hallucination and yes-bias. | G2.3 |
 | Popularity bias | A recommender's tendency to over-expose already popular items, reinforced when it is trained on what it showed. | B6.1 |
-| Position bias (judge) | An LLM judge preferring an answer because of where it appears (first or second) in a pairwise comparison; tested and mitigated by swapping the order. | I2.4 |
+| Position bias (judge) | An LLM judge preferring an answer because of where it appears (first or second) in a pairwise comparison; tested and mitigated by swapping the order. | I2.4, L1.2 |
 | Posterior collapse | A VAE failure where the decoder models the data without using $\mathbf{z}$ and the encoder outputs the prior for every input: the KL term falls to near zero. | G1.2 |
 | Post-LN | The original transformer block, $\operatorname{LN}(\mathbf{x} + f(\mathbf{x}))$: LayerNorm on the residual path; needs learning-rate warmup to train deep stacks. | F1.2 |
 | Posterior | $P(\text{hypothesis} \mid \text{evidence})$ or $p(\boldsymbol{\theta} \mid \text{data})$: the belief after seeing the evidence. | A5.3, A6.5 |
@@ -1023,7 +1034,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Reciprocal rank fusion (RRF) | Merging ranked lists by $\sum_\ell 1/(k + r_\ell)$ over the lists an item appears in; it uses ranks only, so scores on different scales need no calibration. | I2.2 |
 | Reduce-scatter | A collective operation that sums arrays across workers and leaves each worker with one chunk of the sum; the first half of a ring all-reduce. | C4.4 |
 | Refusal precision and recall | For a RAG system: the share of refusals that were right (the question was unanswerable), and the share of unanswerable questions it refused. | I2.4 |
-| Regression gate | A test in CI that fails the build when an evaluation metric drops below a threshold; in J2.3, when a paired interval shows the candidate worse than the champion by more than a margin. | I1.2, J2.3 |
+| Regression gate | A test in CI that fails the build when an evaluation metric drops below a threshold; in J2.3, when a paired interval shows the candidate worse than the champion by more than a margin. | I1.2, J2.3, L1.2 |
 | Repair loop | Sending a model its invalid output and the validation error and asking for a corrected version, capped at a few attempts. | I1.3 |
 | Reset gate | The GRU gate $\mathbf{r}_t$ that scales how much of the old state enters the candidate. | E2.2 |
 | Retry-after | An HTTP response header in which the server says how many seconds to wait before retrying. | I1.1 |
@@ -1111,6 +1122,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Self-preference bias | An LLM judge rating outputs of its own model more favourably than equally good outputs of other models. | I2.4 |
 | Semi-gradient | A TD update that treats the bootstrapped target as a constant and differentiates only the prediction (target computed under `torch.no_grad()`). | H1.4 |
 | Server-sent events (SSE) | A streaming HTTP format of `event:` and `data:` lines with a blank line ending each event; how LLM APIs stream tokens. | I1.1 |
+| Slice (eval) | A tagged subset of eval cases (e.g. two-passage questions, paraphrases, injections) reported separately, with its own $n$ and interval, so an average cannot hide it. | L1.2 |
 | Soft target update | Polyak averaging of the target network after every step, $\boldsymbol\theta^- \leftarrow \tau\boldsymbol\theta + (1 - \tau)\boldsymbol\theta^-$; mean lag about $1/\tau$ steps. | H1.4 |
 | Span (tracing) | One timed step of a traced request: name, start and end time, parent span, status and attributes. | I4.5 |
 | Spotlighting | Delimiting untrusted text (with tags or encoding) and telling the model what the delimiters mean, to lower the chance it follows instructions inside; a partial defence. `[RAI]` | I4.2 |
@@ -1255,6 +1267,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Translation equivariance | Shifting the input shifts the output by the same amount: $f(\text{shift}(\mathbf{x})) = \text{shift}(f(\mathbf{x}))$; convolutions have it (up to stride and borders). | D1.1 |
 | Translation invariance | Shifting the input does not change the output at all; a CNN gets it only partly, from pooling, GAP and augmentation. | D1.2 |
 | TreeSHAP | An algorithm that computes exact SHAP values for tree ensembles in polynomial time; interventional or tree-path-dependent variants. | B3.4 |
+| Trivial baseline | The simplest possible system (always refuse, always predict the majority class) scored on the same metric; a real system must beat it to be worth shipping. | L1.1, L1.2 |
 | True risk | A model's expected loss on new data from the same source; estimated by the empirical risk on held-out rows. | B1.1 |
 | t-SNE | A non-linear 2-D embedding that preserves local neighbourhoods; distances between clusters mean little. | B5.5 |
 | t-test | A test of whether two means differ, using the t distribution (Welch's version allows unequal variances). | A6.3a |
@@ -1360,7 +1373,7 @@ Jump to: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#
 | Weight tying | Using the token-embedding matrix `(V, d)` also as the output layer's weight, which saves $Vd$ parameters. | F1.4 |
 | weights_only | The `torch.load` option (default `True` since PyTorch 2.6) that only rebuilds tensors and plain types, refusing pickled code. | C2.3 |
 | Welch's t-test | The two-sample t-test that does not assume equal variances; the default. | A6.3a |
-| Wilson interval | A confidence interval for a proportion that stays inside $[0, 1]$ and works near 0 and 1. | A6.2 |
+| Wilson interval | A confidence interval for a proportion that stays inside $[0, 1]$ and works near 0 and 1. | A6.2, L1.2 |
 | word2vec | Learning word embeddings by predicting words from their context (skip-gram, CBOW). | E1.3 |
 | Workflow (vs agent) | A fixed sequence of LLM and code steps, chosen when the path is known in advance. | I3.1 |
 | Worst-group error | The highest error rate among the groups of a per-group table, reported next to the average. `[RAI]` | D2.5 |
